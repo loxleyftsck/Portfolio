@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 import { Music2, Pause, Play } from 'lucide-react';
 
-export default function BackgroundMusic() {
-  const audioRef = useRef<HTMLAudioElement>(null);
+export default function BackgroundMusic({ audioRef }: { audioRef: RefObject<HTMLAudioElement | null> }) {
   const [playing, setPlaying] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
@@ -15,18 +14,18 @@ export default function BackgroundMusic() {
     const handlePause = () => setPlaying(false);
     const handleError = () => setAutoplayBlocked(true);
 
-    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('playing', handlePlay);
     audio.addEventListener('pause', handlePause);
     audio.addEventListener('error', handleError);
     audio.play().then(() => setAutoplayBlocked(false)).catch(() => setAutoplayBlocked(true));
 
     return () => {
       audio.pause();
-      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('playing', handlePlay);
       audio.removeEventListener('pause', handlePause);
       audio.removeEventListener('error', handleError);
     };
-  }, []);
+  }, [audioRef]);
 
   const togglePlayback = () => {
     const audio = audioRef.current;

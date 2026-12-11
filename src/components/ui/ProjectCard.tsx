@@ -1,5 +1,7 @@
+import useReducedMotion from '../../hooks/useReducedMotion';
+import { findProjectPageById } from '../../data/projectPages';
 import { GithubIcon } from './SocialIcons';
-import { motion, useMotionValue, useReducedMotion, useSpring, useIsPresent } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useIsPresent } from 'framer-motion';
 import { ArrowUpRight, Radio } from 'lucide-react';
 import { forwardRef, type PointerEvent } from 'react';
 import type { Project } from '../../data/portfolio';
@@ -23,6 +25,7 @@ const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function ProjectCa
   const targetY = useMotionValue(0);
   const rotateX = useSpring(targetX, { stiffness: 150, damping: 23 });
   const rotateY = useSpring(targetY, { stiffness: 150, damping: 23 });
+  const caseStudy = findProjectPageById(project.id);
   const image = project.image?.src ?? art[project.id];
   const isEvidence = Boolean(project.image);
   const move = (event: PointerEvent<HTMLElement>) => {
@@ -55,6 +58,7 @@ const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function ProjectCa
         {project.result && <p className="project-result">{project.result}</p>}
         <div className="project-tech">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
         <div className="project-links">
+          {caseStudy && <a href={caseStudy.path} aria-label={'Read the ' + project.title + ' case study'}>Case study <ArrowUpRight size={15} /></a>}
           <button type="button" onClick={event => onDetails(project, event.currentTarget)} aria-label={"View " + project.title + " details"} aria-haspopup="dialog">Details <ArrowUpRight size={15} /></button>
           {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-demo">
             Live demo <ArrowUpRight size={17} />

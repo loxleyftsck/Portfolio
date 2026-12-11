@@ -1,22 +1,67 @@
+import useReducedMotion from '../hooks/useReducedMotion';
+import OpeningIntro from '../components/ui/OpeningIntro';
 import { GithubIcon } from '../components/ui/SocialIcons';
-import { lazy, Suspense, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Pause, Play } from 'lucide-react';
-import { meta, social } from '../data/portfolio';
+import { meta, projects, social } from '../data/portfolio';
 
-const HeroScene = lazy(() => import('../components/visuals/HeroScene'));
-const motionQuery = '(prefers-reduced-motion: reduce)';
-const subscribeMotion = (onChange: () => void) => {
-  const media = window.matchMedia(motionQuery);
-  media.addEventListener('change', onChange);
-  return () => media.removeEventListener('change', onChange);
-};
-const readReducedMotion = () => window.matchMedia(motionQuery).matches;
+function ScenePlaceholder() {
+  return <img className="scene-loading" src="/art/galaxy.webp"
+    alt="" width="820" height="765" decoding="async" />;
+}
 
-export default function Hero() {
+const HeroScene = lazy(() => import('../components/visuals/HeroScene')
+  .catch(() => ({ default: ScenePlaceholder })));
+const acuanDemo = projects.find(project => project.id === 'indogovrag')?.demo;
+
+export default function Hero({ audioRef }: { audioRef: RefObject<HTMLAudioElement | null> }) {
   const [paused, setPaused] = useState(false);
-  const [form, setForm] = useState<'chrome' | 'network'>('chrome');
-  const reducedMotion = useSyncExternalStore(subscribeMotion, readReducedMotion, () => false);
+  const [sceneRequested, setSceneRequested] = useState(false);
+  const visual = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  useEffect(() => {
+    if (sceneRequested || reducedMotion || !visual.current) return;
+    const pointsToHero = () => ['', '#main', '#hero'].includes(window.location.hash);
+    let waitingForAnchor = !pointsToHero();
+    let inView = false;
+    let cancelPending: (() => void) | undefined;
+    const schedule = () => {
+      if (waitingForAnchor || !inView || cancelPending || document.readyState !== 'complete') return;
+      const start = () => setSceneRequested(true);
+      if (typeof window.requestIdleCallback === 'function') {
+        const id = window.requestIdleCallback(start, { timeout: 1500 });
+        cancelPending = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(start, 300);
+        cancelPending = () => window.clearTimeout(id);
+      }
+    };
+    const onHashChange = () => {
+      if (pointsToHero()) {
+        waitingForAnchor = false;
+        schedule();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.15;
+      if (inView) schedule();
+      else {
+        waitingForAnchor = false;
+        cancelPending?.();
+        cancelPending = undefined;
+      }
+    }, { threshold: 0.15 });
+    observer.observe(visual.current);
+    window.addEventListener('load', schedule, { once: true });
+    window.addEventListener('hashchange', onHashChange);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('load', schedule);
+      window.removeEventListener('hashchange', onHashChange);
+      cancelPending?.();
+    };
+  }, [sceneRequested, reducedMotion]);
 
   return (
     <section id="hero" className="hero">
@@ -28,41 +73,42 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             {meta.title} <span>/</span> RAG & multi-agent systems
           </motion.p>
+          <OpeningIntro audioRef={audioRef} />
           <motion.h1 initial={reducedMotion ? false : { opacity: 0, y: 38 }}
             animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}>
             Herald<br /><span>Samuel<br />Ginting<span className="accent">.</span></span>
           </motion.h1>
-          <motion.div initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          <div className="hero-actions">
+            <a href="#projects" className="button button-primary">View Projects <ArrowUpRight size={18} /></a>
+            {acuanDemo && <a className="button button-quiet" href={acuanDemo} target="_blank" rel="noopener noreferrer">
+              Acuan Live Demo <ArrowUpRight size={16} aria-hidden="true" />
+            </a>}
+            <a aria-label="GitHub" href={social.github} className="button button-quiet" target="_blank" rel="noopener noreferrer">
+              <GithubIcon size={17} />
+            </a>
+          </div>
+          <motion.div className="hero-summary" initial={reducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.28 }}>
             <p className="hero-description">{meta.tagline}</p>
-            <div className="hero-actions">
-              <a href="#projects" className="button button-primary">View Projects <ArrowUpRight size={18} /></a>
-              <a href={social.github} className="button button-quiet" target="_blank" rel="noopener noreferrer">
-                <GithubIcon size={17} /> GitHub
-              </a>
-            </div>
+            {acuanDemo && (
+              <aside className="hero-feature" aria-label="Featured project">
+                <p>For Acuan, I built keyword search for Indonesian regulations and a view of the source passages behind each result.</p>
+              </aside>
+            )}
           </motion.div>
         </div>
-        <div className="hero-visual">
-          <Suspense fallback={<img className="scene-loading" src={form === 'network' ? '/art/network.svg' : '/art/chrome.webp'} alt="" width="1280" height="853" />}>
-            <HeroScene paused={paused} form={form} />
-          </Suspense>
-          <p className="scene-caption" aria-hidden="true">
-            <span>{form === 'network' ? '02 / NETWORK' : '01 / CHROME'}</span>
-            {form === 'network' ? 'Signals between nodes' : 'A study in motion'}
-          </p>
-          <div className="scene-controls" aria-label="Interactive sculpture controls">
-            <div className="scene-forms" role="group" aria-label="Sculpture form">
-              <button type="button" aria-pressed={form === 'chrome'} onClick={() => setForm('chrome')}>Chrome</button>
-              <button type="button" aria-pressed={form === 'network'} onClick={() => setForm('network')}>Network</button>
-            </div>
-            <button type="button" className="scene-pause" onClick={() => setPaused(value => !value)}
-              aria-label={reducedMotion ? 'Animation off: reduced motion enabled in device settings' : paused ? 'Resume sculpture animation' : 'Pause sculpture animation'}
-              disabled={reducedMotion} title={reducedMotion ? 'Animation is off because reduced motion is enabled in your device settings.' : undefined}>
-              {paused && !reducedMotion ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-              <span>{reducedMotion ? 'Motion off' : paused ? 'Resume' : 'Pause'}</span>
-            </button>
-          </div>
+        <div className="hero-visual" ref={visual}>
+          {sceneRequested && !reducedMotion ? (
+            <Suspense fallback={<ScenePlaceholder />}>
+              <HeroScene paused={paused} />
+            </Suspense>
+          ) : <ScenePlaceholder />}
+          <button type="button" className="scene-pause" onClick={() => setPaused(value => !value)}
+            aria-label={reducedMotion ? 'Animation off: reduced motion enabled in device settings' : paused ? 'Resume galaxy animation' : 'Pause galaxy animation'}
+            disabled={reducedMotion} title={reducedMotion ? 'Animation is off because reduced motion is enabled in your device settings.' : undefined}>
+            {paused && !reducedMotion ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+            <span>{reducedMotion ? 'Motion off' : paused ? 'Resume' : 'Pause'}</span>
+          </button>
         </div>
         <div className="hero-bottom">
           <p className="availability"><span />{meta.available ? 'Available for opportunities' : 'Building AI systems'}</p>

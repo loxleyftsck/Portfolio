@@ -1,16 +1,17 @@
+import useReducedMotion from '../../hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 
 const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Track Record', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ music }: { music: React.ReactNode }) {
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('#hero');
@@ -73,6 +74,7 @@ export default function Navbar() {
           </motion.a>)}
         </nav>
         <div className="nav-actions">
+          {music}
           <button type="button" onClick={toggle} className="icon-button"
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}

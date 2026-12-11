@@ -1,0 +1,36 @@
+import { ArrowUpRight } from 'lucide-react';
+import ProjectVideo from '../components/ui/ProjectVideo';
+import { meta, projects } from '../data/portfolio';
+import type { ProjectPageData } from '../data/projectPages';
+
+export default function ProjectPage({ page }: { page: ProjectPageData }) {
+  const project = projects.find(project => project.id === page.id);
+  if (!project) throw Error('Missing portfolio data for ' + page.id);
+  return (
+    <main className="shell project-page">
+      <nav aria-label="Breadcrumb"><a href="/#all-projects">← All projects</a></nav>
+      <article>
+        <header>
+          <p className="project-page-author">Case study by <a href="/#about">{meta.name}</a></p>
+          <h1>{page.title}</h1>
+          <p className="project-page-intro">{page.description}</p>
+          <div className="hero-actions">
+            {project.demo && <a href={project.demo} className="button button-primary">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {project.github && <a href={project.github} className="button button-quiet">{project.githubLabel ?? 'View source'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+          </div>
+        </header>
+        {project.walkthrough && <figure className="detail-evidence">
+          <ProjectVideo project={project} />
+          <figcaption>{project.walkthrough.caption}</figcaption>
+        </figure>}
+        {page.sections.map(section => (
+          <section key={section.heading}>
+            <h2>{section.heading}</h2>
+            <p>{section.body}</p>
+          </section>
+        ))}
+      </article>
+      <footer><a href="/#contact">Contact {meta.name} <ArrowUpRight size={16} aria-hidden="true" /></a></footer>
+    </main>
+  );
+}

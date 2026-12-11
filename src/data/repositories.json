@@ -1,0 +1,66 @@
+{
+  "live-stt-lab": {
+    "name": "live-stt-lab",
+    "createdAt": "2026-12-08T09:29:56Z"
+  },
+  "ritma": {
+    "name": "RITMA",
+    "createdAt": "2026-11-26T08:55:09Z"
+  },
+  "adaptive-cdss": {
+    "name": "adaptive-cdss-under-uncertainty",
+    "createdAt": "2026-01-01T18:02:46Z"
+  },
+  "equilibriumx": {
+    "name": "EquilibriumX-Multi-Agent-Negotiation-Sandbox",
+    "createdAt": "2025-12-30T16:00:41Z"
+  },
+  "luminawall": {
+    "name": "LuminaWall",
+    "createdAt": "2026-07-24T05:52:46Z"
+  },
+  "microllm": {
+    "name": "MicroLLM-PrivateStack",
+    "createdAt": "2026-01-13T07:21:13Z"
+  },
+  "indogovrag": {
+    "name": "IndoGovRAG",
+    "createdAt": "2025-12-17T06:31:57Z"
+  },
+  "careeros": {
+    "name": "CareerOS",
+    "createdAt": "2026-03-18T11:56:08Z"
+  },
+  "stockflowml": {
+    "name": "StockFlowML",
+    "createdAt": "2026-01-30T08:36:29Z"
+  },
+  "nexscan": {
+    "name": "HackClaw",
+    "createdAt": "2026-04-27T20:44:36Z"
+  },
+  "transit-demand": {
+    "name": "transit-demand-forecasting",
+    "createdAt": "2026-07-27T20:51:49Z"
+  },
+  "rl-minigrid": {
+    "name": "partial-observability-rl-minigrid",
+    "createdAt": "2025-12-23T00:21:01Z"
+  },
+  "carl-dtn": {
+    "name": "Routing-Berbasis-Sadar-Konteks",
+    "createdAt": "2025-06-22T10:22:38Z"
+  },
+  "bnb-staking": {
+    "name": "bnb-staking-dapp",
+    "createdAt": "2025-09-30T05:51:37Z"
+  },
+  "caiss": {
+    "name": "CAISS-Context-Aware-Intelligent-Scraping-System-",
+    "createdAt": "2026-01-24T22:38:39Z"
+  },
+  "bonku": {
+    "name": "BONKU",
+    "createdAt": "2025-12-21T03:42:55Z"
+  }
+}

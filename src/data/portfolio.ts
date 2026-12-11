@@ -5,6 +5,7 @@ export interface Project {
   id: string;
   title: string;
   description: string;
+  trackSummary?: string;
   tech: string[];
   category: Category[];
   github?: string;
@@ -12,6 +13,7 @@ export interface Project {
   githubLabel?: string;
   /** Live, clickable deployment. Only set when the URL actually resolves. */
   demo?: string;
+  walkthrough?: { src: string; caption: string; poster?: string };
   /** Project screenshot or clearly labeled explanatory diagram. */
   image?: { src: string; alt: string; caption?: string };
   gallery?: { src: string; alt: string; caption: string; label: string }[];
@@ -22,6 +24,66 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'live-stt-lab',
+    title: 'Live STT Lab',
+    description:
+      'A browser workbench for comparing speech-to-text adapters. Live A/B feeds the same audio to two adapters and shows captions side by side with timing measurements. Saved A/B highlights transcript differences and calculates word and character error rates against a reference.',
+    trackSummary: "Built a workbench that compares live speech-to-text adapters and scores saved transcripts.",
+    tech: ['React', 'TypeScript', 'Web Audio API', 'WebSockets'],
+    category: ['ml', 'web'],
+    demo: 'https://live-stt-lab-demo.loxley-capit-7259.chatgpt.site/?demo=1',
+    github: 'https://github.com/loxleyftsck/live-stt-lab',
+    image: {
+      src: '/projects/live-stt-lab.png',
+      alt: 'Live A/B workspace with two adapter transcripts, per-adapter latency, and highlighted differences.',
+    },
+    walkthrough: {
+      src: '/projects/live-stt-lab-trailer.mp4',
+      caption: 'The Live A/B interface compares sample captions from two simulated adapters. The timing values illustrate how the interface reports latency.',
+    },
+    caseStudy: {
+      problem: 'Transcription systems are hard to compare when they receive different audio or report timing in different ways.',
+      approach: 'Feed matching audio frames to both adapters and show interim and final captions with browser-observed timing.',
+      contribution: 'Built the Live A/B workbench and Saved A/B transcript comparison.',
+      outcome: 'The public demo uses simulated adapters. Saved A/B computes WER and CER from the supplied reference transcript.',
+    },
+  },
+  {
+    id: 'ai-signal-desk',
+    title: 'AI Signal Desk',
+    description:
+      'SIGNAL/DESK helps AI developers explore open-source tools. Filter agent skills by task, check their environment requirements and follow source links. GitHub Radar and MCP Hub organize repositories and servers for further research.',
+    tech: ['MCP', 'GitHub API'],
+    category: ['web', 'agents'],
+    demo: 'https://ai-signal-desk.loxleyherakd.chatgpt.site/',
+    image: {
+      src: '/projects/signal-desk.webp',
+      alt: 'SIGNAL/DESK homepage with links to articles and GitHub repositories alongside a list of AI tools.',
+    },
+    walkthrough: {
+      src: '/projects/signal-demo.mp4',
+      caption: 'Filter the Agent Skills library by Coding, then open the PostgreSQL Schema & Query Inspector in Quick view.',
+    },
+  },
+  {
+    id: 'ritma',
+    title: 'RITMA / LUNARA',
+    description:
+      'A local cycle and wellness tracker with an encrypted SQLite database. LUNARA brings mood, sleep and symptom logs into one dashboard and estimates the next period when enough history is available. Its optional Ollama integration matches questions to educational topics.',
+    trackSummary: "Built a cycle and wellness tracker with encrypted local storage.",
+    tech: ['JavaScript', 'Node.js', 'SQLite', 'Ollama'],
+    category: ['web'],
+    github: 'https://github.com/loxleyftsck/RITMA',
+    image: {
+      src: '/projects/ritma.webp',
+      alt: 'LUNARA welcome screen with a pastel illustration of a woman holding the Lumi mascot.',
+    },
+    walkthrough: {
+      src: '/projects/ritma-demo.mp4',
+      caption: 'Local UI preview with sample data. Explore the welcome screen, daily dashboard, mood tracker and cycle calendar.',
+    },
+  },
   {
     id: 'monitor-forecast-diagnose',
     title: 'Monitor. Forecast. Diagnose.',
@@ -83,6 +145,7 @@ export const projects: Project[] = [
       'A digital photobooth for people in different places to share a frame. The browser experience brings together room invitations, participant and pose selection, a shared countdown, and photostrip collages, with a warm editorial visual identity.',
     tech: [],
     category: ['web'],
+    walkthrough: { src: '/projects/foto-demo.mp4', caption: 'Open the photobooth and choose how many people and poses to include in a strip.' },
     demo: 'https://fotorame-room.loxleyherakd.chatgpt.site/',
     image: {
       src: '/projects/fotorame.webp',
@@ -94,6 +157,7 @@ export const projects: Project[] = [
     title: 'Adaptive CDSS',
     description:
       'Clinical decision support that has to decide whether a prescription is safe when half the patient record is missing. A rule layer catches the hard contraindications; an RL policy handles the ambiguous rest.',
+    trackSummary: "Evaluated a decision-support policy for incomplete patient records.",
     tech: ['Python', 'PyTorch', 'MLflow', 'DVC', 'Docker'],
     result: 'False-negative rate 12.18% → 0.25% over 1,000 decisions',
     category: ['ml', 'agents'],
@@ -105,6 +169,7 @@ export const projects: Project[] = [
     title: 'EquilibriumX',
     description:
       'Two agents haggle over a price. The RL half optimises for payoff, the LLM half writes the actual messages, so you can watch a bargaining strategy converge and read what it said while getting there.',
+    trackSummary: "Built a simulation where two agents learn to negotiate over price.",
     tech: ['Python', 'Reinforcement Learning', 'LLM', 'MLflow', 'Docker'],
     result: 'Converges toward Nash equilibrium price in bilateral bargaining',
     category: ['agents', 'ml'],
@@ -121,9 +186,11 @@ export const projects: Project[] = [
     title: 'LuminaWall',
     description:
       'A browser-based wallpaper studio with procedural styles, curated palettes, and previews for phones, tablets, and desktops. Canvas rendering runs in a Web Worker, with PNG exports up to 8K and no image uploads.',
+    trackSummary: "Built a browser studio for generating and exporting device wallpapers.",
     tech: ['Next.js 15', 'TypeScript', 'Canvas API', 'Web Workers', 'Tailwind v4'],
     category: ['web'],
     github: 'https://github.com/loxleyftsck/LuminaWall',
+    walkthrough: { src: '/projects/lumina-demo.mp4', caption: 'Open the studio and switch from pine forests to desert dunes and lunar arches.' },
     demo: 'https://lumina-wall-jet.vercel.app',
     image: {
       src: '/projects/luminawall-studio.webp',
@@ -136,6 +203,7 @@ export const projects: Project[] = [
     title: 'MicroLLM-PrivateStack',
     description:
       'A local LLM serving stack with an API layer, inference optimizations, caching, input validation, and audit logging. Memory use and security coverage depend on the deployment configuration.',
+    trackSummary: "Built a local LLM serving stack with caching, validation, and audit logging.",
     tech: ['Python', 'FastAPI', 'Ollama', 'Docker', 'React'],
     category: ['rag', 'infra'],
     github: 'https://github.com/loxleyftsck/MicroLLM-PrivateStack',
@@ -149,10 +217,12 @@ export const projects: Project[] = [
     title: 'Acuan (formerly IndoGovRAG)',
     description:
       'The latest evolution of IndoGovRAG: Indonesian regulation research with traceable source excerpts. This standalone portfolio demo uses BM25, curated synonyms, and extractive summaries over a bundled corpus; it does not run the full RAG or LLM pipeline.',
+    trackSummary: "Built a regulation search workflow that grew into the Acuan demo.",
     tech: ['Next.js', 'TypeScript', 'BM25', 'Vercel'],
     category: ['rag', 'web'],
     github: 'https://github.com/loxleyftsck/IndoGovRAG',
     githubLabel: 'IndoGovRAG source',
+    walkthrough: { src: '/projects/acuan-demo.mp4', caption: 'Search for "Pembebasan cukai", review the excerpt and open the source text.' },
     demo: 'https://acuan-portfolio-demo.vercel.app/',
     image: {
       src: '/projects/acuan-demo.webp',
@@ -164,6 +234,7 @@ export const projects: Project[] = [
     title: 'CareerOS',
     description:
       'Job matching that reads the posting instead of grepping it. Separate agents scout listings, score semantic fit, redraft the CV against each one, and run interview practice.',
+    trackSummary: "Built agents for job matching, CV tailoring, and interview practice.",
     tech: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'React'],
     category: ['agents', 'rag'],
     github: 'https://github.com/loxleyftsck/CareerOS',
@@ -173,6 +244,7 @@ export const projects: Project[] = [
     title: 'StockFlowML',
     description:
       'Next-day trend prediction on Indonesian exchange data, with DVC-versioned data, model evaluation, and a scheduled GitHub Actions retraining workflow. The most recent workflow runs failed during job setup and need investigation.',
+    trackSummary: "Built a stock trend prediction pipeline with versioned data and model evaluation.",
     tech: ['Python', 'DVC', 'MLflow', 'GitHub Actions', 'Docker'],
     result: 'Scheduled retraining configured; latest recorded runs failed during setup (June 2026)',
     category: ['ml', 'infra'],
@@ -187,20 +259,24 @@ export const projects: Project[] = [
     title: 'NexScan',
     description:
       'Port scanner in Go, goroutine pool with backpressure, protocol probes for SSH/HTTP/FTP/MySQL/Redis/RDP, TTL-based OS guessing, and a gRPC bridge so you can bolt on Python analysis plugins.',
+    trackSummary: "Built NexScan, a Go-based network diagnostics project in the HackClaw repository.",
     tech: ['Go', 'gRPC', 'Python', 'Concurrency'],
     result: 'Embedded CVE database covering 9 services, 4 evasion levels',
     category: ['infra'],
     github: 'https://github.com/loxleyftsck/HackClaw',
+    githubLabel: 'HackClaw source',
   },
   {
     id: 'transit-demand',
     title: 'Transit Demand Forecasting',
     description:
       'Hourly ridership per station on real MTA data. Most of the work was the unglamorous part, profiling and cleaning ~7.5 GB before LightGBM saw any of it, then Optuna tuning tracked in MLflow.',
+    trackSummary: "Built a reproducible subway ridership forecasting pipeline using hourly MTA data.",
     tech: ['Python', 'LightGBM', 'Optuna', 'MLflow', 'Pandas'],
-    result: 'Full test-set MAE: 25.06 LightGBM vs 42.24 last-week baseline',
+    result: 'One-hour test MAE: 25.06 LightGBM vs 42.24 last-week baseline',
     category: ['ml'],
     github: 'https://github.com/loxleyftsck/transit-demand-forecasting',
+    walkthrough: { src: '/projects/transit-demo.mp4', poster: '/projects/transit-benchmark.webp', caption: 'Compare five models over 24 hours, then switch stations. Chronos-2 had the lowest MAE (32.78 entries per station-hour). This exploratory benchmark reused a previously examined test window.' },
     demo: 'https://transit-demand-forecasting-portfoli.vercel.app',
     image: {
       src: '/projects/transit-pred.jpg',
@@ -213,6 +289,7 @@ export const projects: Project[] = [
     title: 'Partial-Observability RL',
     description:
       'Four RL paradigms, PPO, recurrent LSTM policies, curriculum learning and GAIL, trained on partially observed MiniGrid, with the debugging process written down rather than tidied away.',
+    trackSummary: "Compared reinforcement learning methods in partially observable environments.",
     tech: ['Python', 'PyTorch', 'PPO', 'GAIL', 'MiniGrid'],
     category: ['ml'],
     github: 'https://github.com/loxleyftsck/partial-observability-rl-minigrid',
@@ -222,6 +299,7 @@ export const projects: Project[] = [
     title: 'CARL-DTN',
     description:
       'Undergraduate research on routing in delay-tolerant networks, where nodes are rarely connected and there is no end-to-end path. Q-learning picks relays from multi-dimensional context, with adaptive copy control.',
+    trackSummary: "Studied delay-tolerant routing with Q-learning in THE ONE simulator.",
     tech: ['Java', 'THE ONE Simulator', 'Q-Learning'],
     category: ['ml'],
     github: 'https://github.com/loxleyftsck/Routing-Berbasis-Sadar-Konteks',
@@ -231,6 +309,7 @@ export const projects: Project[] = [
     title: 'BNB Staking DApp',
     description:
       'BEP-20 token with staking on BNB Smart Chain testnet, Solidity contracts, Hardhat deploy scripts and test suite, plus a minimal Next.js frontend for wallet connect, transfer and stake.',
+    trackSummary: "Built a testnet staking contract and frontend.",
     tech: ['Solidity', 'Hardhat', 'Next.js', 'BNB Chain'],
     category: ['web3'],
     github: 'https://github.com/loxleyftsck/bnb-staking-dapp',
@@ -240,6 +319,7 @@ export const projects: Project[] = [
     title: 'CAISS',
     description:
       'Desktop scraper that learns a per-domain request rhythm instead of hammering a fixed rate. XGBoost policy engine drives the throttle; ships as a cross-platform Electron app.',
+    trackSummary: "Built a desktop application with a learned request scheduling policy.",
     tech: ['Python', 'XGBoost', 'Electron', 'FastAPI', 'Docker'],
     category: ['ml', 'infra'],
     github: 'https://github.com/loxleyftsck/CAISS-Context-Aware-Intelligent-Scraping-System-',
@@ -249,6 +329,7 @@ export const projects: Project[] = [
     title: 'BONKU',
     description:
       'Personal finance app aimed at Indonesian users, transactions, dashboard, bite-sized financial literacy lessons, and AI summaries. Built deliberately on free tiers end to end.',
+    trackSummary: "Built a personal finance app for budgeting and financial literacy.",
     tech: ['Next.js', 'TypeScript', 'Supabase', 'Vercel', 'Tailwind'],
     category: ['web'],
     github: 'https://github.com/loxleyftsck/BONKU',
@@ -333,7 +414,7 @@ export const experiences: Experience[] = [
 // ─── SOCIAL / CONTACT ────────────────────────────────────────────────────────
 export const social = {
   github: 'https://github.com/loxleyftsck',
-  linkedin: 'https://www.linkedin.com/in/herald-michain-samuel-theo-ginting-9b70762a3/',
+  linkedin: 'https://www.linkedin.com/in/herald-ginting',
   email: 'heraldmsamueltheo@gmail.com',
 };
 

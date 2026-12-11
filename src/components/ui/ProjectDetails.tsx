@@ -1,3 +1,4 @@
+import ProjectVideo from './ProjectVideo';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -50,8 +51,8 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
         <p className="detail-eyebrow">Project overview</p>
         <div className="detail-project-nav" role="group" aria-label="Browse projects">
           <span>{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-          <button type="button" aria-label="Previous project" onClick={() => onNavigate(-1)}><ChevronLeft size={17} /></button>
-          <button type="button" aria-label="Next project" onClick={() => onNavigate(1)}><ChevronRight size={17} /></button>
+          <button type="button" aria-label="Previous project" disabled={total < 2} onClick={() => onNavigate(-1)}><ChevronLeft size={17} /></button>
+          <button type="button" aria-label="Next project" disabled={total < 2} onClick={() => onNavigate(1)}><ChevronRight size={17} /></button>
         </div>
         <button type="button" className="icon-button" aria-label="Close project details" onClick={requestClose} autoFocus>
           <X size={20} />
@@ -64,8 +65,14 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
         transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}>
       <h2 id="project-detail-title">{project.title}</h2>
       <p className="detail-description">{project.description}</p>
+      {project.walkthrough && (
+        <figure className="detail-evidence">
+          <ProjectVideo project={project} />
+          <figcaption>{project.walkthrough.caption}</figcaption>
+        </figure>
+      )}
       <AnimatePresence mode="wait" initial={false}>
-        {currentImage && <motion.figure key={currentImage.src} className="detail-evidence"
+        {(!project.walkthrough || project.gallery || project.id === 'transit-demand') && currentImage && <motion.figure key={currentImage.src} className="detail-evidence"
           initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}>
           <img src={currentImage.src} alt={currentImage.alt} decoding="async" />

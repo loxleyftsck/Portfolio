@@ -1,4 +1,5 @@
-import { motion, useReducedMotion, useScroll } from 'framer-motion';
+import useReducedMotion from '../../hooks/useReducedMotion';
+import { motion, useScroll } from 'framer-motion';
 
 export default function ScrollProgress() {
   const reduce = useReducedMotion();

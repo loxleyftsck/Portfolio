@@ -1,5 +1,6 @@
+import useReducedMotion from '../../hooks/useReducedMotion';
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 export default function Reveal({ children, className = '', delay = 0 }: {
   children: ReactNode; className?: string; delay?: number;

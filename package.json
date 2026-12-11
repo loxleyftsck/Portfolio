@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr scripts/prerender.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "sync:repositories": "node scripts/sync-repositories.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -10,15 +11,15 @@ import ScrollProgress from './components/ui/ScrollProgress';
 import BackgroundMusic from './components/ui/BackgroundMusic';
 
 export default function App() {
+  const audioRef = useRef<HTMLAudioElement>(null);
   return (
     <MotionConfig reducedMotion="user">
       <div className="app-shell">
         <a className="skip-link" href="#main">Skip to content</a>
         <ScrollProgress />
-        <BackgroundMusic />
-        <Navbar />
+        <Navbar music={<BackgroundMusic audioRef={audioRef} />} />
         <main id="main">
-          <Hero />
+          <Hero audioRef={audioRef} />
           <Projects />
           <About />
           <Experience />

@@ -1,5 +1,6 @@
+import useReducedMotion from '../hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useScroll, useTransform } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import { projects, filters } from '../data/portfolio';
 import type { Category, Project } from '../data/portfolio';
@@ -33,18 +34,17 @@ export default function Projects() {
     setSelected(null);
     requestAnimationFrame(() => detailTrigger.current?.focus({ preventScroll: true }));
   };
-  const navigateDetails = (direction: -1 | 1) => {
-    if (!selected) return;
-    const currentIndex = orderedProjects.findIndex(project => project.id === selected.id);
-    const nextIndex = (currentIndex + direction + orderedProjects.length) % orderedProjects.length;
-    setDetailDirection(direction);
-    setSelected(orderedProjects[nextIndex]);
-  };
-  const selectedIndex = selected ? orderedProjects.findIndex(project => project.id === selected.id) : -1;
   const search = query.trim().toLowerCase();
   const filtered = orderedProjects.filter(project =>
     (active === 'all' || project.category.includes(active)) &&
     [project.title, project.description, ...project.tech, ...project.category].join(' ').toLowerCase().includes(search));
+  const selectedIndex = selected ? filtered.findIndex(project => project.id === selected.id) : -1;
+  const navigateDetails = (direction: -1 | 1) => {
+    if (selectedIndex < 0 || filtered.length < 2) return;
+    const nextIndex = (selectedIndex + direction + filtered.length) % filtered.length;
+    setDetailDirection(direction);
+    setSelected(filtered[nextIndex]);
+  };
   const searchAll = (term = '') => {
     setActive('all');
     setQuery(term);
@@ -96,7 +96,7 @@ export default function Projects() {
         </motion.div>
       </div>
       {selected && <ProjectDetails project={selected} onClose={closeDetails} onNavigate={navigateDetails}
-        index={selectedIndex} total={orderedProjects.length} direction={detailDirection} />}
+        index={selectedIndex} total={filtered.length} direction={detailDirection} />}
     </section>
   );
 }

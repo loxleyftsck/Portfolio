@@ -19,6 +19,7 @@ export default function About() {
           <div className="about-copy">
             <p className="about-kicker">THE PERSON BEHIND THE SYSTEMS / 01</p>
             <h2>Curious about<br /><span className="muted-heading">how things connect.</span></h2>
+            <p>I’m {meta.fullName}, an AI engineer based in {meta.location}.</p>
             <p>My work began with routing in disconnected networks: how can a message find its way when there is no reliable path? That question grew into an interest in systems that make decisions with incomplete information.</p>
             <p>Today I explore retrieval, multi-agent systems, and applied machine learning. I enjoy working through the full process: shaping the data, building a useful interface, and making experiments easier to reproduce.</p>
             <div className="about-notes"><span>RETRIEVAL & SOURCES</span><span>MULTI-AGENT SYSTEMS</span><span>REPRODUCIBLE ML</span></div>
