@@ -50,6 +50,35 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'captcha-kucing',
+    title: 'CAPTCHA Kucing',
+    description:
+      'Can you prove you’re a cat? Pick one of four cats and pass six pixel-art challenges, from nudging a mug off a desk while your owner reads to chasing a laser. The whole game runs offline from a single HTML file.',
+    trackSummary: 'Built a pixel-art game with six cat challenges and a downloadable certificate.',
+    tech: ['JavaScript', 'HTML Canvas', 'Web Audio API'],
+    category: ['web'],
+    demo: 'https://loxleyftsck.github.io/captcha-kucing/',
+    github: 'https://github.com/loxleyftsck/captcha-kucing',
+    image: {
+      src: '/projects/captcha-kucing.png',
+      alt: 'An orange pixel-art cat sits on a desk above four character choices in Klub Meong.',
+    },
+    gallery: [
+      {
+        src: '/projects/captcha-kucing.png',
+        label: 'Choose a cat',
+        alt: 'The character picker with Oyen Barbar selected next to Tuxedo Elegan, Calico Manja and Void Misterius.',
+        caption: 'Each cat has its own expressions and meow. Play with a mouse, keyboard or touchscreen.',
+      },
+      {
+        src: '/projects/captcha-kucing-mug.png',
+        label: 'First challenge',
+        alt: 'A cat and a mug on a desk below a view of the owner reading a book.',
+        caption: 'Push the mug while the owner reads. Let go as soon as they look up.',
+      },
+    ],
+  },
+  {
     id: 'ai-signal-desk',
     title: 'AI Signal Desk',
     description:
