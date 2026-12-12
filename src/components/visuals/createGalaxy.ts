@@ -51,10 +51,12 @@ export function createGalaxy() {
   geometry.setAttribute('aRadius', new THREE.BufferAttribute(radii, 1));
   geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
   geometry.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+  const daylight = { value: false };
   const stars = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     uniforms: {
+      uDaylight: daylight,
       uPixelRatio: { value: 1 },
       uTurn: { value: 0 },
       uCore: { value: new THREE.Color() },
@@ -68,6 +70,7 @@ export function createGalaxy() {
       attribute float aRadius;
       attribute float aSize;
       attribute float aPhase;
+      uniform bool uDaylight;
       uniform float uPixelRatio;
       uniform float uTurn;
       varying float vRadius;
@@ -78,6 +81,15 @@ export function createGalaxy() {
         gl_PointSize = clamp(aSize * uPixelRatio * 18.0 / -view.z, 1.35, 6.5);
         vRadius = aRadius;
         vTwinkle = 0.88 + 0.12 * sin(aPhase + uTurn * 12.0);
+        if (uDaylight) {
+          // Keep the densest stars along the arms and fade scattered outer dust.
+          float r = length(position.xy) / ${maxRadius};
+          float phase = atan(position.y, position.x) - 3.7 * log(1.0 + 3.1 * r);
+          float lane = smoothstep(-0.2, 0.95, cos(2.0 * phase));
+          float focus = mix(1.0, lane, smoothstep(0.08, 0.32, r));
+          vTwinkle *= (0.18 + 0.82 * focus) * (1.0 - smoothstep(0.72, 1.03, r));
+          gl_PointSize *= 1.0 + 0.45 * focus;
+        }
       }
     `,
     fragmentShader: `
@@ -109,25 +121,76 @@ export function createGalaxy() {
   const halo = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uTint: { value: new THREE.Color() }, uOpacity: { value: 1 } },
+    uniforms: {
+      uDaylight: daylight,
+      uInk: { value: new THREE.Color('#202342') },
+      uCopper: { value: new THREE.Color('#c54b15') },
+      uTint: { value: new THREE.Color('#ffac53') },
+    },
     vertexShader: haloVertexShader,
     fragmentShader: `
       varying vec2 vUV;
+      uniform bool uDaylight;
+      uniform vec3 uInk;
+      uniform vec3 uCopper;
       uniform vec3 uTint;
-      uniform float uOpacity;
+
+      float hash(vec2 p) {
+        vec3 q = fract(p.xyx * vec3(0.1031, 0.1030, 0.0973));
+        q += dot(q, q.yzx + 33.33);
+        return fract((q.x + q.y) * q.z);
+      }
+
+      float noise2d(vec2 p) {
+        vec2 cell = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(cell), hash(cell + vec2(1, 0)), f.x),
+          mix(hash(cell + vec2(0, 1)), hash(cell + vec2(1)), f.x), f.y
+        );
+      }
+
+      // Paint the disc itself on light backgrounds so gaps between stars
+      // still carry the spiral silhouette at small screen sizes.
+      vec4 daylightDisc(vec2 p, float r, float wave) {
+        float clouds = 0.54 * noise2d(p * 12.0) + 0.30 * noise2d(p * 38.0)
+                     + 0.16 * noise2d(p * 103.0);
+        float phase = wave + 0.51 * (clouds - 0.5);
+        float gap = 1.0 - cos(2.0 * phase);
+        float ridge = exp(-5.0 * gap);
+        float mist = exp(-1.25 * gap);
+        float taper = 1.0 - smoothstep(0.48, 1.0, r);
+        float streak = exp(-18.0 * (1.0 - cos(2.0 * phase + 0.77)));
+        float density = (0.54 * ridge + 0.43 * mist + 0.24 * streak) * (0.48 + clouds);
+        float bulge = exp(-18.0 * r * r);
+        float opacity = taper * (density + 0.86 * bulge + 0.09 * clouds);
+        float inner = 1.0 - smoothstep(0.11, 0.44, r);
+        vec3 tint = mix(uInk, uCopper, inner * inner);
+        float glow = exp(-100.0 * r * r);
+        tint = mix(tint, uTint, glow);
+        tint = mix(tint, vec3(1.0, 0.96, 0.78), exp(-530.0 * r * r));
+        return vec4(tint, min(1.0, opacity));
+      }
+
       void main() {
         vec2 p = (vUV - 0.5) * 2.0;
         float r = length(p);
+        if (r >= 1.0) discard;
         float theta = atan(p.y, p.x + 0.00001);
         float bend = 3.7 * log(1.0 + 3.1 * r);
         float wave = theta - bend + 0.055 * sin(13.0 * r + theta);
-        float arm = exp(-5.5 * (1.0 - cos(2.0 * wave)));
-        float knots = 0.74 + 0.26 * sin(26.0 * r - 3.0 * theta);
-        float dust = arm * knots * smoothstep(0.05, 0.22, r) * (1.0 - smoothstep(0.48, 0.98, r));
-        float nucleus = exp(-240.0 * r * r);
-        float haze = 0.55 * exp(-25.0 * r * r) + 0.38 * dust;
-        vec3 tint = mix(uTint, vec3(1.0, 0.94, 0.78), nucleus);
-        gl_FragColor = vec4(tint, min(1.0, nucleus + haze) * uOpacity);
+        if (uDaylight) {
+          gl_FragColor = daylightDisc(p, r, wave);
+        } else {
+          float arm = exp(-5.5 * (1.0 - cos(2.0 * wave)));
+          float knots = 0.74 + 0.26 * sin(26.0 * r - 3.0 * theta);
+          float dust = arm * knots * smoothstep(0.05, 0.22, r) * (1.0 - smoothstep(0.48, 0.98, r));
+          float nucleus = exp(-240.0 * r * r);
+          float haze = 0.55 * exp(-25.0 * r * r) + 0.38 * dust;
+          vec3 tint = mix(uTint, vec3(1.0, 0.94, 0.78), nucleus);
+          gl_FragColor = vec4(tint, min(1.0, nucleus + haze) * 0.76);
+        }
         #include <colorspace_fragment>
       }
     `,
@@ -137,31 +200,31 @@ export function createGalaxy() {
   disc.add(core);
 
   let angle = 0;
-  let viewportScale = 1;
+  let compact = false;
   return {
     root,
     resize(width: number, pixelRatio: number) {
-      geometry.setDrawRange(0, width < 600 ? phoneStars : desktopStars);
+      compact = width < 600;
+      geometry.setDrawRange(0, compact ? phoneStars : desktopStars);
       stars.uniforms.uPixelRatio.value = pixelRatio;
-      viewportScale = width < 600 ? 1.27 : 1;
     },
     setTheme(dark: boolean) {
+      daylight.value = !dark;
       const blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
       stars.blending = blending;
       halo.blending = blending;
-      stars.uniforms.uCore.value.set(dark ? '#fff7e6' : '#ba6d30');
-      stars.uniforms.uGold.value.set(dark ? '#f5b06c' : '#a95832');
-      stars.uniforms.uArm.value.set(dark ? '#ff7034' : '#9d452d');
-      stars.uniforms.uDust.value.set(dark ? '#a56b4e' : '#724b46');
-      stars.uniforms.uRim.value.set(dark ? '#655f91' : '#665578');
-      stars.uniforms.uOpacity.value = dark ? 0.89 : 0.71;
-      halo.uniforms.uTint.value.set(dark ? '#ffac53' : '#e7a169');
-      halo.uniforms.uOpacity.value = dark ? 0.76 : 0.37;
+      stars.uniforms.uCore.value.set(dark ? '#fff7e6' : '#fffae5');
+      stars.uniforms.uGold.value.set(dark ? '#f5b06c' : '#ffb635');
+      stars.uniforms.uArm.value.set(dark ? '#ff7034' : '#ff823b');
+      stars.uniforms.uDust.value.set(dark ? '#a56b4e' : '#959eda');
+      stars.uniforms.uRim.value.set(dark ? '#655f91' : '#424973');
+      stars.uniforms.uOpacity.value = dark ? 0.89 : 0.95;
     },
     draw(delta: number, pointer: THREE.Vector2) {
       angle += delta * 0.082;
       root.rotation.set(-pointer.y * 0.07, pointer.x * 0.13, -0.57);
-      root.scale.setScalar(viewportScale);
+      const compactScale = daylight.value ? 1.14 : 1.27;
+      root.scale.setScalar(compact ? compactScale : 1);
       disc.rotation.set(0.96, 0, 0.42 + angle);
       stars.uniforms.uTurn.value = angle;
     },

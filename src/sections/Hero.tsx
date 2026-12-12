@@ -7,8 +7,7 @@ import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import { meta, projects, social } from '../data/portfolio';
 
 function ScenePlaceholder() {
-  return <img className="scene-loading" src="/art/galaxy.webp"
-    alt="" width="820" height="765" decoding="async" />;
+  return <div className="scene-fallback" aria-hidden="true" />;
 }
 
 const HeroScene = lazy(() => import('../components/visuals/HeroScene')

@@ -53,7 +53,7 @@ export default function HeroScene({ paused }: { paused: boolean }) {
       renderer.toneMappingExposure = dark ? 1.35 : 0.95;
       galaxy.setTheme(dark);
       particleMaterial.color.setHex(dark ? 0xff9d70 : 0xb93d08);
-      particleMaterial.opacity = dark ? 0.7 : 0.5;
+      particleMaterial.opacity = dark ? 0.7 : 0.16;
     };
     applyTheme();
     let visible = true;
@@ -168,7 +168,7 @@ export default function HeroScene({ paused }: { paused: boolean }) {
   return (
     <div className="scene-container" aria-hidden="true">
       <div className="scene-host" ref={hostRef} />
-      <img className="scene-fallback" src="/art/galaxy.webp" alt="" width="820" height="765" />
+      <div className="scene-fallback" />
     </div>
   );
 }
