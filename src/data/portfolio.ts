@@ -13,7 +13,7 @@ export interface Project {
   githubLabel?: string;
   /** Live, clickable deployment. Only set when the URL actually resolves. */
   demo?: string;
-  walkthrough?: { src: string; caption: string; poster?: string };
+  walkthrough?: { src: string; caption: string; poster?: string; withSound?: boolean; aspectRatio?: string };
   /** Project screenshot or clearly labeled explanatory diagram. */
   image?: { src: string; alt: string; caption?: string };
   gallery?: { src: string; alt: string; caption: string; label: string }[];
@@ -22,6 +22,54 @@ export interface Project {
   featured?: boolean;
   caseStudy?: { problem: string; approach: string; contribution: string; outcome: string };
 }
+
+const thetaScreens = [
+  {
+    src: '/projects/monitoring-overview.png?v=2', label: 'Forecast',
+    alt: 'THETA chart with measured CPU and GPU temperatures and dashed forecasts at one, five and fifteen minutes.',
+    caption: 'The CPU reads 97°C. The dashed line estimates 79.7°C in 15 minutes. The current alert stays critical.',
+  },
+  {
+    src: '/projects/monitoring-alerts.png?v=2', label: 'Alerts',
+    alt: 'Two critical CPU temperature alerts and one warning with host names replaced by demo labels.',
+    caption: 'Each alert pairs the observed temperature with the threshold it crossed.',
+  },
+  {
+    src: '/projects/monitoring-diagnostic.png?v=2', label: 'Diagnosis',
+    alt: 'Diagnostic report comparing temperatures and reporting coverage across anonymized racks.',
+    caption: 'An operator asks which rack is hottest. The assistant compares averages, peaks and the number of hosts reporting.',
+  },
+  {
+    src: '/projects/theta-public-demo.png', label: 'Demo',
+    alt: 'ThetaLab public simulation with 24 nodes, one warning and a rising CPU temperature on DEMO-24.',
+    caption: 'Choose “Temperatur meningkat” in the public demo to see a simulated CPU warning on DEMO-24.',
+  },
+  {
+    src: '/projects/monitoring-assistant-live.png?v=2', label: 'Copilot',
+    alt: 'Sample assistant response citing a CPU reading and the critical limit.',
+    caption: 'The demo assistant cites the reading behind its recommendation to check cooling.',
+  },
+  {
+    src: '/projects/monitoring-hosts.png?v=2', label: 'Racks',
+    alt: 'Rack inventory with anonymized hosts, sensor readings and status indicators.',
+    caption: 'Rack view groups hosts by cabinet and shows which devices have stopped reporting.',
+  },
+  {
+    src: '/projects/monitoring-analytics-live.png?v=2', label: 'Analytics',
+    alt: 'Host status distribution and rack temperature comparisons with locations hidden.',
+    caption: 'The fleet summary separates missing readings from normal temperatures.',
+  },
+  {
+    src: '/projects/monitoring-settings-live.png?v=2', label: 'Thresholds',
+    alt: 'CPU and GPU warning and critical settings with a color-coded temperature gauge.',
+    caption: 'A gauge previews how different thresholds classify a sample reading.',
+  },
+  {
+    src: '/projects/monitoring-landing.png?v=2', label: 'Landing',
+    alt: 'THETA Monitoring landing page showing a server aisle and the Monitor, Forecast, Diagnose headline.',
+    caption: 'The landing page introduces the monitoring workflow with demo data.',
+  },
+];
 
 export const projects: Project[] = [
   {
@@ -115,31 +163,26 @@ export const projects: Project[] = [
   },
   {
     id: 'monitor-forecast-diagnose',
-    title: 'Monitor. Forecast. Diagnose.',
-    description:
-      'A collaborative infrastructure monitoring application that brings hardware telemetry, short-term temperature forecasts, alerts, and diagnostic assistance together in one dashboard.',
+    title: 'THETA Monitoring',
+    demo: 'https://thetamontioringdemo.vercel.app/',
+    featured: true,
+    description: 'A data center monitoring system I worked on during my internship. Operators can compare live readings with temperature forecasts, investigate alerts and ask an AI assistant about server health. The public demo uses simulated readings and rule-based replies.',
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLite', 'LightGBM', 'Chart.js'],
     category: ['ml', 'infra', 'agents'],
-    image: {
-      src: '/projects/monitoring-landing.png',
-      alt: 'THETA Monitoring landing page introducing the Monitor, Forecast, Diagnose platform.',
-      caption: 'Landing page introducing the monitoring, forecasting, and diagnostic workflow.',
+    image: thetaScreens[0],
+    gallery: thetaScreens,
+    walkthrough: {
+      src: '/projects/theta-monitoring.mp4',
+      poster: '/projects/theta-monitoring.webp',
+      caption: 'The CPU is at 97°C. A forecast of 79.7°C in 15 minutes doesn’t clear the critical alert.',
+      withSound: true,
+      aspectRatio: '16 / 9',
     },
-    gallery: [
-      { src: '/projects/monitoring-landing.png', label: 'Landing', alt: 'THETA Monitoring landing page with the headline Monitor, Forecast, Diagnose.', caption: 'Landing page introducing the monitoring platform.' },
-      { src: '/projects/monitoring-analytics-live.png', label: 'Analytics', alt: 'Monitoring analytics view showing host status and temperatures by rack.', caption: 'Analytics view showing host status and rack temperatures.' },
-      { src: '/projects/monitoring-assistant-live.png', label: 'Diagnosis', alt: 'Diagnostic assistant showing an analysis of host telemetry.', caption: 'Diagnostic assistant analyzing host telemetry and temperature forecasts.' },
-      { src: '/projects/monitoring-settings-live.png', label: 'Settings', alt: 'Monitoring settings showing thermal thresholds and assistant status.', caption: 'Settings view for thermal thresholds and diagnostic assistant status.' },
-      { src: '/projects/monitoring-overview.png', label: 'Overview', alt: 'Archived monitoring overview with host telemetry and temperature forecasts.', caption: 'Archived capture: host status, sensor readings and thermal forecasts.' },
-      { src: '/projects/monitoring-hosts.png', label: 'Hosts', alt: 'Archived rack and host monitoring view with some network identifiers redacted.', caption: 'Archived capture: rack inventory and host reporting status; some identifiers are redacted.' },
-      { src: '/projects/monitoring-alerts.png', label: 'Alerts', alt: 'Archived hardware alert investigation view with some identifiers redacted.', caption: 'Archived capture: alerts and investigation actions; some identifiers are redacted.' },
-      { src: '/projects/monitoring-diagnostic.png', label: 'Assistant', alt: 'Archived diagnostic assistant response comparing rack temperatures, with some identifiers redacted.', caption: 'Archived capture: a diagnostic assistant response; some identifiers are redacted.' },
-    ],
     caseStudy: {
-      problem: 'Infrastructure operators need a clear view of device health, thermal warnings, and the context needed to investigate them.',
-      approach: 'The team combined telemetry dashboards, short-term temperature forecasts, alerts, and diagnostic assistance grounded in available monitoring evidence.',
-      contribution: 'I contributed to dashboard views, monitoring status consistency, diagnostic assistant improvements, testing, and technical documentation.',
-      outcome: 'The project includes a monitoring application, forecasting models, tests, documentation, and archived captures of the dashboard and diagnostic workflow.',
+      problem: 'A high CPU reading, a predicted spike and a missing sensor report call for different responses.',
+      approach: 'Our team combined host telemetry, threshold alerts and short-term forecasts with an assistant that checks available sensor evidence.',
+      contribution: 'I worked on the dashboard, status consistency across views, diagnostic assistant responses, testing and technical documentation.',
+      outcome: 'Operators can trace an alert to the reading that triggered it and compare affected hosts across racks. These screenshots use demo data or masked identifiers.',
     },
   },
   {

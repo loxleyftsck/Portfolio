@@ -2,6 +2,42 @@ export const siteOrigin = 'https://herald-samuel-ai-engineer.vercel.app';
 
 export const projectPages = [
   {
+    id: 'monitor-forecast-diagnose',
+    path: '/projects/theta-monitoring/',
+    title: 'THETA Monitoring',
+    description: 'During my internship, I helped build a dashboard and AI assistant for data center operators investigating thermal alerts and missing telemetry.',
+    sections: [
+      {
+        heading: 'Try the public simulation',
+        body: 'ThetaLab simulates 24 hosts across three racks. Choose “Temperatur meningkat” to follow a CPU warning on DEMO-24, then try “Sensor tidak tersedia” to explore a missing reading. The demo uses simulated forecasts and rule-based assistant replies. The following screenshots show the separate internship system with identifiers hidden.',
+        screen: 'Demo',
+      },
+      {
+        heading: 'Why a cooling forecast still shows a critical alert',
+        body: 'In this example, the CPU sensor reports 97°C. The 15-minute estimate is 79.7°C. Clearing the alert based on that estimate could hide an overheating server. THETA keeps the measured status visible and draws the forecast as a dashed line.',
+        screen: 'Forecast',
+      },
+      {
+        heading: 'Trace an alert to a sensor',
+        body: 'The alert queue pairs each measured temperature with the threshold it crossed. Operators can check the severity and decide which host to inspect first. A separate no-data state flags machines that have stopped reporting.',
+        screen: 'Alerts',
+      },
+      {
+        heading: 'Ask which rack is hottest',
+        body: 'The diagnostic assistant compares rack averages, peak readings and reporting coverage. Operators can check how many hosts contributed to each average before deciding where to investigate.',
+        screen: 'Diagnosis',
+      },
+      {
+        heading: 'How the team built and evaluated forecasts',
+        body: 'The system reads telemetry from PostgreSQL and stores history in SQLite. It estimates CPU and GPU temperatures at 1, 5 and 15 minutes, using LightGBM when the model and inputs are available. Evaluation pairs each forecast with a later reading for the same host, sensor and horizon. The screenshots illustrate the workflow. They do not establish forecast accuracy.',
+      },
+      {
+        heading: 'My contribution',
+        body: 'I contributed to dashboard views, consistent host status across screens, diagnostic assistant responses, testing and technical documentation. The examples use separate snapshots with demo labels or hidden identifiers. The internal dashboard is private.',
+      },
+    ],
+  },
+  {
     id: 'indogovrag',
     path: '/projects/acuan/',
     title: 'Acuan',

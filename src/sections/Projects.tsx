@@ -10,9 +10,10 @@ import Reveal from '../components/ui/Reveal';
 import Flagship from './Flagship';
 
 type Filter = 'all' | Category;
+const firstProjects = ['monitor-forecast-diagnose', 'transit-demand'];
 const orderedProjects = [
-  ...projects.filter(project => project.id === 'transit-demand'),
-  ...projects.filter(project => project.id !== 'transit-demand'),
+  ...firstProjects.flatMap(id => projects.filter(project => project.id === id)),
+  ...projects.filter(project => !firstProjects.includes(project.id)),
 ];
 
 export default function Projects() {

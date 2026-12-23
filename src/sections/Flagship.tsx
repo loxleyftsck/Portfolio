@@ -2,13 +2,23 @@ import ProjectVideo from '../components/ui/ProjectVideo';
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from '../components/ui/Reveal';
-import { projects } from '../data/portfolio';
+import { projects, type Project } from '../data/portfolio';
+import { findProjectPageById } from '../data/projectPages';
 
 const benchmarkSource = 'https://github.com/loxleyftsck/MicroLLM-PrivateStack/blob/d288017081600a217b8c722e10c17bc558cd1438/';
 
 const studies = [
   {
-    id: 'indogovrag', number: '01', label: 'DOCUMENT RETRIEVAL', title: 'Acuan',
+    id: 'monitor-forecast-diagnose', label: 'DATA CENTER MONITORING / INTERNSHIP', title: 'THETA Monitoring',
+    lead: 'A server can be overheating even when its temperature is forecast to fall.',
+    problem: 'How can operators tell which servers need attention now, especially when sensors stop reporting?',
+    approach: 'I worked on the dashboard and diagnostic assistant. We tied alerts to sensor readings, drew forecasts as dashed lines and flagged missing reports separately.',
+    evidence: 'CPU and GPU forecasts at 1, 5 and 15 minutes',
+    note: 'The public demo simulates 24 nodes across three racks. The film illustrates a reading from the anonymized internship screenshots.',
+    imageLabel: 'OPERATOR WORKFLOW', flow: ['Read sensors', 'Check alerts', 'Compare racks'],
+  },
+  {
+    id: 'indogovrag', label: 'DOCUMENT RETRIEVAL', title: 'Acuan',
     lead: 'Find the passage. Follow it to the source.',
     problem: 'Indonesian regulations are difficult to navigate when a useful answer is buried inside a long document.',
     approach: 'The portfolio demo searches a curated corpus with BM25 and returns extractive passages linked to their source.',
@@ -17,7 +27,7 @@ const studies = [
     imageLabel: 'WALKTHROUGH / REGULATION SEARCH', flow: ['Query', 'BM25 search', 'Source excerpts'],
   },
   {
-    id: 'transit-demand', number: '02', label: 'TIME-SERIES FORECASTING', title: 'Transit Demand Forecasting',
+    id: 'transit-demand', label: 'TIME-SERIES FORECASTING', title: 'Transit Demand Forecasting',
     lead: 'One-hour forecast: 40.7% lower mean absolute error than the previous-week baseline.',
     problem: 'Transit planning depends on knowing when and where passenger demand changes across a large network.',
     approach: 'A reproducible pipeline cleans hourly MTA data, trains LightGBM, and compares its predictions with a last-week baseline.',
@@ -26,7 +36,7 @@ const studies = [
     imageLabel: 'WALKTHROUGH / 24-HOUR BENCHMARK', flow: ['MTA data', 'LightGBM', 'Baseline comparison'],
   },
   {
-    id: 'microllm', number: '03', label: 'PRIVATE INFERENCE', title: 'MicroLLM-PrivateStack',
+    id: 'microllm', label: 'PRIVATE INFERENCE', title: 'MicroLLM-PrivateStack',
     lead: 'A closer look at private model serving.',
     problem: 'Running an LLM locally requires trade-offs between available memory, inference speed, and application security.',
     approach: 'A private inference stack combines an API layer, caching, inference, validation, and audit logging.',
@@ -58,25 +68,51 @@ function InferenceFlow({ src, alt }: { src: string; alt: string }) {
   </>;
 }
 
+function WorkflowPreview({ project }: { project: Project }) {
+  const { gallery = [], walkthrough } = project;
+  const [index, setIndex] = useState<number | null>(walkthrough ? null : 0);
+  const screen = index === null ? undefined : gallery[index];
+  return <div className="workflow-preview">
+    <div className="workflow-controls" role="group" aria-label="THETA monitoring views">
+      {walkthrough && <button type="button" aria-pressed={index === null} onClick={() => setIndex(null)}
+        aria-label="Film · 15s with sound">Film · 15s</button>}
+      {gallery.slice(0, 4).map((item, i) => (
+        <button key={item.src} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>
+          {item.label}
+        </button>
+      ))}
+    </div>
+    {screen ? (
+      <a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size ' + screen.label + ' screenshot in a new tab'}>
+        <img src={screen.src} alt={screen.alt} loading="lazy" decoding="async" />
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    ) : <ProjectVideo project={project} />}
+    <p aria-live="polite">{screen?.caption ?? walkthrough?.caption}</p>
+  </div>;
+}
+
 export default function Flagship() {
   return <div className="flagship" aria-labelledby="flagship-title">
     <Reveal className="flagship-heading">
-      <div><p className="flagship-kicker">SELECTED CASE STUDIES / 01—03</p><h2 id="flagship-title">A closer look.<br /><span className="muted-heading">From idea to system.</span></h2></div>
-      <div className="flagship-intro"><p>Three projects, three different questions. A look at the problems, decisions, and evidence behind the work.</p><a href="#all-projects">Browse all projects <ArrowUpRight size={15} /></a></div>
+      <div><p className="flagship-kicker">SELECTED CASE STUDIES / 01—{String(studies.length).padStart(2, '0')}</p><h2 id="flagship-title">A closer look.<br /><span className="muted-heading">From idea to system.</span></h2></div>
+      <div className="flagship-intro"><p>Explore how I approach server monitoring, document search, demand forecasting and private model inference.</p><a href="#all-projects">Browse all projects <ArrowUpRight size={15} /></a></div>
     </Reveal>
     <div className="flagship-list">
       {studies.map((study, index) => {
         const project = projects.find(item => item.id === study.id);
         if (!project?.image) return null;
+        const page = findProjectPageById(study.id);
         return <Reveal key={study.id} className="flagship-reveal" delay={index * 0.075}>
-          <article className="flagship-case">
+          <article className="flagship-case" id={study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : undefined}>
             <div className="flagship-content">
-              <div className="flagship-meta"><span>CASE STUDY / {study.number}</span><span>{study.label}</span></div>
+              <div className="flagship-meta"><span>CASE STUDY / {String(index + 1).padStart(2, '0')}</span><span>{study.label}</span></div>
               <h3>{study.title}</h3><p className="flagship-lead">{study.lead}</p>
               <dl className="flagship-story"><div><dt>THE QUESTION</dt><dd>{study.problem}</dd></div><div><dt>THE APPROACH</dt><dd>{study.approach}</dd></div></dl>
               <div className="case-flow"><p>PROCESS / SIMPLIFIED</p><ol>{study.flow.map(step => <li key={step}>{step}</li>)}</ol></div>
               <p className="flagship-evidence">{study.evidence}</p>
               <div className="flagship-actions">
+                {page && study.id === 'monitor-forecast-diagnose' && <a href={page.path}>Read case study <ArrowUpRight size={15} /></a>}
                 {study.id === 'microllm' && <>
                   <a href={benchmarkSource + 'docs/STRESS_TEST_RESULTS_2026-02-05.md'} target="_blank" rel="noopener noreferrer">Stress test <ArrowUpRight size={15} /></a>
                   <a href={benchmarkSource + 'docs/TEMPORAL_PERFORMANCE_REPORT.md'} target="_blank" rel="noopener noreferrer">Timing estimate <ArrowUpRight size={15} /></a>
@@ -87,7 +123,9 @@ export default function Flagship() {
               </div>
             </div>
             <figure className="flagship-figure">
-              {project.walkthrough ? (
+              {study.id === 'monitor-forecast-diagnose' && project.gallery ? (
+                <WorkflowPreview project={project} />
+              ) : project.walkthrough ? (
                 <ProjectVideo project={project} />
               ) : study.id === 'microllm' ? (
                 <InferenceFlow src={project.image.src} alt={project.image.alt} />
@@ -96,7 +134,7 @@ export default function Flagship() {
                   <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
                 </div>
               )}
-              <figcaption><span>{study.imageLabel}</span><span>{project.walkthrough?.caption} {study.note}</span></figcaption>
+              <figcaption><span>{study.imageLabel}</span><span>{!project.gallery && project.walkthrough?.caption} {study.note}</span></figcaption>
             </figure>
           </article>
         </Reveal>;

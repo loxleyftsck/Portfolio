@@ -14,7 +14,12 @@ export default function App() {
   const audioRef = useRef<HTMLAudioElement>(null);
   return (
     <MotionConfig reducedMotion="user">
-      <div className="app-shell">
+      <div className="app-shell" onPlayCapture={({ target, currentTarget }) => {
+        if (!(target instanceof HTMLMediaElement) || target.muted) return;
+        currentTarget.querySelectorAll<HTMLMediaElement>('audio, video').forEach(media => {
+          if (media !== target && !media.paused) media.pause();
+        });
+      }}>
         <a className="skip-link" href="#main">Skip to content</a>
         <ScrollProgress />
         <Navbar music={<BackgroundMusic audioRef={audioRef} />} />

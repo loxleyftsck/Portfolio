@@ -12,7 +12,7 @@ function ScenePlaceholder() {
 
 const HeroScene = lazy(() => import('../components/visuals/HeroScene')
   .catch(() => ({ default: ScenePlaceholder })));
-const acuanDemo = projects.find(project => project.id === 'indogovrag')?.demo;
+const thetaDemo = projects.find(project => project.id === 'monitor-forecast-diagnose')?.demo;
 
 export default function Hero({ audioRef }: { audioRef: RefObject<HTMLAudioElement | null> }) {
   const [paused, setPaused] = useState(false);
@@ -79,8 +79,8 @@ export default function Hero({ audioRef }: { audioRef: RefObject<HTMLAudioElemen
           </motion.h1>
           <div className="hero-actions">
             <a href="#projects" className="button button-primary">View Projects <ArrowUpRight size={18} /></a>
-            {acuanDemo && <a className="button button-quiet" href={acuanDemo} target="_blank" rel="noopener noreferrer">
-              Acuan Live Demo <ArrowUpRight size={16} aria-hidden="true" />
+            {thetaDemo && <a className="button button-quiet" href={thetaDemo} target="_blank" rel="noopener noreferrer">
+              THETA Live Demo <ArrowUpRight size={16} aria-hidden="true" />
             </a>}
             <a aria-label="GitHub" href={social.github} className="button button-quiet" target="_blank" rel="noopener noreferrer">
               <GithubIcon size={17} />
@@ -89,9 +89,9 @@ export default function Hero({ audioRef }: { audioRef: RefObject<HTMLAudioElemen
           <motion.div className="hero-summary" initial={reducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.28 }}>
             <p className="hero-description">{meta.tagline}</p>
-            {acuanDemo && (
+            {thetaDemo && (
               <aside className="hero-feature" aria-label="Featured project">
-                <p>For Acuan, I built keyword search for Indonesian regulations and a view of the source passages behind each result.</p>
+                <p>During my internship, I worked on THETA Monitoring, a dashboard and AI assistant for investigating server alerts.</p>
               </aside>
             )}
           </motion.div>

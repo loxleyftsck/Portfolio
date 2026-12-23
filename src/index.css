@@ -355,6 +355,33 @@ img { display: block; max-width: 100%; }
 @keyframes backdrop-exit { to { background: rgb(0 0 0 / 0); backdrop-filter: blur(0); } }
 
 /* Featured project narratives */
+@media (max-width: 700px) {
+  #theta-monitoring { row-gap: 0; }
+  #theta-monitoring .flagship-content { display: contents; }
+  #theta-monitoring :is(.flagship-meta, h3, .flagship-lead) { order: -2; }
+  #theta-monitoring .flagship-meta { gap: 4px 14px; margin-bottom: 14px; }
+  #theta-monitoring .flagship-lead { margin-bottom: 12px; }
+  #theta-monitoring .flagship-figure { margin-bottom: 24px; }
+}
+.workflow-preview { min-width: 0; container-type: inline-size; }
+.workflow-controls { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vw, 26px); margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.workflow-controls button { min-height: 44px; color: var(--muted); font-weight: 500; font-size: 13px; background: none; border: 0; padding: 0 2px; border-bottom: 2px solid transparent; }
+@container (max-width: 400px) {
+  .workflow-controls { justify-content: space-between; gap: 2px; }
+  .workflow-controls button { font-size: 12px; padding-inline: 0; }
+}
+.workflow-controls button:hover, .workflow-controls button[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); }
+.workflow-preview a { position: relative; display: grid; aspect-ratio: 1.5; border-radius: 10px; background: #0a0a0c; }
+.workflow-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.workflow-preview a svg { position: absolute; top: 8px; right: 8px; background: #171719; color: #fff; border-radius: 50%; padding: 6px; width: 30px; height: 30px; }
+.workflow-preview a:hover svg, .workflow-preview a:focus-visible svg { background: #b93d08; }
+.workflow-preview p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 14px 0 0; min-height: 3.2em; }
+.case-screen { margin: 22px 0 0; }
+.case-screen img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 8px; }
+.case-screen span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accent); font-size: 13px; }
+[data-project="monitor-forecast-diagnose"] .project-visual { background: #0a0a0c; }
+[data-project="monitor-forecast-diagnose"] .project-visual img { padding: 0; }
+
 .flagship { margin-bottom: 144px; }
 .flagship-heading { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: end; margin-bottom: 58px; }
 .flagship-kicker, .flagship-meta, .flagship-story dt, .flagship-figure figcaption span:first-child { font: 10px/1.5 'IBM Plex Mono', monospace; letter-spacing: .07em; }

@@ -14,21 +14,30 @@ export default function ProjectPage({ page }: { page: ProjectPageData }) {
           <p className="project-page-author">Case study by <a href="/#about">{meta.name}</a></p>
           <h1>{page.title}</h1>
           <p className="project-page-intro">{page.description}</p>
-          <div className="hero-actions">
+          {(project.demo || project.github) && <div className="hero-actions">
             {project.demo && <a href={project.demo} className="button button-primary">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
             {project.github && <a href={project.github} className="button button-quiet">{project.githubLabel ?? 'View source'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
-          </div>
+          </div>}
         </header>
         {project.walkthrough && <figure className="detail-evidence">
           <ProjectVideo project={project} />
           <figcaption>{project.walkthrough.caption}</figcaption>
         </figure>}
-        {page.sections.map(section => (
-          <section key={section.heading}>
-            <h2>{section.heading}</h2>
-            <p>{section.body}</p>
-          </section>
-        ))}
+        {page.sections.map(section => {
+          const screen = 'screen' in section ? project.gallery?.find(item => item.label === section.screen) : undefined;
+          return (
+            <section key={section.heading}>
+              <h2>{section.heading}</h2>
+              <p>{section.body}</p>
+              {screen && <figure className="case-screen">
+                <a href={screen.src} target="_blank" rel="noopener noreferrer">
+                  <img src={screen.src} alt={screen.alt} loading="lazy" />
+                  <span>View full size <ArrowUpRight size={15} aria-hidden="true" /></span>
+                </a>
+              </figure>}
+            </section>
+          );
+        })}
       </article>
       <footer><a href="/#contact">Contact {meta.name} <ArrowUpRight size={16} aria-hidden="true" /></a></footer>
     </main>
