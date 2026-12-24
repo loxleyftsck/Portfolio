@@ -7,7 +7,6 @@ import { forwardRef, type PointerEvent } from 'react';
 import type { Project } from '../../data/portfolio';
 
 const art: Record<string, string> = {
-  equilibriumx: '/art/dialogue.webp',
   luminawall: '/art/attractor.webp',
 };
 

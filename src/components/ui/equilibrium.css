@@ -1,0 +1,61 @@
+.eq-replay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.eq-replay .film-player { display: contents; }
+.eq-replay .study-video, .eq-history { grid-column: 1 / -1; min-width: 0; }
+.eq-replay .film-player > .film-expand { grid-area: 2 / 2; }
+.eq-toggle {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+.eq-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.eq-toggle:hover { color: var(--accent); }
+.eq-offers, .eq-chapters { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eq-offers button {
+  --agent: #577408;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--agent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.eq-offers [data-agent="Retailer"] { --agent: #7042ad; }
+.dark .eq-offers button { --agent: #cdf678; }
+.dark .eq-offers [data-agent="Retailer"] { --agent: #c4a5ff; }
+.eq-offers span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--agent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.eq-offers strong { display: block; margin-top: 4px; font-size: clamp(17px, 3cqi, 23px); }
+.eq-offers button:is(:hover, [aria-current]) {
+  border-color: var(--agent);
+  background: color-mix(in srgb, var(--agent) 12%, transparent);
+}
+.eq-chapters { margin-top: 6px; gap: 2px; grid-template-columns: 1fr 1fr 1fr 1.3fr 1fr; }
+.eq-chapters button { min-height: 44px; border-bottom: 2px solid var(--line); font-size: 13px; color: var(--muted); }
+.eq-chapters button:is(:hover, [aria-current]) { border-color: var(--accent); color: var(--fg); }
+@container (max-width: 560px) {
+  .eq-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 335px) {
+  .eq-toggle, .eq-replay .film-expand { gap: 4px; font-size: 12px; }
+  .eq-offers button { padding: 7px; }
+  .eq-chapters button { font-size: 11px; }
+}

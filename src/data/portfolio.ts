@@ -15,10 +15,11 @@ export interface Project {
   demo?: string;
   walkthrough?: {
     src: string;
+    mobileSrc?: string;
     caption: string;
     poster?: string;
     withSound?: boolean;
-    tour?: 'lunara';
+    tour?: 'lunara' | 'equilibriumx';
     aspectRatio?: string;
     tracks?: { src: string; lang: string; label: string; kind: 'captions' | 'subtitles' }[];
   };
@@ -359,16 +360,27 @@ export const projects: Project[] = [
     id: 'equilibriumx',
     title: 'EquilibriumX',
     description:
-      'Two agents haggle over a price. The RL half optimises for payoff, the LLM half writes the actual messages, so you can watch a bargaining strategy converge and read what it said while getting there.',
-    trackSummary: "Built a simulation where two agents learn to negotiate over price.",
+      'A supplier and a retailer take turns naming a price. Replay each offer to see when a deal becomes profitable for both agents.',
+    trackSummary: 'Built a two-agent bargaining simulator with a replay of each offer.',
     tech: ['Python', 'Reinforcement Learning', 'LLM', 'MLflow', 'Docker'],
-    result: 'Converges toward Nash equilibrium price in bilateral bargaining',
+    result: 'Demo run · 4 offers · $6,606.70 accepted',
     category: ['agents', 'ml'],
     github: 'https://github.com/loxleyftsck/EquilibriumX-Multi-Agent-Negotiation-Sandbox',
     image: {
-      src: '/projects/equilibrium-concept.svg',
-      alt: 'Conceptual illustration of reinforcement learning strategy, an LLM message, and repeated negotiation rounds.',
-      caption: 'A simplified illustration based on the project description, not an implementation diagram.',
+      src: '/projects/equilibriumx.webp',
+      alt: 'Lime and violet rings represent the supplier and retailer in EquilibriumX.',
+    },
+    walkthrough: {
+      src: '/projects/equilibriumx.mp4',
+      mobileSrc: '/projects/equilibriumx-web.mp4',
+      aspectRatio: '16 / 9',
+      withSound: true,
+      tour: 'equilibriumx',
+      caption: 'Select a price to replay that offer. The film rounds prices to the nearest dollar.',
+      tracks: [
+        { src: '/projects/equilibriumx-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+        { src: '/projects/equilibriumx-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+      ],
     },
     featured: true,
   },

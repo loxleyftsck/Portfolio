@@ -258,6 +258,26 @@ export const projectPages = [
       },
     ],
   },
+  {
+    id: 'equilibriumx',
+    path: '/projects/equilibriumx/',
+    title: 'EquilibriumX',
+    description: 'A supplier wants a higher price. A retailer wants a lower one. Follow four offers in a two-agent negotiation simulator to see where they agree.',
+    sections: [
+      {
+        heading: 'Where can both agents gain?',
+        body: 'The supplier pays $5,771.90 for the goods. The retailer values them at $7,155.82. A price between those two amounts leaves both agents with a positive margin.',
+      },
+      {
+        heading: 'Replay the negotiation',
+        body: 'The first three offers fall outside that range. On the fourth turn, the retailer offers $6,606.70 and the supplier accepts. This demo uses randomly sampled prices and mock messages with seed 321. It illustrates one run and does not establish that a trained strategy reaches a Nash equilibrium.',
+      },
+      {
+        heading: 'What did each agent earn?',
+        body: 'The supplier earns $834.81 above cost and the retailer saves $549.12 against its valuation. The simulator divides each margin by 10,000 and applies a 1% discount per turn. After four turns the rewards are 0.0802 for the supplier and 0.0527 for the retailer.',
+      },
+    ],
+  },
 ] as const;
 
 export type ProjectPageData = (typeof projectPages)[number];

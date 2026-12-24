@@ -2,6 +2,7 @@ import { Maximize, X } from 'lucide-react';
 import { useRef } from 'react';
 import type { Project } from '../../data/portfolio';
 import LunaraTour from './LunaraTour';
+import EquilibriumReplay from './EquilibriumReplay';
 
 type Film = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
@@ -13,8 +14,12 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
 
   const video = <video ref={player} className="study-video" controls muted={!walkthrough.withSound} playsInline preload="none"
     style={{ aspectRatio: walkthrough.aspectRatio }}
-    src={walkthrough.src} poster={walkthrough.poster ?? image?.src}
+    src={walkthrough.mobileSrc ? undefined : walkthrough.src} poster={walkthrough.poster ?? image?.src}
     aria-label={title + ' walkthrough. ' + walkthrough.caption}>
+    {walkthrough.mobileSrc && <>
+      <source media="(max-width: 760px)" src={walkthrough.mobileSrc} type="video/mp4" />
+      <source src={walkthrough.src} type="video/mp4" />
+    </>}
     {walkthrough.tracks?.map(track => (
       <track key={track.lang} kind={track.kind} srcLang={track.lang} label={track.label} src={track.src} />
     ))}
@@ -81,6 +86,9 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
       </button>
     </dialog>
   </div>;
+  if (walkthrough.tour === 'equilibriumx') {
+    return <EquilibriumReplay player={player} playChapter={playChapter}>{filmPlayer}</EquilibriumReplay>;
+  }
   return walkthrough.tour === 'lunara'
     ? <LunaraTour player={player} playChapter={playChapter}>{filmPlayer}</LunaraTour>
     : filmPlayer;
