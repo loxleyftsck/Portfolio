@@ -30,8 +30,8 @@ const studies = [
     problem: 'Transit planning depends on knowing when and where passenger demand changes across a large network.',
     approach: 'A reproducible pipeline cleans hourly MTA data, trains LightGBM, and compares its predictions with a last-week baseline.',
     evidence: 'Test MAE: 25.06 LightGBM vs 42.24 last-week baseline · 428 stations',
-    note: 'The one-hour result covers the full test set.',
-    imageLabel: 'WALKTHROUGH / 24-HOUR BENCHMARK', flow: ['MTA data', 'LightGBM', 'Baseline comparison'],
+    note: 'The 40.7% reduction covers all 428 stations.',
+    imageLabel: 'ONE-HOUR FORECAST / 15s FILM WITH SOUND', flow: ['MTA data', 'LightGBM', 'Baseline comparison'],
   },
   {
     id: 'microllm', label: 'PRIVATE INFERENCE', title: 'MicroLLM-PrivateStack',

@@ -31,6 +31,10 @@ export default function ProjectPage({ page }: { page: ProjectPageData }) {
             <section key={section.heading}>
               <h2>{section.heading}</h2>
               <p>{section.body}</p>
+              {'walkthrough' in section && <figure className="case-screen detail-evidence">
+                <ProjectVideo project={{ title: section.heading, walkthrough: section.walkthrough }} />
+                <figcaption>{section.walkthrough.caption}</figcaption>
+              </figure>}
               {screen && <figure className="case-screen">
                 <a href={screen.src} target="_blank" rel="noopener noreferrer">
                   <img src={screen.src} alt={screen.alt} loading="lazy" />

@@ -370,7 +370,13 @@ export const projects: Project[] = [
     result: 'One-hour test MAE: 25.06 LightGBM vs 42.24 last-week baseline',
     category: ['ml'],
     github: 'https://github.com/loxleyftsck/transit-demand-forecasting',
-    walkthrough: { src: '/projects/transit-demo.mp4', poster: '/projects/transit-benchmark.webp', caption: 'Compare five models over 24 hours, then switch stations. Chronos-2 had the lowest MAE (32.78 entries per station-hour). This exploratory benchmark reused a previously examined test window.' },
+    walkthrough: {
+      src: '/projects/transit.mp4',
+      poster: '/projects/transit.webp',
+      caption: 'At 5 pm on April 17, 2024, LightGBM predicted 14,439 entries at Times Sq–42 St. The station recorded 16,019.',
+      withSound: true,
+      aspectRatio: '16 / 9',
+    },
     demo: 'https://transit-demand-forecasting-portfoli.vercel.app',
     image: {
       src: '/projects/transit-pred.jpg',

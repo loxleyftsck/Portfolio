@@ -62,7 +62,15 @@ export const projectPages = [
     description: 'Hourly subway ridership forecasting across 428 stations, with separate one-hour and 24-hour evaluations against weekly baselines.',
     sections: [
       { heading: 'One-hour forecast', body: 'LightGBM produced a test MAE of 25.06 entries per station-hour against 42.24 for the last-week baseline, a 40.7% reduction. The result covers the full one-hour test set across 428 stations.' },
-      { heading: 'Exploratory 24-hour benchmark', body: 'The separate 24-hour study compares five models. Chronos-2 recorded the lowest MAE at 32.78 entries per station-hour. This benchmark reused a previously examined test window.' },
+      {
+        heading: 'Exploratory 24-hour benchmark',
+        body: 'The separate 24-hour study compares five models. Chronos-2 recorded the lowest MAE at 32.78 entries per station-hour. This benchmark reused a previously examined test window.',
+        walkthrough: {
+          src: '/projects/transit-demo.mp4',
+          poster: '/projects/transit-benchmark.webp',
+          caption: 'Compare the five forecasts over 24 hours, then switch stations in the dashboard.',
+        },
+      },
     ],
   },
   {

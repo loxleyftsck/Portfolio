@@ -4,7 +4,7 @@ import type { Project } from '../../data/portfolio';
 
 type Film = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
-export default function ProjectVideo({ project }: { project: Project }) {
+export default function ProjectVideo({ project }: { project: Pick<Project, 'title' | 'walkthrough' | 'image'> }) {
   const { walkthrough, image, title } = project;
   const player = useRef<Film>(null);
   const theater = useRef<HTMLDialogElement>(null);
