@@ -7,7 +7,6 @@ import { forwardRef, type PointerEvent } from 'react';
 import type { Project } from '../../data/portfolio';
 
 const art: Record<string, string> = {
-  'adaptive-cdss': '/art/chrome.webp',
   equilibriumx: '/art/dialogue.webp',
   luminawall: '/art/attractor.webp',
 };

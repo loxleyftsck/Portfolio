@@ -316,12 +316,43 @@ export const projects: Project[] = [
     id: 'adaptive-cdss',
     title: 'Adaptive CDSS',
     description:
-      'Clinical decision support that has to decide whether a prescription is safe when half the patient record is missing. A rule layer catches the hard contraindications; an RL policy handles the ambiguous rest.',
+      'A prescription review simulation that pairs Q-learning with explicit rules. It tests when those rules should override the model if parts of the record are missing.',
     trackSummary: "Evaluated a decision-support policy for incomplete patient records.",
     tech: ['Python', 'PyTorch', 'MLflow', 'DVC', 'Docker'],
-    result: 'False-negative rate 12.18% → 0.25% over 1,000 decisions',
+    result: '2 severe risks missed in 1,000 simulated episodes',
     category: ['ml', 'agents'],
     github: 'https://github.com/loxleyftsck/adaptive-cdss-under-uncertainty',
+    image: {
+      src: '/projects/cdss-poster.webp',
+      alt: 'Adaptive CDSS film poster with a blue and white capsule.',
+    },
+    walkthrough: {
+      src: '/projects/cdss.mp4',
+      withSound: true,
+      aspectRatio: '16 / 9',
+      caption: 'In this 15-second illustration, a rule changes the model’s approval to a warning. The example is fictional and the results come from a simulation.',
+      tracks: [
+        { src: '/projects/cdss-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+        { src: '/projects/cdss-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+      ],
+    },
+    gallery: [
+      {
+        src: '/projects/cdss-mask.webp', label: 'Missing data',
+        alt: 'Four of ten rows are hidden in an illustration of incomplete records.',
+        caption: 'Each condition has a 40% chance of being hidden. The number missing varies from record to record.',
+      },
+      {
+        src: '/projects/cdss-veto.webp', label: 'Veto',
+        alt: 'The visible risk score is 5. APPROVE is crossed out and replaced with WARN.',
+        caption: 'At scores from 3 to 7, the rule overrides an approval. Here the score is 5.',
+      },
+      {
+        src: '/projects/cdss-results.webp', label: 'Results',
+        alt: 'Two highlighted dots in a grid of 1,000 represent severe risks missed in the simulation.',
+        caption: 'The project reports two missed severe risks across 1,000 episodes. The positions of the dots are illustrative.',
+      },
+    ],
     featured: true,
   },
   {

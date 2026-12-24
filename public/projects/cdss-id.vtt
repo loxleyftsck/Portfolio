@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.490
+[Petikan cello]
+Adaptive CDSS memeriksa resep simulasi.
+
+00:00:02.570 --> 00:00:05.080
+Tiap kondisi punya peluang 40%
+untuk disembunyikan dari model.
+
+00:00:05.180 --> 00:00:07.470
+Skor risiko 5. Dalam contoh ini,
+Q-learning memilih APPROVE.
+
+00:00:07.560 --> 00:00:10.160 line:8%
+[Klik pengunci] Aturan veto mengubah
+persetujuan menjadi peringatan.
+
+00:00:10.320 --> 00:00:12.700
+Dua risiko berat terlewat
+dalam 1.000 episode simulasi.
+
+00:00:12.880 --> 00:00:14.980
+Adaptive CDSS oleh Herald Samuel Ginting.
+[Musik mereda]

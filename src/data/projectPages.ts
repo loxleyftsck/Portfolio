@@ -235,6 +235,29 @@ export const projectPages = [
       },
     ],
   },
+  {
+    id: 'adaptive-cdss',
+    path: '/projects/adaptive-cdss/',
+    title: 'Adaptive CDSS',
+    description: 'When should a rule override a learned decision? This prescription review simulation tests a Q-learning agent against incomplete records.',
+    sections: [
+      {
+        heading: 'Hide part of the record',
+        body: 'The simulator keeps a complete record for evaluation but hides each condition from the agent with a probability of 40%. The agent has to decide using just the information it can see.',
+        screen: 'Missing data',
+      },
+      {
+        heading: 'Follow one decision',
+        body: 'At a visible risk score of 8 or higher, the rules immediately suggest an alternative. Below 8, the Q-learning agent proposes an action. In this example the score is 5 and the agent proposes approval. A rule changes that approval to a warning because the score falls between 3 and 7.',
+        screen: 'Veto',
+      },
+      {
+        heading: 'Check what the model missed',
+        body: 'The evaluation counts a miss when the system approves a simulated prescription with a full-record risk score of at least 8. The project README reports two such misses across 1,000 episodes. These results describe the simulator only. Clinical performance remains untested here.',
+        screen: 'Results',
+      },
+    ],
+  },
 ] as const;
 
 export type ProjectPageData = (typeof projectPages)[number];

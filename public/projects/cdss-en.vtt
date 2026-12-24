@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.490
+[Plucked cello]
+Adaptive CDSS simulates prescription review.
+
+00:00:02.570 --> 00:00:05.080
+Each condition has a 40% chance
+of being hidden from the model.
+
+00:00:05.180 --> 00:00:07.470
+Risk score 5. In this example,
+Q-learning chooses APPROVE.
+
+00:00:07.560 --> 00:00:10.160 line:8%
+[Latch clicks] A rule changes
+the approval to a warning.
+
+00:00:10.320 --> 00:00:12.700
+Two severe risks went undetected
+in 1,000 simulated episodes.
+
+00:00:12.880 --> 00:00:14.980
+Adaptive CDSS by Herald Samuel Ginting.
+[Music fades]
