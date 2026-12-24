@@ -197,6 +197,13 @@ export const projects: Project[] = [
       alt: 'Stock forecasting dashboard showing model selection, forecast metrics, and a chart of actual and predicted prices.',
       caption: 'Stock forecasting dashboard showing model selection and historical predictions.',
     },
+    walkthrough: {
+      src: '/projects/forecasting-film.mp4',
+      poster: '/projects/forecasting-film.webp',
+      caption: 'TiRex-2 had the lowest RMSE among five models in this BBCA.JK backtest. The film also shows a rainfall forecast for Jakarta. The chart is reconstructed from dashboard screenshots.',
+      withSound: true,
+      aspectRatio: '16 / 9',
+    },
     gallery: [
       { src: '/projects/forecasting-dashboard.jpg', label: 'Stocks', alt: 'Stock forecasting dashboard with model selection and a chart of actual and predicted prices.', caption: 'Explore historical stock data and forecasts by model.' },
       { src: '/projects/forecasting-home.jpg', label: 'Home', alt: 'Forecasting application home page.', caption: 'The application home page introduces its forecasting tools.' },
