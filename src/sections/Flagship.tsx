@@ -42,6 +42,15 @@ const studies = [
     note: 'The test measured end-to-end response times for five requests. The first included model warm-up. Hardware and peak RAM were unreported.',
     imageLabel: 'ARCHITECTURE / PRIVATE LLM STACK', flow: ['API', 'Cache / inference', 'Audit log'],
   },
+  {
+    id: 'live-stt-lab', label: 'SPEECH RECOGNITION', title: 'Live STT Lab',
+    lead: 'Did you hear “desk” or “deck”?',
+    problem: 'How quickly does each adapter produce a caption, and which words does it miss?',
+    approach: 'I stream the same audio to both adapters, time their captions in the browser and compare the saved transcripts with a reference.',
+    evidence: 'Word error rate on one simulated sentence · A 0% · B 14.3% (1 of 7 words)',
+    note: 'The film uses a single seven-word example.',
+    imageLabel: 'LIVE A/B / 15s FILM WITH SOUND', flow: ['Record once', 'Compare captions', 'Score errors'],
+  },
 ] as const;
 
 function InferenceFlow({ src, alt }: { src: string; alt: string }) {
@@ -100,7 +109,7 @@ export default function Flagship() {
   return <div className="flagship" aria-labelledby="flagship-title">
     <Reveal className="flagship-heading">
       <div><p className="flagship-kicker">SELECTED CASE STUDIES / 01—{String(studies.length).padStart(2, '0')}</p><h2 id="flagship-title">A closer look.<br /><span className="muted-heading">From idea to system.</span></h2></div>
-      <div className="flagship-intro"><p>Explore how I approach server monitoring, document search, demand forecasting and private model inference.</p><a href="#all-projects">Browse project gallery <ArrowUpRight size={15} /></a></div>
+      <div className="flagship-intro"><p>Explore how I approach server monitoring, document search, demand forecasting, private model inference and speech recognition.</p><a href="#all-projects">Browse project gallery <ArrowUpRight size={15} /></a></div>
     </Reveal>
     <div className="flagship-list">
       {studies.map((study, index) => {

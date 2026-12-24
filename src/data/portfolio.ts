@@ -13,7 +13,14 @@ export interface Project {
   githubLabel?: string;
   /** Live, clickable deployment. Only set when the URL actually resolves. */
   demo?: string;
-  walkthrough?: { src: string; caption: string; poster?: string; withSound?: boolean; aspectRatio?: string };
+  walkthrough?: {
+    src: string;
+    caption: string;
+    poster?: string;
+    withSound?: boolean;
+    aspectRatio?: string;
+    tracks?: { src: string; lang: string; label: string; kind: 'captions' | 'subtitles' }[];
+  };
   /** Project screenshot or clearly labeled explanatory diagram. */
   image?: { src: string; alt: string; caption?: string };
   gallery?: { src: string; alt: string; caption: string; label: string }[];
@@ -87,8 +94,15 @@ export const projects: Project[] = [
       alt: 'Live A/B workspace with two adapter transcripts, per-adapter latency, and highlighted differences.',
     },
     walkthrough: {
-      src: '/projects/live-stt-lab-trailer.mp4',
-      caption: 'The Live A/B interface compares sample captions from two simulated adapters. The timing values illustrate how the interface reports latency.',
+      src: '/projects/stt.mp4',
+      poster: '/projects/stt.webp',
+      caption: 'Listen for “desk” in the recording. Two simulated adapters transcribe the last word as “desk” and “deck”.',
+      withSound: true,
+      aspectRatio: '16 / 9',
+      tracks: [
+        { src: '/projects/stt-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+        { src: '/projects/stt-id.vtt', lang: 'id', label: 'Indonesia', kind: 'subtitles' },
+      ],
     },
     caseStudy: {
       problem: 'Transcription systems are hard to compare when they receive different audio or report timing in different ways.',

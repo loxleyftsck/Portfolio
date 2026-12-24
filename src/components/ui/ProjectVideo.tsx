@@ -13,7 +13,11 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
   const video = <video ref={player} className="study-video" controls muted={!walkthrough.withSound} playsInline preload="none"
     style={{ aspectRatio: walkthrough.aspectRatio }}
     src={walkthrough.src} poster={walkthrough.poster ?? image?.src}
-    aria-label={title + ' walkthrough. ' + walkthrough.caption} />;
+    aria-label={title + ' walkthrough. ' + walkthrough.caption}>
+    {walkthrough.tracks?.map(track => (
+      <track key={track.lang} kind={track.kind} srcLang={track.lang} label={track.label} src={track.src} />
+    ))}
+  </video>;
 
   async function playFullscreen() {
     const film = player.current;
@@ -33,12 +37,13 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
     const dialog = theater.current;
     if (!dialog || !film.isConnected) return;
     film.pause();
-    const expanded = film.cloneNode() as HTMLVideoElement;
+    const expanded = film.cloneNode(true) as HTMLVideoElement;
     expanded.removeAttribute('class');
     expanded.currentTime = film.ended ? 0 : film.currentTime;
     expanded.muted = film.muted;
     expanded.volume = film.volume;
     dialog.append(expanded);
+    Array.from(film.textTracks).forEach((track, i) => { expanded.textTracks[i].mode = track.mode; });
     dialog.showModal();
     void expanded.play().catch(() => expanded.focus());
   }
@@ -58,6 +63,8 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
           player.current.currentTime = expanded.ended ? 0 : expanded.currentTime;
           player.current.muted = expanded.muted;
           player.current.volume = expanded.volume;
+          const original = player.current;
+          Array.from(expanded.textTracks).forEach((track, i) => { original.textTracks[i].mode = track.mode; });
         }
         expanded.remove();
       }}>

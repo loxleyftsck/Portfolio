@@ -79,7 +79,17 @@ export const projectPages = [
     title: 'Live STT Lab',
     description: 'A speech-to-text workbench that compares two adapters in real time and scores saved transcripts using word and character error rates.',
     sections: [
-      { heading: 'Compare live captions', body: 'Live A/B sends the same audio frames to both adapters. The interface shows interim and final captions, highlights differences, and reports first-caption and finalization timing as observed by the browser.' },
+      {
+        heading: 'Compare live captions',
+        body: 'Live A/B sends the same audio frames to both adapters. The interface shows interim and final captions, highlights differences, and reports first-caption and finalization timing as observed by the browser.',
+        walkthrough: {
+          src: '/projects/live-stt-lab-trailer.mp4',
+          poster: '/projects/live-stt-lab.png',
+          aspectRatio: '16 / 9',
+          caption: 'Watch the two transcripts update in the workbench. The simulated timings illustrate how the browser reports latency.',
+        },
+      },
+      { heading: 'What counts as an error?', body: 'The reference sentence is “The blue notebook is on the desk.” Adapter A matches all seven words. Adapter B substitutes “deck” for “desk”, so its word error rate is 1 in 7, or 14.3%. These scores describe only this simulated example.' },
       { heading: 'Score saved transcripts', body: 'Saved A/B compares pasted transcripts with a reference and calculates word error rate (WER) and character error rate (CER). Use Play sample in the public demo to try browser-local simulated adapters without a microphone. Their timing values illustrate the interface.' },
     ],
   },
