@@ -355,14 +355,14 @@ img { display: block; max-width: 100%; }
 @keyframes backdrop-exit { to { background: rgb(0 0 0 / 0); backdrop-filter: blur(0); } }
 
 /* Featured project narratives */
-#microllm { scroll-margin-top: 72px; }
+#microllm, #acuan { scroll-margin-top: 72px; }
 @media (max-width: 700px) {
-  :is(#theta-monitoring, #microllm) { row-gap: 0; }
-  :is(#theta-monitoring, #microllm) .flagship-content { display: contents; }
-  :is(#theta-monitoring, #microllm) :is(.flagship-meta, h3, .flagship-lead) { order: -2; }
-  :is(#theta-monitoring, #microllm) .flagship-meta { gap: 4px 14px; margin-bottom: 14px; }
-  :is(#theta-monitoring, #microllm) .flagship-lead { margin-bottom: 12px; }
-  :is(#theta-monitoring, #microllm) .flagship-figure { margin-bottom: 24px; }
+  :is(#theta-monitoring, #microllm, #acuan) { row-gap: 0; }
+  :is(#theta-monitoring, #microllm, #acuan) .flagship-content { display: contents; }
+  :is(#theta-monitoring, #microllm, #acuan) :is(.flagship-meta, h3, .flagship-lead) { order: -2; }
+  :is(#theta-monitoring, #microllm, #acuan) .flagship-meta { gap: 4px 14px; margin-bottom: 14px; }
+  :is(#theta-monitoring, #microllm, #acuan) .flagship-lead { margin-bottom: 12px; }
+  :is(#theta-monitoring, #microllm, #acuan) .flagship-figure { margin-bottom: 24px; }
 }
 .workflow-preview { min-width: 0; container-type: inline-size; }
 .workflow-controls { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vw, 26px); margin-bottom: 12px; border-bottom: 1px solid var(--line); }

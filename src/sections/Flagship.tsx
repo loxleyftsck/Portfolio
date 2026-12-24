@@ -23,8 +23,8 @@ const studies = [
     problem: 'Indonesian regulations are difficult to navigate when a useful answer is buried inside a long document.',
     approach: 'The portfolio demo searches a curated corpus with BM25 and returns extractive passages linked to their source.',
     evidence: '20 documents · 148 passages · curated snapshot, 24 Oct 2026',
-    note: 'Standalone demo: no generative AI or full RAG pipeline. OCR text has not been verified against official documents.',
-    imageLabel: 'WALKTHROUGH / REGULATION SEARCH', flow: ['Query', 'BM25 search', 'Source excerpts'],
+    note: 'The demo extracts text directly. The OCR text is unverified.',
+    imageLabel: 'REGULATION SEARCH / 15s FILM WITH SOUND', flow: ['Query', 'BM25 search', 'Source excerpts'],
   },
   {
     id: 'transit-demand', label: 'TIME-SERIES FORECASTING', title: 'Transit Demand Forecasting',
@@ -110,7 +110,7 @@ export default function Flagship() {
         if (!project?.image) return null;
         const page = findProjectPageById(study.id);
         const hasViews = study.id === 'microllm' || (study.id === 'monitor-forecast-diagnose' && project.gallery);
-        const anchor = study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id === 'microllm' ? 'microllm' : undefined;
+        const anchor = study.id === 'indogovrag' ? 'acuan' : study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id === 'microllm' ? 'microllm' : undefined;
         return <Reveal key={study.id} className="flagship-reveal" delay={index * 0.075}>
           <article className="flagship-case" id={anchor}>
             <div className="flagship-content">

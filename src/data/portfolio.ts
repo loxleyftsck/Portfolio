@@ -308,7 +308,13 @@ export const projects: Project[] = [
     category: ['rag', 'web'],
     github: 'https://github.com/loxleyftsck/IndoGovRAG',
     githubLabel: 'IndoGovRAG source',
-    walkthrough: { src: '/projects/acuan-demo.mp4', caption: 'Search for "Pembebasan cukai", review the excerpt and open the source text.' },
+    walkthrough: {
+      src: '/projects/acuan.mp4',
+      poster: '/projects/acuan.webp',
+      caption: 'Follow a search for “Pembebasan cukai” to the highlighted passage in PMK 34 Tahun 2026.',
+      withSound: true,
+      aspectRatio: '16 / 9',
+    },
     demo: 'https://acuan-portfolio-demo.vercel.app/',
     image: {
       src: '/projects/acuan-demo.webp',
