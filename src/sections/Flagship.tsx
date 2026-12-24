@@ -60,6 +60,15 @@ const studies = [
     note: 'Play the full game to earn a certificate from Klub Meong.',
     imageLabel: 'GAME TRAILER / 15s WITH SOUND', flow: ['Pick a cat', 'Pass six tests', 'Get certified'],
   },
+  {
+    id: 'ai-signal-desk', label: 'AI DEVELOPER TOOLS', title: 'AI Signal Desk',
+    lead: 'Find an agent skill that fits your setup.',
+    problem: 'Can I tell whether a skill will work with my database and AI client before installing it?',
+    approach: 'I grouped skills by task and put the supported clients on each card. Quick view lists the runtime and permissions, with a link to inspect the source.',
+    evidence: 'PostgreSQL inspector · Node.js 20+ · Read-only access · MCP client',
+    note: 'The case study includes the original screen recording.',
+    imageLabel: 'AGENT SKILLS / 15s FILM WITH SOUND', flow: ['Filter by task', 'Check requirements', 'Inspect source'],
+  },
 ] as const;
 
 function InferenceFlow({ src, alt }: { src: string; alt: string }) {

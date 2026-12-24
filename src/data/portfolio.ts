@@ -164,9 +164,30 @@ export const projects: Project[] = [
       alt: 'SIGNAL/DESK homepage with links to articles and GitHub repositories alongside a list of AI tools.',
     },
     walkthrough: {
-      src: '/projects/signal-demo.mp4',
-      caption: 'Filter the Agent Skills library by Coding, then open the PostgreSQL Schema & Query Inspector in Quick view.',
+      src: '/projects/ai-signal-desk.mp4',
+      poster: '/projects/ai-signal-desk.webp',
+      aspectRatio: '16 / 9',
+      withSound: true,
+      caption: 'Watch the Coding filter narrow six skills to one, then see what the PostgreSQL inspector needs to run.',
+      tracks: [
+        { src: '/projects/ai-signal-desk-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+        { src: '/projects/ai-signal-desk-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+      ],
     },
+    gallery: [
+      {
+        src: '/projects/signal-library.webp',
+        label: 'Agent Skills',
+        alt: 'The Agent Skills library with All Skills selected and six results across task categories.',
+        caption: 'Search by keyword or use the category counts to see where to start.',
+      },
+      {
+        src: '/projects/signal-coding.webp',
+        label: 'Coding filter',
+        alt: 'The Coding filter shows PostgreSQL Schema & Query Inspector with links to its source and Quick view.',
+        caption: 'The result lists supported environments before you open the setup instructions.',
+      },
+    ],
   },
   {
     id: 'ritma',

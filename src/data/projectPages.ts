@@ -119,6 +119,33 @@ export const projectPages = [
       },
     ],
   },
+  {
+    id: 'ai-signal-desk',
+    path: '/projects/ai-signal-desk/',
+    title: 'AI Signal Desk',
+    description: 'How I designed a library for developers to find an AI agent skill, check its requirements and inspect the source before installing it.',
+    sections: [
+      {
+        heading: 'Start with the task',
+        body: 'Suppose you want an agent to inspect a PostgreSQL schema. You know the database and the task, but you may have no idea what the tool is called. I put keyword search and category counts together so either clue can start the search.',
+        screen: 'Agent Skills',
+      },
+      {
+        heading: 'Check the environment',
+        body: 'In this demo, selecting Coding leaves one result, PostgreSQL Schema & Query Inspector. Its card lists Claude Desktop, Cursor and Cline as declared environments. You can check for your client before opening the instructions.',
+        screen: 'Coding filter',
+      },
+      {
+        heading: 'Read before you run',
+        body: 'Quick view lists Node.js 20 or later, read-only access to PostgreSQL and a client that supports the Model Context Protocol (MCP). The listing describes the intended setup. Use the source link to review what the tool actually does before connecting a database.',
+        walkthrough: {
+          src: '/projects/signal-demo.mp4',
+          poster: '/projects/signal-coding.webp',
+          caption: 'Screen recording of the Coding filter and the inspector’s Quick view.',
+        },
+      },
+    ],
+  },
 ] as const;
 
 export type ProjectPageData = (typeof projectPages)[number];
