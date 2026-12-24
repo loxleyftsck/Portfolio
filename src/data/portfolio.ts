@@ -286,6 +286,13 @@ export const projects: Project[] = [
     tech: ['Python', 'FastAPI', 'Ollama', 'Docker', 'React'],
     category: ['rag', 'infra'],
     github: 'https://github.com/loxleyftsck/MicroLLM-PrivateStack',
+    walkthrough: {
+      src: '/projects/microllm.mp4',
+      poster: '/projects/microllm.webp',
+      caption: 'This simulation shows non-streaming chat with the optional private cache enabled. An exact match skips local inference, but the output check still runs.',
+      withSound: true,
+      aspectRatio: '16 / 9',
+    },
     image: {
       src: '/projects/microllm-flow.svg',
       alt: 'Simplified MicroLLM diagram showing a request through an API layer, cache and local inference to a response, with audit logging. Configuration may vary.',

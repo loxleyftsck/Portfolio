@@ -72,7 +72,7 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
         </figure>
       )}
       <AnimatePresence mode="wait" initial={false}>
-        {(!project.walkthrough || project.gallery || project.id === 'transit-demand') && currentImage && <motion.figure key={currentImage.src} className="detail-evidence"
+        {(!project.walkthrough || project.gallery || project.id === 'transit-demand' || project.id === 'microllm') && currentImage && <motion.figure key={currentImage.src} className="detail-evidence"
           initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}>
           <img src={currentImage.src} alt={currentImage.alt} decoding="async" />

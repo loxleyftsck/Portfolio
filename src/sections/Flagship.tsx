@@ -70,25 +70,31 @@ function InferenceFlow({ src, alt }: { src: string; alt: string }) {
 
 function WorkflowPreview({ project }: { project: Project }) {
   const { gallery = [], walkthrough } = project;
-  const [index, setIndex] = useState<number | null>(walkthrough ? null : 0);
-  const screen = index === null ? undefined : gallery[index];
+  const diagram = project.id === 'microllm' ? project.image : undefined;
+  const [view, setView] = useState<number | 'film' | 'diagram'>(walkthrough ? 'film' : diagram ? 'diagram' : 0);
+  const screen = typeof view === 'number' ? gallery[view] : undefined;
   return <div className="workflow-preview">
-    <div className="workflow-controls" role="group" aria-label="THETA monitoring views">
-      {walkthrough && <button type="button" aria-pressed={index === null} onClick={() => setIndex(null)}
+    <div className="workflow-controls" role="group" aria-label={project.title + ' views'}>
+      {walkthrough && <button type="button" aria-pressed={view === 'film'} onClick={() => setView('film')}
         aria-label="Film · 15s with sound">Film · 15s</button>}
+      {diagram && <button type="button" aria-pressed={view === 'diagram'} onClick={() => setView('diagram')}>
+        Diagram
+      </button>}
       {gallery.slice(0, 4).map((item, i) => (
-        <button key={item.src} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>
+        <button key={item.src} type="button" aria-pressed={view === i} onClick={() => setView(i)}>
           {item.label}
         </button>
       ))}
     </div>
-    {screen ? (
+    {view === 'diagram' && diagram ? (
+      <InferenceFlow src={diagram.src} alt={diagram.alt} />
+    ) : screen ? (
       <a href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size ' + screen.label + ' screenshot in a new tab'}>
         <img src={screen.src} alt={screen.alt} loading="lazy" decoding="async" />
         <ArrowUpRight size={18} aria-hidden="true" />
       </a>
     ) : <ProjectVideo project={project} />}
-    <p aria-live="polite">{screen?.caption ?? walkthrough?.caption}</p>
+    <p aria-live="polite">{view === 'diagram' ? 'Follow a request through the API, cache and local model. The audit log records the inference step.' : screen?.caption ?? walkthrough?.caption}</p>
   </div>;
 }
 
@@ -103,8 +109,10 @@ export default function Flagship() {
         const project = projects.find(item => item.id === study.id);
         if (!project?.image) return null;
         const page = findProjectPageById(study.id);
+        const hasViews = study.id === 'microllm' || (study.id === 'monitor-forecast-diagnose' && project.gallery);
+        const anchor = study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id === 'microllm' ? 'microllm' : undefined;
         return <Reveal key={study.id} className="flagship-reveal" delay={index * 0.075}>
-          <article className="flagship-case" id={study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : undefined}>
+          <article className="flagship-case" id={anchor}>
             <div className="flagship-content">
               <div className="flagship-meta"><span>CASE STUDY / {String(index + 1).padStart(2, '0')}</span><span>{study.label}</span></div>
               <h3>{study.title}</h3><p className="flagship-lead">{study.lead}</p>
@@ -123,18 +131,16 @@ export default function Flagship() {
               </div>
             </div>
             <figure className="flagship-figure">
-              {study.id === 'monitor-forecast-diagnose' && project.gallery ? (
+              {hasViews ? (
                 <WorkflowPreview project={project} />
               ) : project.walkthrough ? (
                 <ProjectVideo project={project} />
-              ) : study.id === 'microllm' ? (
-                <InferenceFlow src={project.image.src} alt={project.image.alt} />
               ) : (
                 <div className="flagship-image">
                   <img src={project.image.src} alt={project.image.alt} loading="lazy" decoding="async" />
                 </div>
               )}
-              <figcaption><span>{study.imageLabel}</span><span>{!project.gallery && project.walkthrough?.caption} {study.note}</span></figcaption>
+              <figcaption><span>{study.imageLabel}</span><span>{!hasViews && project.walkthrough?.caption} {study.note}</span></figcaption>
             </figure>
           </article>
         </Reveal>;

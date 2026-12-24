@@ -355,13 +355,14 @@ img { display: block; max-width: 100%; }
 @keyframes backdrop-exit { to { background: rgb(0 0 0 / 0); backdrop-filter: blur(0); } }
 
 /* Featured project narratives */
+#microllm { scroll-margin-top: 72px; }
 @media (max-width: 700px) {
-  #theta-monitoring { row-gap: 0; }
-  #theta-monitoring .flagship-content { display: contents; }
-  #theta-monitoring :is(.flagship-meta, h3, .flagship-lead) { order: -2; }
-  #theta-monitoring .flagship-meta { gap: 4px 14px; margin-bottom: 14px; }
-  #theta-monitoring .flagship-lead { margin-bottom: 12px; }
-  #theta-monitoring .flagship-figure { margin-bottom: 24px; }
+  :is(#theta-monitoring, #microllm) { row-gap: 0; }
+  :is(#theta-monitoring, #microllm) .flagship-content { display: contents; }
+  :is(#theta-monitoring, #microllm) :is(.flagship-meta, h3, .flagship-lead) { order: -2; }
+  :is(#theta-monitoring, #microllm) .flagship-meta { gap: 4px 14px; margin-bottom: 14px; }
+  :is(#theta-monitoring, #microllm) .flagship-lead { margin-bottom: 12px; }
+  :is(#theta-monitoring, #microllm) .flagship-figure { margin-bottom: 24px; }
 }
 .workflow-preview { min-width: 0; container-type: inline-size; }
 .workflow-controls { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vw, 26px); margin-bottom: 12px; border-bottom: 1px solid var(--line); }
@@ -372,7 +373,7 @@ img { display: block; max-width: 100%; }
 }
 .workflow-controls button:hover, .workflow-controls button[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); }
 .workflow-preview a { position: relative; display: grid; aspect-ratio: 1.5; border-radius: 10px; background: #0a0a0c; }
-.workflow-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.workflow-preview a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
 .workflow-preview a svg { position: absolute; top: 8px; right: 8px; background: #171719; color: #fff; border-radius: 50%; padding: 6px; width: 30px; height: 30px; }
 .workflow-preview a:hover svg, .workflow-preview a:focus-visible svg { background: #b93d08; }
 .workflow-preview p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 14px 0 0; min-height: 3.2em; }
