@@ -350,12 +350,39 @@ export const projects: Project[] = [
     tech: ['Next.js 15', 'TypeScript', 'Canvas API', 'Web Workers', 'Tailwind v4'],
     category: ['web'],
     github: 'https://github.com/loxleyftsck/LuminaWall',
-    walkthrough: { src: '/projects/lumina-demo.mp4', caption: 'Open the studio and switch from pine forests to desert dunes and lunar arches.' },
+    walkthrough: {
+      src: '/projects/lumina.mp4',
+      poster: '/projects/lumina-poster.webp',
+      withSound: true,
+      aspectRatio: '16 / 9',
+      caption: 'Watch six layers form a forest and a million points trace a curve. This 15-second film uses LuminaWall’s renderer and a simplified interface.',
+      tracks: [
+        { src: '/projects/lumina-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+        { src: '/projects/lumina-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+      ],
+    },
     demo: 'https://lumina-wall-jet.vercel.app',
     image: {
       src: '/projects/luminawall-studio.webp',
       alt: 'LuminaWall wallpaper studio showing a Misty Pine Forest wallpaper in a desktop monitor preview, with style and palette controls and PNG export',
     },
+    gallery: [
+      {
+        src: '/projects/luminawall-studio.webp', label: 'Studio',
+        alt: 'A pale sun above layers of green pines on a monitor next to the style and palette controls.',
+        caption: 'Preview the composition on a device, then export just the wallpaper as a PNG.',
+      },
+      {
+        src: '/projects/lumina-attractor.webp', label: 'Attractor',
+        alt: 'A pale looping de Jong attractor on black beside four sliders and a point count of one million.',
+        caption: 'Move one of four sliders to change the paths traced by a million points.',
+      },
+      {
+        src: '/projects/lumina-lsystem.webp', label: 'L-System',
+        alt: 'A branching white plant on a dark background with controls for detail, angle and zoom.',
+        caption: 'Five rounds of branching at 25 degrees produce a plant with 1,488 line segments.',
+      },
+    ],
     featured: true,
   },
   {

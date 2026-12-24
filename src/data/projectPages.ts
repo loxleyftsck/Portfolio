@@ -202,6 +202,39 @@ export const projectPages = [
       },
     ],
   },
+  {
+    id: 'luminawall',
+    path: '/projects/luminawall/',
+    title: 'LuminaWall',
+    description: 'A browser studio for generative wallpapers. See how LuminaWall draws forests, strange attractors and fractal plants, then exports PNGs up to 8K.',
+    sections: [
+      {
+        heading: 'Frame the landscape',
+        body: 'Misty Pines builds depth from six layers of trees and hills. Change the palette to adjust the light, then switch between a phone, tablet and monitor to check the crop. The device frame stays out of the PNG.',
+        screen: 'Studio',
+      },
+      {
+        heading: 'Trace a million points',
+        body: 'In Attractor Lab, each point determines where the next one lands. Four sliders change the de Jong equations. Even a small adjustment can turn a narrow loop into a broad fan. A background worker computes the points while the controls stay available.',
+        screen: 'Attractor',
+      },
+      {
+        heading: 'Grow a plant from a rule',
+        body: 'L-System Lab repeats a branching rule five times to draw the plant below. The result has 1,488 line segments. Change the 25-degree angle to spread the branches apart or pull them closer together.',
+        screen: 'L-System',
+      },
+      {
+        heading: 'Watch the studio in use',
+        body: 'This screen recording follows the same controls through three landscape styles. The browser renders a lightweight preview and draws the full image at the selected resolution on export.',
+        walkthrough: {
+          src: '/projects/lumina-demo.mp4',
+          poster: '/projects/luminawall-studio.webp',
+          aspectRatio: '1100 / 720',
+          caption: 'Screen recording of the switch from pine forests to desert dunes and lunar arches.',
+        },
+      },
+    ],
+  },
 ] as const;
 
 export type ProjectPageData = (typeof projectPages)[number];
