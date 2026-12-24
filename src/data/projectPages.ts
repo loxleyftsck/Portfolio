@@ -179,6 +179,29 @@ export const projectPages = [
       },
     ],
   },
+  {
+    id: 'fotorame',
+    path: '/projects/fotorame/',
+    title: 'FotoRame',
+    description: 'A browser photobooth for friends in different places. Watch four friends share a countdown and turn three poses into a pair of digital photostrips.',
+    sections: [
+      {
+        heading: 'Pick a frame together',
+        body: 'The gallery shows the same sample photos across 17 designs so friends can compare layouts. The Jakarta–Jogja design puts a boarding pass on one strip and a postcard on the other.',
+        screen: 'Frames',
+      },
+      {
+        heading: 'Set up the shot',
+        body: 'The host chooses one to six people and two to four poses per strip. In this example, Naya selects four people and three poses. The preview shows the group in a two-by-two grid.',
+        screen: 'Create',
+      },
+      {
+        heading: 'Meet in the room',
+        body: 'Friends paste an invitation link or enter an eight-character code and a nickname. Once everyone is ready, a shared countdown cues each pose. The group can save the finished photostrip.',
+        screen: 'Join',
+      },
+    ],
+  },
 ] as const;
 
 export type ProjectPageData = (typeof projectPages)[number];

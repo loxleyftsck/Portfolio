@@ -278,15 +278,39 @@ export const projects: Project[] = [
     id: 'fotorame',
     title: 'FotoRame',
     description:
-      'A digital photobooth for people in different places to share a frame. The browser experience brings together room invitations, participant and pose selection, a shared countdown, and photostrip collages, with a warm editorial visual identity.',
+      'A browser photobooth for up to six people in different places. Friends join by link or code, pick a frame and pose together on a shared countdown. No account or app download required.',
     tech: [],
     category: ['web'],
-    walkthrough: { src: '/projects/foto-demo.mp4', caption: 'Open the photobooth and choose how many people and poses to include in a strip.' },
+    walkthrough: {
+      src: '/projects/fotorame.mp4',
+      poster: '/projects/foto-poster.webp',
+      withSound: true,
+      aspectRatio: '16 / 9',
+      caption: 'Four friends, three poses and a Jakarta–Jogja photostrip. This 15-second animation uses sample photos from FotoRame.',
+      tracks: [{ src: '/projects/fotorame-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' }],
+    },
     demo: 'https://fotorame-room.loxleyherakd.chatgpt.site/',
     image: {
       src: '/projects/fotorame.webp',
-      alt: 'FotoRame digital photobooth homepage with a shared-photo invitation, warm brown and peach styling, and sample group photostrips',
+      alt: 'FotoRame homepage with two Digital Nostalgia photostrips and buttons to create or join a room.',
     },
+    gallery: [
+      {
+        src: '/projects/foto-gallery.webp', label: 'Frames',
+        alt: 'Frame gallery with photostrip previews including Digital Nostalgia, Jakarta–Jogja and Pixel Sky.',
+        caption: 'Preview 17 designs before the session. You can still change the frame inside the room.',
+      },
+      {
+        src: '/projects/foto-room.webp', label: 'Create',
+        alt: 'Room setup with four people and three poses selected.',
+        caption: 'Set the group size from one to six and choose two, three or four poses per strip.',
+      },
+      {
+        src: '/projects/foto-join.webp', label: 'Join',
+        alt: 'Invitation form with fields for a room code or link and a nickname.',
+        caption: 'Enter an eight-character room code or paste an invitation link, then choose a nickname.',
+      },
+    ],
   },
   {
     id: 'adaptive-cdss',
