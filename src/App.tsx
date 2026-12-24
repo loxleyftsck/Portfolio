@@ -15,7 +15,8 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="app-shell" onPlayCapture={({ target, currentTarget }) => {
-        if (!(target instanceof HTMLMediaElement) || target.muted) return;
+        // A queued play event can arrive after the player has already handed off to the theater.
+        if (!(target instanceof HTMLMediaElement) || target.muted || target.paused) return;
         currentTarget.querySelectorAll<HTMLMediaElement>('audio, video').forEach(media => {
           if (media !== target && !media.paused) media.pause();
         });

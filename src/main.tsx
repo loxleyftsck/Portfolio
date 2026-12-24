@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
+import './micro-study.css';
 import App from './App.tsx';
 import ProjectPage from './sections/ProjectPage';
 import { findProjectPage } from './data/projectPages';

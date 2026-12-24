@@ -1,11 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
 import ProjectVideo from '../components/ui/ProjectVideo';
+import MicroLLMStudy from './MicroLLMStudy';
 import { meta, projects } from '../data/portfolio';
 import type { ProjectPageData } from '../data/projectPages';
 
 export default function ProjectPage({ page }: { page: ProjectPageData }) {
   const project = projects.find(project => project.id === page.id);
   if (!project) throw Error('Missing portfolio data for ' + page.id);
+  if (page.id === 'microllm') return <MicroLLMStudy project={project} description={page.description} />;
   return (
     <main className="shell project-page">
       <nav aria-label="Breadcrumb"><a href="/#all-projects">← All projects</a></nav>

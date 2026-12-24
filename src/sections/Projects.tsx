@@ -1,7 +1,7 @@
 import useReducedMotion from '../hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useScroll, useTransform } from 'framer-motion';
-import { Search, X } from 'lucide-react';
+import { Minus, Plus, Search, X } from 'lucide-react';
 import { projects, filters } from '../data/portfolio';
 import type { Category, Project } from '../data/portfolio';
 import ProjectCard from '../components/ui/ProjectCard';
@@ -10,9 +10,13 @@ import Reveal from '../components/ui/Reveal';
 import Flagship from './Flagship';
 
 type Filter = 'all' | Category;
-const firstProjects = ['monitor-forecast-diagnose', 'transit-demand'];
+const firstProjects = [
+  'monitor-forecast-diagnose', 'microllm', 'indogovrag',
+  'transit-demand', 'live-stt-lab', 'time-series-forecasting-dashboard',
+];
+const highlights = firstProjects.flatMap(id => projects.filter(project => project.id === id));
 const orderedProjects = [
-  ...firstProjects.flatMap(id => projects.filter(project => project.id === id)),
+  ...highlights,
   ...projects.filter(project => !firstProjects.includes(project.id)),
 ];
 
@@ -23,6 +27,9 @@ export default function Projects() {
   const watermarkY = useTransform(scrollYProgress, [0, 1], [16, -16]);
   const [active, setActive] = useState<Filter>('all');
   const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(false);
+  const galleryToggle = useRef<HTMLButtonElement>(null);
+  const firstExtra = useRef<HTMLElement>(null);
   const [selected, setSelected] = useState<Project | null>(null);
   const [detailDirection, setDetailDirection] = useState<-1 | 1>(1);
   const detailTrigger = useRef<HTMLButtonElement | null>(null);
@@ -38,15 +45,27 @@ export default function Projects() {
   const search = query.trim().toLowerCase();
   const filtered = orderedProjects.filter(project =>
     (active === 'all' || project.category.includes(active)) &&
-    [project.title, project.description, ...project.tech, ...project.category].join(' ').toLowerCase().includes(search));
-  const selectedIndex = selected ? filtered.findIndex(project => project.id === selected.id) : -1;
+    [project.title, project.description, project.trackSummary, project.result, ...project.tech, ...project.category]
+      .join(' ').toLowerCase().includes(search));
+  const canExpand = active === 'all' && !search && projects.length > highlights.length;
+  const visible = canExpand && !expanded ? highlights : filtered;
+  const selectedIndex = selected ? visible.findIndex(project => project.id === selected.id) : -1;
   const navigateDetails = (direction: -1 | 1) => {
-    if (selectedIndex < 0 || filtered.length < 2) return;
-    const nextIndex = (selectedIndex + direction + filtered.length) % filtered.length;
+    if (selectedIndex < 0 || visible.length < 2) return;
+    const nextIndex = (selectedIndex + direction + visible.length) % visible.length;
     setDetailDirection(direction);
-    setSelected(filtered[nextIndex]);
+    setSelected(visible[nextIndex]);
+  };
+  const toggleFromEnd = () => {
+    setExpanded(!expanded);
+    requestAnimationFrame(() => {
+      const target = expanded ? galleryToggle.current : firstExtra.current;
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
   };
   const searchAll = (term = '') => {
+    if (!term) setExpanded(true);
     setActive('all');
     setQuery(term);
     requestAnimationFrame(() => searchInput.current?.focus({ preventScroll: true }));
@@ -58,8 +77,8 @@ export default function Projects() {
       <div className="shell">
         <Flagship />
         <Reveal className="section-heading">
-          <h2 id="all-projects" tabIndex={-1}>Experiments.<br /><span className="muted-heading">Built into systems.</span></h2>
-          <p>{projects.length} selected projects across AI systems, machine learning, and interactive web experiences.</p>
+          <h2 id="all-projects">Project gallery<span className="accent">.</span></h2>
+          <p>Search all {projects.length} projects by name, topic or tool.</p>
         </Reveal>
         <div className="project-toolbar">
           <div className="project-filter" role="group" aria-label="Filter projects">
@@ -73,10 +92,20 @@ export default function Projects() {
             <label htmlFor="project-search" className="sr-only">Search projects</label>
             <input ref={searchInput} id="project-search" type="search" placeholder="Search projects or tools"
               value={query} onChange={event => setQuery(event.target.value)} />
-            {query && <button type="button" aria-label="Clear project search" onClick={() => setQuery('')}><X size={16} /></button>}
+            {query && <button type="button" aria-label="Clear project search" onClick={() => {
+              setQuery('');
+              searchInput.current?.focus({ preventScroll: true });
+            }}><X size={16} /></button>}
           </div>
         </div>
-        <ProjectCount value={filtered.length} total={projects.length} />
+        <div className="gallery-summary">
+          <ProjectCount value={visible.length} total={projects.length} />
+          {canExpand && <button ref={galleryToggle} type="button" className="gallery-toggle"
+            aria-controls="project-grid" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            {expanded ? 'Show highlights' : 'Show all projects'}
+            {expanded ? <Minus size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
+          </button>}
+        </div>
         {filtered.length === 0 && <motion.div className="project-empty"
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.3 }}>
@@ -90,14 +119,23 @@ export default function Projects() {
             <button type="button" className="button button-quiet" onClick={() => searchAll()}>Show all projects <ArrowReset /></button>
           </div>
         </motion.div>}
-        <motion.div layout={!reducedMotion} className="project-grid" data-all={active === 'all' && !search}>
+        <div className="project-grid" id="project-grid">
           <AnimatePresence initial={false} mode="popLayout">
-            {filtered.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onDetails={openDetails} />)}
+            {filtered.map((project, index) => <ProjectCard key={project.id} project={project} index={index}
+              ref={index === highlights.length ? firstExtra : undefined}
+              hidden={index >= visible.length} onDetails={openDetails} />)}
           </AnimatePresence>
-        </motion.div>
+        </div>
+        {canExpand && <div className="gallery-end">
+          <button type="button" className="button button-quiet" aria-controls="project-grid"
+            aria-expanded={expanded} onClick={toggleFromEnd}>
+            {expanded ? 'Show highlights only' : `Show ${projects.length - highlights.length} more projects`}
+            {expanded ? <Minus size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
+          </button>
+        </div>}
       </div>
       {selected && <ProjectDetails project={selected} onClose={closeDetails} onNavigate={navigateDetails}
-        index={selectedIndex} total={filtered.length} direction={detailDirection} />}
+        index={selectedIndex} total={visible.length} direction={detailDirection} />}
     </section>
   );
 }

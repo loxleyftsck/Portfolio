@@ -1,6 +1,14 @@
 export const siteOrigin = 'https://herald-samuel-ai-engineer.vercel.app';
+export const benchmarkSource = 'https://github.com/loxleyftsck/MicroLLM-PrivateStack/blob/d288017081600a217b8c722e10c17bc558cd1438/';
 
 export const projectPages = [
+  {
+    id: 'microllm',
+    path: '/projects/microllm/',
+    title: 'MicroLLM-PrivateStack',
+    description: 'How a local LLM handles repeated prompts with a private cache, what still gets checked, and how long five test requests took.',
+    interactive: true,
+  },
   {
     id: 'monitor-forecast-diagnose',
     path: '/projects/theta-monitoring/',

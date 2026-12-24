@@ -1,10 +1,69 @@
+import { Maximize, X } from 'lucide-react';
+import { useRef } from 'react';
 import type { Project } from '../../data/portfolio';
+
+type Film = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
 export default function ProjectVideo({ project }: { project: Project }) {
   const { walkthrough, image, title } = project;
+  const player = useRef<Film>(null);
+  const theater = useRef<HTMLDialogElement>(null);
   if (!walkthrough) return null;
-  return <video className="study-video" controls muted={!walkthrough.withSound} playsInline preload="none"
+
+  const video = <video ref={player} className="study-video" controls muted={!walkthrough.withSound} playsInline preload="none"
     style={{ aspectRatio: walkthrough.aspectRatio }}
     src={walkthrough.src} poster={walkthrough.poster ?? image?.src}
     aria-label={title + ' walkthrough. ' + walkthrough.caption} />;
+
+  async function playFullscreen() {
+    const film = player.current;
+    if (!film) return;
+    try {
+      if (document.fullscreenEnabled && film.requestFullscreen) {
+        void film.play().catch(() => film.focus());
+        return await film.requestFullscreen();
+      }
+      if (film.webkitEnterFullscreen) {
+        void film.play().catch(() => film.focus());
+        return film.webkitEnterFullscreen();
+      }
+    } catch {
+      // An embedded browser may expose fullscreen but reject the request.
+    }
+    const dialog = theater.current;
+    if (!dialog || !film.isConnected) return;
+    film.pause();
+    const expanded = film.cloneNode() as HTMLVideoElement;
+    expanded.removeAttribute('class');
+    expanded.currentTime = film.ended ? 0 : film.currentTime;
+    expanded.muted = film.muted;
+    expanded.volume = film.volume;
+    dialog.append(expanded);
+    dialog.showModal();
+    void expanded.play().catch(() => expanded.focus());
+  }
+
+  return <div className="film-player">
+    {video}
+    <button type="button" className="film-expand" onClick={playFullscreen}
+      aria-label={'Play ' + title + ' fullscreen'}>
+      <Maximize size={16} aria-hidden="true" /> Play fullscreen
+    </button>
+    <dialog ref={theater} className="film-theater" aria-label={title + ' film'}
+      onClose={event => {
+        const expanded = event.currentTarget.querySelector('video');
+        if (!expanded) return;
+        expanded.pause();
+        if (player.current) {
+          player.current.currentTime = expanded.ended ? 0 : expanded.currentTime;
+          player.current.muted = expanded.muted;
+          player.current.volume = expanded.volume;
+        }
+        expanded.remove();
+      }}>
+      <button className="film-expand" type="button" onClick={() => theater.current?.close()}>
+        <X size={18} aria-hidden="true" /> Close film
+      </button>
+    </dialog>
+  </div>;
 }

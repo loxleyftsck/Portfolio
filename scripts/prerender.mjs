@@ -19,15 +19,16 @@ for (const page of pages) {
   const dir = new URL('.' + page.path, dist);
   const title = escape(page.title);
   const description = escape(page.description);
-  const html = template
-    .replace(/^[ \t]*<meta name="google-site-verification"[^>]*>\r?\n/gm, '')
+  const pageTemplate = page.interactive ? template : template
     .replace(/<script\b[^>]*type="module"[^>]*><\/script>/g, '')
-    .replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g, '')
+    .replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g, '');
+  const html = pageTemplate
+    .replace(/^[ \t]*<meta name="google-site-verification"[^>]*>\r?\n/gm, '')
     .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
-    .replace(/(<meta\s+(?:name="description"|property="og:description")\s+content=")[^"]+/, (_, prefix) => prefix + description)
+    .replace(/(<meta\s+(?:name="description"|property="og:description")\s+content=")[^"]+/g, (_, prefix) => prefix + description)
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]+/, (_, prefix) => prefix + title)
     .replace(/(<link\s+rel="canonical"\s+href="|<meta\s+property="og:url"\s+content=")[^"]+/g, (_, prefix) => prefix + url)
-    .replace(emptyRoot, () => page.html);
+    .replace(emptyRoot, () => `<div id="root">${page.html}</div>`);
   await mkdir(dir, { recursive: true });
   await writeFile(new URL('index.html', dir), html);
 }

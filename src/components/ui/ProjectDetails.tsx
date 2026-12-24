@@ -1,4 +1,5 @@
 import ProjectVideo from './ProjectVideo';
+import { findProjectPageById } from '../../data/projectPages';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -15,6 +16,7 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
   const [gallerySelection, setGallerySelection] = useState<{ projectId: string; index: number }>({ projectId: project.id, index: 0 });
   const activeImage = gallerySelection.projectId === project.id ? gallerySelection.index : 0;
   const currentImage = project.gallery?.[activeImage] ?? project.image;
+  const page = findProjectPageById(project.id);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useLayoutEffect(() => {
     dialog.current?.scrollTo({ top: 0 });
@@ -40,7 +42,11 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
 
   return (
     <dialog ref={dialog} className="project-dialog" data-closing={closing} aria-labelledby="project-detail-title"
-      onCancel={event => { event.preventDefault(); requestClose(); }} onClick={event => {
+      onCancel={event => {
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        requestClose();
+      }} onClick={event => {
         if (event.target === event.currentTarget) {
           const bounds = event.currentTarget.getBoundingClientRect();
           if (event.clientX < bounds.left || event.clientX > bounds.right ||
@@ -100,6 +106,9 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
         <ul>{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
       </div>}
       <div className="detail-actions">
+        {page && <a className="button button-quiet" href={page.path}>
+          Read case study <ArrowUpRight size={18} />
+        </a>}
         {project.demo && <a className="button button-primary" href={project.demo} target="_blank" rel="noopener noreferrer">
           Open live demo <ArrowUpRight size={18} />
         </a>}

@@ -3,9 +3,7 @@ import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from '../components/ui/Reveal';
 import { projects, type Project } from '../data/portfolio';
-import { findProjectPageById } from '../data/projectPages';
-
-const benchmarkSource = 'https://github.com/loxleyftsck/MicroLLM-PrivateStack/blob/d288017081600a217b8c722e10c17bc558cd1438/';
+import { benchmarkSource, findProjectPageById } from '../data/projectPages';
 
 const studies = [
   {
@@ -37,11 +35,11 @@ const studies = [
   },
   {
     id: 'microllm', label: 'PRIVATE INFERENCE', title: 'MicroLLM-PrivateStack',
-    lead: 'A closer look at private model serving.',
+    lead: 'When can a local model skip a second inference?',
     problem: 'Running an LLM locally requires trade-offs between available memory, inference speed, and application security.',
     approach: 'A private inference stack combines an API layer, caching, inference, validation, and audit logging.',
     evidence: 'DeepSeek-R1-1.5B · 5 Feb 2026 · First query 3.32 s · Next four ≈80 ms each with caching enabled',
-    note: 'The stress test reports end-to-end latency. Hardware and peak RAM were unreported. A separate timing report estimates generation at 15–20 tokens/s.',
+    note: 'The test measured end-to-end response times for five requests. The first included model warm-up. Hardware and peak RAM were unreported.',
     imageLabel: 'ARCHITECTURE / PRIVATE LLM STACK', flow: ['API', 'Cache / inference', 'Audit log'],
   },
 ] as const;
@@ -102,7 +100,7 @@ export default function Flagship() {
   return <div className="flagship" aria-labelledby="flagship-title">
     <Reveal className="flagship-heading">
       <div><p className="flagship-kicker">SELECTED CASE STUDIES / 01—{String(studies.length).padStart(2, '0')}</p><h2 id="flagship-title">A closer look.<br /><span className="muted-heading">From idea to system.</span></h2></div>
-      <div className="flagship-intro"><p>Explore how I approach server monitoring, document search, demand forecasting and private model inference.</p><a href="#all-projects">Browse all projects <ArrowUpRight size={15} /></a></div>
+      <div className="flagship-intro"><p>Explore how I approach server monitoring, document search, demand forecasting and private model inference.</p><a href="#all-projects">Browse project gallery <ArrowUpRight size={15} /></a></div>
     </Reveal>
     <div className="flagship-list">
       {studies.map((study, index) => {
@@ -110,7 +108,7 @@ export default function Flagship() {
         if (!project?.image) return null;
         const page = findProjectPageById(study.id);
         const hasViews = study.id === 'microllm' || (study.id === 'monitor-forecast-diagnose' && project.gallery);
-        const anchor = study.id === 'indogovrag' ? 'acuan' : study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id === 'microllm' ? 'microllm' : undefined;
+        const anchor = study.id === 'indogovrag' ? 'acuan' : study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id;
         return <Reveal key={study.id} className="flagship-reveal" delay={index * 0.075}>
           <article className="flagship-case" id={anchor}>
             <div className="flagship-content">
@@ -120,7 +118,7 @@ export default function Flagship() {
               <div className="case-flow"><p>PROCESS / SIMPLIFIED</p><ol>{study.flow.map(step => <li key={step}>{step}</li>)}</ol></div>
               <p className="flagship-evidence">{study.evidence}</p>
               <div className="flagship-actions">
-                {page && study.id === 'monitor-forecast-diagnose' && <a href={page.path}>Read case study <ArrowUpRight size={15} /></a>}
+                {page && <a href={page.path}>Read case study <ArrowUpRight size={15} /></a>}
                 {study.id === 'microllm' && <>
                   <a href={benchmarkSource + 'docs/STRESS_TEST_RESULTS_2026-02-05.md'} target="_blank" rel="noopener noreferrer">Stress test <ArrowUpRight size={15} /></a>
                   <a href={benchmarkSource + 'docs/TEMPORAL_PERFORMANCE_REPORT.md'} target="_blank" rel="noopener noreferrer">Timing estimate <ArrowUpRight size={15} /></a>

@@ -15,10 +15,11 @@ const art: Record<string, string> = {
 interface ProjectCardProps {
   project: Project;
   index: number;
+  hidden: boolean;
   onDetails: (project: Project, trigger: HTMLButtonElement) => void;
 }
 
-const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function ProjectCard({ project, index, onDetails }, ref) {
+const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function ProjectCard({ project, index, hidden, onDetails }, ref) {
   const reduce = useReducedMotion();
   const present = useIsPresent();
   const targetX = useMotionValue(0);
@@ -37,7 +38,7 @@ const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function ProjectCa
   const reset = () => { targetX.set(0); targetY.set(0); };
   return (
     <motion.article ref={ref} layout={!reduce} inert={!present} className={'project-card' + (image ? ' has-visual' : ' compact-project')}
-      data-project={project.id}
+      data-project={project.id} hidden={hidden} tabIndex={-1} aria-label={project.title}
       initial={reduce ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: reduce ? 1 : 0.98, transition: { duration: reduce ? 0 : 0.16, delay: 0 } }}
       viewport={{ once: true, amount: 0.08 }}
@@ -54,7 +55,7 @@ const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function ProjectCa
           {project.demo && <span className="demo-indicator"><Radio size={12} /> Live demo</span>}
         </div>
         <h3>{project.title}</h3>
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{project.trackSummary ?? project.description}</p>
         {project.result && <p className="project-result">{project.result}</p>}
         <div className="project-tech">{project.tech.map(tech => <span key={tech}>{tech}</span>)}</div>
         <div className="project-links">

@@ -164,6 +164,7 @@ export const projects: Project[] = [
   {
     id: 'monitor-forecast-diagnose',
     title: 'THETA Monitoring',
+    trackSummary: 'Worked on a data center dashboard and diagnostic assistant during my internship. The demo uses simulated server readings.',
     demo: 'https://thetamontioringdemo.vercel.app/',
     featured: true,
     description: 'A data center monitoring system I worked on during my internship. Operators can compare live readings with temperature forecasts, investigate alerts and ask an AI assistant about server health. The public demo uses simulated readings and rule-based replies.',
@@ -188,6 +189,7 @@ export const projects: Project[] = [
   {
     id: 'time-series-forecasting-dashboard',
     title: 'Time-Series Forecasting Dashboard',
+    trackSummary: 'Trained stock forecasting models and helped build a dashboard that compares their predictions with observed prices.',
     description:
       'A collaborative forecasting application for exploring historical data, comparing model predictions, and working with uploaded datasets. I selected and trained stock forecasting models and contributed to the dashboard, API, and chatbot integration.',
     tech: ['Python', 'Next.js', 'FastAPI', 'React', 'Recharts'],
@@ -289,7 +291,7 @@ export const projects: Project[] = [
     walkthrough: {
       src: '/projects/microllm.mp4',
       poster: '/projects/microllm.webp',
-      caption: 'This simulation shows non-streaming chat with the optional private cache enabled. An exact match skips local inference, but the output check still runs.',
+      caption: 'Simulated non-streaming chat with private caching on. Orange follows the first request. Blue shows an exact match that skips inference and still passes through the output check.',
       withSound: true,
       aspectRatio: '16 / 9',
     },

@@ -1,8 +1,8 @@
 import { PassThrough } from 'node:stream';
-import { renderToPipeableStream, renderToStaticMarkup } from 'react-dom/server';
+import { renderToPipeableStream, renderToString } from 'react-dom/server';
 import App from '../src/App';
 import ProjectPage from '../src/sections/ProjectPage';
-import { meta, social } from '../src/data/portfolio';
+import { meta, projects, social } from '../src/data/portfolio';
 import { projectPages, siteOrigin } from '../src/data/projectPages';
 
 export { siteOrigin };
@@ -45,6 +45,7 @@ export function renderProjects() {
     path: page.path,
     title: page.title + ' | ' + meta.name,
     description: page.description,
-    html: renderToStaticMarkup(<ProjectPage page={page} />),
+    interactive: 'interactive' in page || !!projects.find(project => project.id === page.id)?.walkthrough,
+    html: renderToString(<ProjectPage page={page} />),
   }));
 }
