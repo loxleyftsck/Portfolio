@@ -1,6 +1,7 @@
 import { Maximize, X } from 'lucide-react';
 import { useRef } from 'react';
 import type { Project } from '../../data/portfolio';
+import LunaraTour from './LunaraTour';
 
 type Film = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
@@ -18,6 +19,13 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
       <track key={track.lang} kind={track.kind} srcLang={track.lang} label={track.label} src={track.src} />
     ))}
   </video>;
+
+  function playChapter(start: number) {
+    const film = player.current;
+    if (!film) return;
+    film.currentTime = start;
+    void film.play().catch(() => film.focus());
+  }
 
   async function playFullscreen() {
     const film = player.current;
@@ -48,7 +56,7 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
     void expanded.play().catch(() => expanded.focus());
   }
 
-  return <div className="film-player">
+  const filmPlayer = <div className="film-player">
     {video}
     <button type="button" className="film-expand" onClick={playFullscreen}
       aria-label={'Play ' + title + ' fullscreen'}>
@@ -73,4 +81,7 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
       </button>
     </dialog>
   </div>;
+  return walkthrough.tour === 'lunara'
+    ? <LunaraTour player={player} playChapter={playChapter}>{filmPlayer}</LunaraTour>
+    : filmPlayer;
 }

@@ -69,6 +69,15 @@ const studies = [
     note: 'The case study includes the original screen recording.',
     imageLabel: 'AGENT SKILLS / 15s FILM WITH SOUND', flow: ['Filter by task', 'Check requirements', 'Inspect source'],
   },
+  {
+    id: 'ritma', label: 'CYCLE TRACKING / WELLNESS', title: 'RITMA / LUNARA',
+    lead: 'From a daily check-in to a month of patterns.',
+    problem: 'How can someone explore their cycle, sleep and mood together while keeping control of what they share?',
+    approach: 'I built a daily log around a cycle calendar. Lunar Wrapped turns those entries into four monthly stories. Each question to Lumi has its own choice about including a personal summary.',
+    evidence: 'Encrypted SQLite storage · Optional local Ollama · English and Indonesian',
+    note: 'Open the gallery at any chapter to explore the interface.',
+    imageLabel: 'LUNARA / 58s FILM WITH SOUND', flow: ['Log a day', 'Explore patterns', 'Choose what to share'],
+  },
 ] as const;
 
 function InferenceFlow({ src, alt }: { src: string; alt: string }) {

@@ -18,6 +18,7 @@ export interface Project {
     caption: string;
     poster?: string;
     withSound?: boolean;
+    tour?: 'lunara';
     aspectRatio?: string;
     tracks?: { src: string; lang: string; label: string; kind: 'captions' | 'subtitles' }[];
   };
@@ -203,8 +204,16 @@ export const projects: Project[] = [
       alt: 'LUNARA welcome screen with a pastel illustration of a woman holding the Lumi mascot.',
     },
     walkthrough: {
-      src: '/projects/ritma-demo.mp4',
-      caption: 'Local UI preview with sample data. Explore the welcome screen, daily dashboard, mood tracker and cycle calendar.',
+      src: '/projects/lunara.mp4',
+      poster: '/projects/lunara.webp',
+      aspectRatio: '16 / 9',
+      withSound: true,
+      tour: 'lunara',
+      caption: 'The film combines app screens and animated illustrations using sample data.',
+      tracks: [
+        { src: '/projects/lunara-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+        { src: '/projects/lunara-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+      ],
     },
   },
   {

@@ -146,6 +146,39 @@ export const projectPages = [
       },
     ],
   },
+  {
+    id: 'ritma',
+    path: '/projects/ritma/',
+    title: 'RITMA / LUNARA',
+    description: 'A cycle and wellness tracker that connects daily check-ins to monthly patterns. Explore 13 chapters and 32 app screens, from mood tracking to a private health report.',
+    sections: [
+      {
+        heading: 'Start with one day',
+        body: 'I designed LUNARA around the Today screen. A person can choose a mood, rate energy and stress, and add a note. Sleep, symptoms, hydration and medication logs give that day more context.',
+        walkthrough: {
+          src: '/projects/ritma-demo.mp4',
+          poster: '/projects/ritma.webp',
+          caption: 'Original screen recording of the welcome screen, daily dashboard, mood tracker and calendar with sample records.',
+        },
+      },
+      {
+        heading: 'Separate records from estimates',
+        body: 'The calendar uses solid markers for logged period days and a dotted outline for estimated dates. The app also has dedicated views for fertility tracking, pregnancy and perimenopause.',
+      },
+      {
+        heading: 'Look back with Lunar Wrapped',
+        body: 'Four cards recap the month. In the sample account, Calm appears on five of the fourteen days with mood entries. Showing the number of check-ins makes gaps in the record visible.',
+      },
+      {
+        heading: 'Choose what Lumi can use',
+        body: 'AI Care answers educational questions from a library of topics with sources. An optional local Ollama model helps match questions to topics. Including a personal summary is a separate choice for each message.',
+      },
+      {
+        heading: 'Keep control of the record',
+        body: 'The Node.js app stores records in an encrypted SQLite database. Users can choose whether to include journal notes in a PDF or CSV report. A revocable partner link shows a read-only summary that excludes journals and individual symptom entries.',
+      },
+    ],
+  },
 ] as const;
 
 export type ProjectPageData = (typeof projectPages)[number];
