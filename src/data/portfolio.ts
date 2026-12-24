@@ -121,6 +121,17 @@ export const projects: Project[] = [
     category: ['web'],
     demo: 'https://loxleyftsck.github.io/captcha-kucing/',
     github: 'https://github.com/loxleyftsck/captcha-kucing',
+    walkthrough: {
+      src: '/projects/captcha-kucing.mp4',
+      poster: '/projects/captcha-kucing.webp',
+      aspectRatio: '16 / 9',
+      withSound: true,
+      caption: 'Watch Oyen sneak a mug off the desk and catch a laser dot in this animated trailer for challenges 1 and 5.',
+      tracks: [
+        { src: '/projects/captcha-kucing-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+        { src: '/projects/captcha-kucing-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+      ],
+    },
     image: {
       src: '/projects/captcha-kucing.png',
       alt: 'An orange pixel-art cat sits on a desk above four character choices in Klub Meong.',

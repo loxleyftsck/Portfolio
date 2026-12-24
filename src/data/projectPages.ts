@@ -93,6 +93,32 @@ export const projectPages = [
       { heading: 'Score saved transcripts', body: 'Saved A/B compares pasted transcripts with a reference and calculates word error rate (WER) and character error rate (CER). Use Play sample in the public demo to try browser-local simulated adapters without a microphone. Their timing values illustrate the interface.' },
     ],
   },
+  {
+    id: 'captcha-kucing',
+    path: '/projects/captcha-kucing/',
+    title: 'CAPTCHA Kucing',
+    description: 'A pixel-art game that asks you to prove you’re a cat. Pick a character and pass six tests to join Klub Meong.',
+    sections: [
+      {
+        heading: 'Choose your suspect',
+        body: 'Oyen Barbar, Tuxedo Elegan, Calico Manja and Void Misterius each have their own expressions and meow. The game draws the characters on an HTML canvas and plays their sounds through the Web Audio API.',
+        screen: 'Choose a cat',
+      },
+      {
+        heading: 'Watch the book',
+        body: 'Hold the mug or press Space to push it while the owner reads. A second view shows what the owner sees. Release as soon as the book drops. Get caught and the mug slides back.',
+        screen: 'First challenge',
+      },
+      {
+        heading: 'Wait for the laser to stop',
+        body: 'The fifth test rewards patience. Wait for the outline around the red dot, then tap it. Three well-timed swats clear the test. Finish all six to download a certificate with your cat’s name.',
+      },
+      {
+        heading: 'Play offline',
+        body: 'The sprites, sound and game logic fit in one HTML file. Download captcha-kucing.html from the repository and open it in a browser. You can play with a keyboard, mouse or touchscreen.',
+      },
+    ],
+  },
 ] as const;
 
 export type ProjectPageData = (typeof projectPages)[number];

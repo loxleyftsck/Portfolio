@@ -51,6 +51,15 @@ const studies = [
     note: 'The film uses a single seven-word example.',
     imageLabel: 'LIVE A/B / 15s FILM WITH SOUND', flow: ['Record once', 'Compare captions', 'Score errors'],
   },
+  {
+    id: 'captcha-kucing', label: 'PIXEL ART / BROWSER GAME', title: 'CAPTCHA Kucing',
+    lead: 'Can you prove you’re a cat?',
+    problem: 'How do you teach a player when to stop pushing a mug without interrupting the game?',
+    approach: 'I drew the scene from two angles. You see the cat on the desk and the book in the owner’s hands. When the book drops, let go and look innocent.',
+    evidence: '4 playable cats · 6 challenges · 1 offline HTML file',
+    note: 'Play the full game to earn a certificate from Klub Meong.',
+    imageLabel: 'GAME TRAILER / 15s WITH SOUND', flow: ['Pick a cat', 'Pass six tests', 'Get certified'],
+  },
 ] as const;
 
 function InferenceFlow({ src, alt }: { src: string; alt: string }) {
@@ -109,7 +118,7 @@ export default function Flagship() {
   return <div className="flagship" aria-labelledby="flagship-title">
     <Reveal className="flagship-heading">
       <div><p className="flagship-kicker">SELECTED CASE STUDIES / 01—{String(studies.length).padStart(2, '0')}</p><h2 id="flagship-title">A closer look.<br /><span className="muted-heading">From idea to system.</span></h2></div>
-      <div className="flagship-intro"><p>Explore how I approach server monitoring, document search, demand forecasting, private model inference and speech recognition.</p><a href="#all-projects">Browse project gallery <ArrowUpRight size={15} /></a></div>
+      <div className="flagship-intro"><p>Explore how I build and test AI systems, from forecasting subway demand to comparing speech models. For a change of pace, try my pixel-art cat game.</p><a href="#all-projects">Browse project gallery <ArrowUpRight size={15} /></a></div>
     </Reveal>
     <div className="flagship-list">
       {studies.map((study, index) => {
