@@ -8,6 +8,8 @@ const formatDate = new Intl.DateTimeFormat('en-GB', {
 });
 const formatYear = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Jakarta' });
 
+const month = new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Asia/Jakarta' });
+
 const entries = projects.flatMap(project => {
   const repository = snapshot[project.id];
   if (!repository || !project.github) return [];
@@ -17,7 +19,9 @@ const entries = projects.flatMap(project => {
     title: project.title,
     summary: project.trackSummary ?? project.description,
     repoName: repository.name,
-    relatedRepo: Boolean(project.githubLabel),
+    label: project.githubLabel,
+    month: Number(month.format(date)),
+    tech: project.tech,
     href: project.github,
     isoDate: repository.createdAt,
     date: formatDate.format(date),

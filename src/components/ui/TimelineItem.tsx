@@ -1,39 +1,39 @@
-import { motion } from 'framer-motion';
-import type { Experience } from '../../data/portfolio';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import type { milestones } from '../../data/milestones';
 
 interface TimelineItemProps {
-  item: Experience;
-  index: number;
-  isLast: boolean;
+  item: typeof milestones[number];
+  current: string;
+  select: (value: string) => void;
 }
 
-export default function TimelineItem({ item, index, isLast }: TimelineItemProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, delay: index * 0.12 }}
-      className="flex gap-5"
-    >
-      {/* Stem */}
-      <div className="flex flex-col items-center">
-        <div className="w-9 h-9 rounded-full bg-gray-900 dark:bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
-          <span className="text-xs font-bold text-white dark:text-gray-900">{item.year.slice(2)}</span>
-        </div>
-        {!isLast && <div className="w-px flex-1 bg-gray-200 dark:bg-gray-800 mt-2" />}
+export default function TimelineItem({ item, current, select }: TimelineItemProps) {
+  const active = current === item.id;
+  return <div className="career-step">
+    <button type="button" aria-expanded={active} aria-controls={'story-' + item.id}
+      onClick={event => {
+        const button = event.currentTarget;
+        select(item.id);
+        if (window.matchMedia('(max-width: 760px)').matches) {
+          requestAnimationFrame(() => button.scrollIntoView({ behavior: 'instant' }));
+        }
+      }}>
+      <span>{item.period}</span>
+      <strong>{item.title}</strong>
+      <small>{item.context}</small>
+      <ChevronRight aria-hidden="true" size={19} />
+    </button>
+    <article id={'story-' + item.id} hidden={!active} aria-label={item.title}>
+      {item.image ? <img src={item.image} alt="" loading="lazy" width="640" height="360" /> :
+        <div className="career-year" aria-hidden="true">{item.period}</div>}
+      <h3>{item.heading}</h3>
+      <p>{item.body}</p>
+      <div className="journey-links">
+        {item.links.map(link => <a key={link.href} className="text-link" href={link.href}
+          target={link.href.startsWith('https:') ? '_blank' : undefined} rel="noopener noreferrer">
+          {link.label} <ArrowUpRight size={16} aria-hidden="true" />
+        </a>)}
       </div>
-
-      {/* Content */}
-      <div className={`pb-10 ${isLast ? '' : ''}`}>
-        <div className="text-xs font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-1">
-          {item.year}
-        </div>
-        <h3 className="font-bold text-gray-900 dark:text-white mb-1.5">{item.title}</h3>
-        <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-lg">
-          {item.description}
-        </p>
-      </div>
-    </motion.div>
-  );
+    </article>
+  </div>;
 }

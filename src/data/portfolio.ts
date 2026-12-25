@@ -694,34 +694,6 @@ export const filters: { label: string; value: 'all' | Category }[] = [
   f => f.value === 'all' || projects.some(p => p.category.includes(f.value as Category)),
 ) as { label: string; value: 'all' | Category }[];
 
-// ─── JOURNEY ─────────────────────────────────────────────────────────────────
-export interface Experience {
-  year: string;
-  title: string;
-  description: string;
-}
-
-export const experiences: Experience[] = [
-  {
-    year: '2022',
-    title: 'Coursework',
-    description:
-      'First commits. PHP assignments and lab exercises, the ordinary starting point, kept public rather than quietly deleted.',
-  },
-  {
-    year: '2025',
-    title: 'Research, then everything else',
-    description:
-      'Context-aware DTN routing in Java on THE ONE simulator became the thread I pulled hardest. Alongside it: first ML notebooks, LSTM tuning, and a Solidity staking contract on BNB testnet out of curiosity.',
-  },
-  {
-    year: '2026',
-    title: 'AI systems',
-    description:
-      'Shifted from experiments to systems that hold together, RAG pipelines, multi-agent negotiation, MLOps with DVC and MLflow, and a Go network scanner.',
-  },
-];
-
 // ─── SOCIAL / CONTACT ────────────────────────────────────────────────────────
 export const social = {
   github: 'https://github.com/loxleyftsck',
