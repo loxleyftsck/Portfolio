@@ -3,6 +3,29 @@ export const benchmarkSource = 'https://github.com/loxleyftsck/MicroLLM-PrivateS
 
 export const projectPages = [
   {
+    id: 'careeros',
+    path: '/projects/careeros/',
+    title: 'CareerOS',
+    description: 'A backend role scores 86% against a sample CV. See how CareerOS turns one missing skill into a Docker interview exercise.',
+    sections: [
+      {
+        heading: 'Which role should I look at first?',
+        body: 'I built Job Radar to compare openings against a job seeker’s profile. In this example the backend role in Bandung ranks ahead of data and cloud engineering. The 86% score describes how closely the profile matches the posting. It does not predict whether the applicant will get an interview.',
+        screen: 'Radar',
+      },
+      {
+        heading: 'What did the CV leave out?',
+        body: 'The breakdown covers skills, experience, location and growth. Here, Python and FastAPI match the role, but the CV never mentions Docker. The applicant might have used it on a previous project, so the first step is to check what they can already explain.',
+        screen: 'Match',
+      },
+      {
+        heading: 'How would you package a Python API with Docker?',
+        body: 'Interview Coach builds practice questions around gaps for the selected job. For this question, the applicant can walk through choosing a base image, installing dependencies and starting the API. They can then mark the exercise as practised.',
+        screen: 'Coach',
+      },
+    ],
+  },
+  {
     id: 'karsahire',
     path: '/projects/karsahire/',
     title: 'KarsaHire',

@@ -11,7 +11,7 @@ import Flagship from './Flagship';
 
 type Filter = 'all' | Category;
 const firstProjects = [
-  'balicall', 'karsahire', 'monitor-forecast-diagnose', 'microllm', 'indogovrag',
+  'balicall', 'karsahire', 'careeros', 'monitor-forecast-diagnose', 'microllm', 'indogovrag',
   'transit-demand', 'live-stt-lab', 'time-series-forecasting-dashboard',
 ];
 const highlights = firstProjects.flatMap(id => projects.filter(project => project.id === id));

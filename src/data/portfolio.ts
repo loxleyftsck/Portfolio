@@ -552,12 +552,37 @@ export const projects: Project[] = [
   {
     id: 'careeros',
     title: 'CareerOS',
-    description:
-      'Job matching that reads the posting instead of grepping it. Separate agents scout listings, score semantic fit, redraft the CV against each one, and run interview practice.',
+    description: 'CareerOS helps job seekers compare openings against their CV, see which skills matched and practise interview questions about gaps in their profile.',
     trackSummary: "Built agents for job matching, CV tailoring, and interview practice.",
     tech: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'React'],
     category: ['agents', 'rag'],
     github: 'https://github.com/loxleyftsck/CareerOS',
+    featured: true,
+    image: { src: '/projects/careeros-wide.jpg', alt: 'CareerOS Job Radar highlights a role with an 86% profile match.' },
+    walkthrough: {
+      src: '/projects/careeros.mp4',
+      mobileSrc: '/projects/careeros-web.mp4',
+      portraitPoster: '/projects/careeros-portrait.jpg',
+      durationSeconds: 26,
+      aspectRatio: '16 / 9',
+      withSound: true,
+      caption: 'Follow a backend developer from Job Radar to a Docker interview question in 26 seconds. The film uses illustrated screens and sample data.',
+      tracks: [
+        { src: '/projects/careeros-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+        { src: '/projects/careeros-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+      ],
+    },
+    gallery: [
+      { label: 'Radar', src: '/projects/careeros-radar.webp', alt: 'Job Radar ranks Backend Engineer at 86%, Data Engineer at 72% and Cloud Engineer at 64%.', caption: 'Of the three sample roles, the backend position in Bandung fits this profile best.' },
+      { label: 'Match', src: '/projects/careeros-match.webp', alt: 'The match breakdown highlights Python and FastAPI as matches and Docker as a gap.', caption: 'The CV mentions Python and FastAPI. Docker is the skill to check next.' },
+      { label: 'Coach', src: '/projects/careeros-coach.webp', alt: 'Interview Coach asks in Indonesian how to package a Python API with Docker.', caption: 'The practice prompt asks the developer to explain the base image, dependencies and startup command.' },
+    ],
+    caseStudy: {
+      problem: 'A match score can help someone shortlist roles but leaves them wondering what to prepare.',
+      approach: 'Job Radar breaks down each match and Interview Coach uses the missing skills to suggest practice questions.',
+      contribution: 'I connected the job scoring workflow to a coaching session for the selected role.',
+      outcome: 'In this example, a missing mention of Docker leads to a concrete exercise in packaging a Python API.',
+    },
   },
   {
     id: 'stockflowml',

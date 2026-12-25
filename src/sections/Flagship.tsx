@@ -25,6 +25,15 @@ const studies = [
     imageLabel: 'KARSAHIRE / LOCAL PROTOTYPE', flow: ['Agree on criteria', 'Check the CV', 'Ask a follow-up'],
   },
   {
+    id: 'careeros', label: 'JOB MATCHING / AI AGENTS', title: 'CareerOS',
+    lead: 'An 86% match. What should I practise?',
+    problem: 'A backend role calls for Python, FastAPI and Docker. The applicant’s CV only mentions the first two.',
+    approach: 'I built Job Radar to show which requirements match a profile. Interview Coach uses a gap in the selected role to ask how the applicant would package a Python API with Docker.',
+    evidence: 'Three sample roles · One interview exercise',
+    note: 'The scores and companies are fictional.',
+    imageLabel: 'CAREEROS / ILLUSTRATED DEMO', flow: ['Compare roles', 'Check the gap', 'Practise an answer'],
+  },
+  {
     id: 'monitor-forecast-diagnose', label: 'DATA CENTER MONITORING / INTERNSHIP', title: 'THETA Monitoring',
     lead: 'A server can be overheating even when its temperature is forecast to fall.',
     problem: 'How can operators tell which servers need attention now, especially when sensors stop reporting?',
@@ -162,7 +171,7 @@ export default function Flagship() {
         const project = projects.find(item => item.id === study.id);
         if (!project?.image) return null;
         const page = findProjectPageById(study.id);
-        const hasViews = ['balicall', 'karsahire', 'microllm', 'monitor-forecast-diagnose'].includes(study.id);
+        const hasViews = ['balicall', 'karsahire', 'careeros', 'microllm', 'monitor-forecast-diagnose'].includes(study.id);
         const anchor = study.id === 'indogovrag' ? 'acuan' : study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id;
         return <Reveal key={study.id} className="flagship-reveal" delay={index * 0.075}>
           <article className="flagship-case" id={anchor}>
