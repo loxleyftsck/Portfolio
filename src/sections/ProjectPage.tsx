@@ -19,6 +19,7 @@ export default function ProjectPage({ page }: { page: ProjectPageData }) {
           {(project.demo || project.github) && <div className="hero-actions">
             {project.demo && <a href={project.demo} className="button button-primary">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
             {project.github && <a href={project.github} className="button button-quiet">{project.githubLabel ?? 'View source'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
+            {page.id === 'balicall' && <a href={project.github + '/pull/5'} className="button button-quiet">My transcription PR <ArrowUpRight size={16} aria-hidden="true" /></a>}
           </div>}
         </header>
         {project.walkthrough && <figure className="detail-evidence">

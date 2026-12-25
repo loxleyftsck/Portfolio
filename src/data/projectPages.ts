@@ -3,6 +3,29 @@ export const benchmarkSource = 'https://github.com/loxleyftsck/MicroLLM-PrivateS
 
 export const projectPages = [
   {
+    id: 'balicall',
+    path: '/projects/balicall/',
+    title: 'BaliCall',
+    description: 'Our team built a video meeting platform with Indonesian transcription and AI minutes. Follow one decision from a shared map to a task with an owner and a deadline.',
+    sections: [
+      {
+        heading: 'A decision and a promise',
+        body: 'Ayu wants to start network testing in Bandung. Bima offers to send the schedule on Friday. Keeping those two turns separate matters when someone reads the minutes later.',
+        screen: 'Share',
+      },
+      {
+        heading: 'How I handled shared microphones',
+        body: 'I added live Indonesian transcription using SEA-ASR-ID. With separate microphones, the application can use the signed-in participant’s name. For a shared microphone, optional Nemotron diarization separates voices into speaker turns. People can name the speakers manually. Unclear or overlapping speech can stay unassigned.',
+        screen: 'Speech',
+      },
+      {
+        heading: 'From transcript to follow-up',
+        body: 'The team built recording and AI meeting notes into the same workflow. In this example, Bandung is the decision, Bima owns the schedule and Friday is the deadline. The recording gives the team a way to check the draft before acting on it.',
+        screen: 'Minutes',
+      },
+    ],
+  },
+  {
     id: 'microllm',
     path: '/projects/microllm/',
     title: 'MicroLLM-PrivateStack',

@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import type { Project } from '../../data/portfolio';
 import LunaraTour from './LunaraTour';
 import EquilibriumReplay from './EquilibriumReplay';
+import BaliCallReplay from './BaliCallReplay';
 
 type Film = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
@@ -86,6 +87,9 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
       </button>
     </dialog>
   </div>;
+  if (walkthrough.tour === 'balicall') {
+    return <BaliCallReplay player={player} playChapter={playChapter}>{filmPlayer}</BaliCallReplay>;
+  }
   if (walkthrough.tour === 'equilibriumx') {
     return <EquilibriumReplay player={player} playChapter={playChapter}>{filmPlayer}</EquilibriumReplay>;
   }

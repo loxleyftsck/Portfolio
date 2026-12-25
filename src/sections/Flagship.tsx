@@ -7,6 +7,15 @@ import { benchmarkSource, findProjectPageById } from '../data/projectPages';
 
 const studies = [
   {
+    id: 'balicall', label: 'REAL-TIME SPEECH / TEAM PROJECT', title: 'BaliCall',
+    lead: 'Who said they’d send the schedule on Friday?',
+    problem: 'Two teammates share a microphone. Can the team tell who made a commitment when they check the notes later?',
+    approach: 'Our team built video calls with recording and AI minutes. I added live Indonesian transcription with participant labels and optional speaker separation for shared microphones.',
+    evidence: 'SEA-ASR-ID · Optional Nemotron diarization · 45-second session recovery window',
+    note: 'Try Speaker labels to compare microphone setups.',
+    imageLabel: 'BALICALL / TEAM PROJECT', flow: ['Join the call', 'Label each speaker', 'Review the minutes'],
+  },
+  {
     id: 'monitor-forecast-diagnose', label: 'DATA CENTER MONITORING / INTERNSHIP', title: 'THETA Monitoring',
     lead: 'A server can be overheating even when its temperature is forecast to fall.',
     problem: 'How can operators tell which servers need attention now, especially when sensors stop reporting?',
@@ -107,10 +116,11 @@ function WorkflowPreview({ project }: { project: Project }) {
   const diagram = project.id === 'microllm' ? project.image : undefined;
   const [view, setView] = useState<number | 'film' | 'diagram'>(walkthrough ? 'film' : diagram ? 'diagram' : 0);
   const screen = typeof view === 'number' ? gallery[view] : undefined;
-  return <div className="workflow-preview">
+  const length = project.id === 'balicall' ? '48s' : '15s';
+  return <div className="workflow-preview" data-workflow={project.id}>
     <div className="workflow-controls" role="group" aria-label={project.title + ' views'}>
       {walkthrough && <button type="button" aria-pressed={view === 'film'} onClick={() => setView('film')}
-        aria-label="Film · 15s with sound">Film · 15s</button>}
+        aria-label={'Film · ' + length + ' with sound'}>Film · {length}</button>}
       {diagram && <button type="button" aria-pressed={view === 'diagram'} onClick={() => setView('diagram')}>
         Diagram
       </button>}
@@ -143,7 +153,7 @@ export default function Flagship() {
         const project = projects.find(item => item.id === study.id);
         if (!project?.image) return null;
         const page = findProjectPageById(study.id);
-        const hasViews = study.id === 'microllm' || (study.id === 'monitor-forecast-diagnose' && project.gallery);
+        const hasViews = study.id === 'balicall' || study.id === 'microllm' || (study.id === 'monitor-forecast-diagnose' && project.gallery);
         const anchor = study.id === 'indogovrag' ? 'acuan' : study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id;
         return <Reveal key={study.id} className="flagship-reveal" delay={index * 0.075}>
           <article className="flagship-case" id={anchor}>

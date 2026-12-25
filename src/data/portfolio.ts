@@ -19,7 +19,7 @@ export interface Project {
     caption: string;
     poster?: string;
     withSound?: boolean;
-    tour?: 'lunara' | 'equilibriumx';
+    tour?: 'lunara' | 'equilibriumx' | 'balicall';
     aspectRatio?: string;
     tracks?: { src: string; lang: string; label: string; kind: 'captions' | 'subtitles' }[];
   };
@@ -81,6 +81,45 @@ const thetaScreens = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: 'balicall',
+    title: 'BaliCall',
+    description: 'Our team built a video meeting platform with screen sharing, recording and AI minutes. I worked on live Indonesian transcription and keeping each speaker’s words attached to the right person.',
+    trackSummary: 'Contributed Indonesian live transcription, speaker labels and session recovery to our team’s video meeting platform.',
+    tech: ['WebRTC', 'LiveKit', 'React', 'TypeScript', 'WebSockets', 'SEA-ASR-ID', 'Nemotron'],
+    category: ['ml', 'web', 'infra'],
+    github: 'https://github.com/raflishaista/balicall',
+    githubLabel: 'Team repository',
+    featured: true,
+    image: {
+      src: '/projects/balicall.webp',
+      alt: 'BaliCall with four fictional members of a network team.',
+    },
+    walkthrough: {
+      src: '/projects/balicall.mp4',
+      mobileSrc: '/projects/balicall-web.mp4',
+      aspectRatio: '16 / 9',
+      tour: 'balicall',
+      withSound: true,
+      caption: 'A 48-second product film with music and sound effects. Dialogue appears as text. The interface is reconstructed and the meeting is fictional.',
+      tracks: [
+        { src: '/projects/balicall-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+        { src: '/projects/balicall-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+      ],
+    },
+    gallery: [
+      { label: 'Room', src: '/projects/balicall-room.webp', alt: 'Four participants in a reconstructed BaliCall room with a recording indicator.', caption: 'Ayu, Bima, Nisa and Dani join the weekly network meeting.' },
+      { label: 'Share', src: '/projects/balicall-share.webp', alt: 'Ayu shares an illustrative route map with a marker for Bandung.', caption: 'Ayu shares the proposed route while the team stays visible.' },
+      { label: 'Speech', src: '/projects/balicall-transcript.webp', alt: 'Ayu suggests Bandung. Bima volunteers to send the schedule on Friday.', caption: 'The Indonesian transcript keeps the proposal and the commitment under separate names.' },
+      { label: 'Minutes', src: '/projects/balicall-minutes.webp', alt: 'Sample minutes name Bima as the person sending the test schedule on Friday.', caption: 'The decision, owner and deadline appear together in the sample minutes.' },
+    ],
+    caseStudy: {
+      problem: 'If two colleagues share a microphone, a transcript can capture the right words and still credit the wrong person.',
+      approach: 'Our team connected video meetings, recordings, live transcription and AI minutes. Speakers can use their own microphones or share one.',
+      contribution: 'I added an optional SEA-ASR-ID live mode, participant labels, optional Nemotron speaker separation and a 45-second window to resume a session.',
+      outcome: 'When voices overlap or attribution is uncertain, the transcript can flag that uncertainty. People can review the recording before assigning a task.',
+    },
+  },
   {
     id: 'live-stt-lab',
     title: 'Live STT Lab',
