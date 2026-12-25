@@ -132,13 +132,6 @@ img { display: block; max-width: 100%; }
 .text-link { display: inline-flex; min-height: 44px; gap: 16px; align-items: center; font-size: 13px; }
 .text-link svg { color: var(--accent); transition: transform .2s; }
 .text-link:hover svg { transform: translate(2px, -2px); }
-.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
-.skill-group { border-top: 1px solid var(--line); padding-top: 20px; }
-.skill-group summary { list-style: none; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; min-height: 32px; margin-bottom: 14px; }
-.skill-group summary::-webkit-details-marker { display: none; }
-.skill-group summary svg { color: var(--subtle); transition: transform .3s; }
-.skill-group[open] summary svg { transform: rotate(45deg); color: var(--accent); }
-.skill-tags { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 11px/1.85 'IBM Plex Mono', monospace; color: var(--muted); padding-bottom: 12px; }
 .experience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
 .experience-year { color: transparent; -webkit-text-stroke: 1px var(--subtle); font-size: clamp(66px, 8vw, 104px); line-height: 1; font-weight: 500; letter-spacing: -.07em; margin: 0 0 30px; transition: color .35s, -webkit-text-stroke-color .35s; }
 .experience-item:hover .experience-year { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
@@ -173,7 +166,6 @@ img { display: block; max-width: 100%; }
   .section { padding-block: 90px; }
   .section-heading { margin-bottom: 36px; }
   .about-intro { grid-template-columns: .65fr 1fr; gap: 36px; }
-  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .experience-grid { gap: 24px; }
 }
 @media (max-width: 600px) {
@@ -187,9 +179,6 @@ img { display: block; max-width: 100%; }
   .about-intro { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-bottom: 40px; }
   .portrait-frame { width: 64%; max-width: 250px; }
   .about-copy > p { font-size: 14px; }
-  .skills-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .skill-group { padding-top: 15px; }
-  .skill-group summary { font-size: 16px; }
   .experience-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
   .experience-item { display: grid; grid-template-columns: 95px 1fr; gap: 0 20px; }
   .experience-year { grid-column: 1; grid-row: 1 / 3; font-size: 51px; margin-bottom: 0; }

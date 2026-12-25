@@ -1,5 +1,5 @@
-import { ArrowUpRight, Plus } from 'lucide-react';
-import { skillGroups, meta, projects, social } from '../data/portfolio';
+import { ArrowUpRight } from 'lucide-react';
+import { meta, projects, social } from '../data/portfolio';
 import Reveal from '../components/ui/Reveal';
 
 export default function About() {
@@ -33,14 +33,6 @@ export default function About() {
               {project.title} <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           ))}
-        </div>
-        <div className="skills-grid">
-          {skillGroups.map((group, index) => <Reveal key={group.label} delay={index * 0.04}>
-            <details className="skill-group" open>
-              <summary>{group.label}<Plus size={17} /></summary>
-              <div className="skill-tags">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-            </details>
-          </Reveal>)}
         </div>
       </div>
     </section>

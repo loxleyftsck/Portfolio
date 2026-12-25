@@ -10,6 +10,7 @@ const navLinks = [
   { label: `Work (${projects.length})`, href: '#projects' },
   { label: 'About', href: '#about' },
   { label: 'Research', href: '#research' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Track Record', href: '#experience' },
 ];
 

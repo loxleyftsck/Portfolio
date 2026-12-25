@@ -548,7 +548,7 @@ export const projects: Project[] = [
     title: 'CareerOS',
     description: 'CareerOS helps job seekers compare openings against their CV, see which skills matched and practise interview questions about gaps in their profile.',
     trackSummary: "Built agents for job matching, CV tailoring, and interview practice.",
-    tech: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'React'],
+    tech: ['Python', 'FastAPI', 'FAISS', 'React'],
     category: ['agents', 'rag'],
     github: 'https://github.com/loxleyftsck/CareerOS',
     image: { src: '/projects/careeros-wide.jpg', alt: 'CareerOS Job Radar highlights a role with an 86% profile match.' },
@@ -693,39 +693,6 @@ export const filters: { label: string; value: 'all' | Category }[] = [
 ].filter(
   f => f.value === 'all' || projects.some(p => p.category.includes(f.value as Category)),
 ) as { label: string; value: 'all' | Category }[];
-
-// ─── SKILLS ─────────────────────────────────────────────────────────────────
-export interface SkillGroup {
-  label: string;
-  skills: string[];
-}
-
-export const skillGroups: SkillGroup[] = [
-  {
-    label: 'AI / ML',
-    skills: ['LangChain', 'FAISS', 'Ollama', 'PyTorch', 'LightGBM', 'XGBoost', 'Q-Learning', 'PPO'],
-  },
-  {
-    label: 'Backend',
-    skills: ['Python', 'FastAPI', 'Go', 'Node.js', 'PostgreSQL', 'Redis'],
-  },
-  {
-    label: 'Frontend',
-    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Vite'],
-  },
-  {
-    label: 'MLOps',
-    skills: ['MLflow', 'DVC', 'Docker', 'GitHub Actions', 'Optuna'],
-  },
-  {
-    label: 'Data / Research',
-    skills: ['Pandas', 'NumPy', 'NetworkX', 'Jupyter', 'THE ONE Simulator'],
-  },
-  {
-    label: 'Other',
-    skills: ['Java', 'Solidity', 'Hardhat', 'Electron', 'Supabase'],
-  },
-];
 
 // ─── JOURNEY ─────────────────────────────────────────────────────────────────
 export interface Experience {
