@@ -91,19 +91,7 @@ img { display: block; max-width: 100%; }
 .mobile-nav { padding: 12px 28px 28px; display: grid; background: var(--bg); border-top: 1px solid var(--line); }
 .mobile-nav a { padding: 15px 0; display: flex; align-items: center; justify-content: space-between; font-size: 21px; }
 .mobile-nav svg { color: var(--accent); }
-.hero { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); }
-.hero-inner { position: relative; min-height: min(920px, 100dvh); display: flex; flex-direction: column; padding-top: 145px; padding-bottom: 28px; }
-.hero-copy { position: relative; z-index: 2; width: 61%; pointer-events: none; }
-.hero-copy a { pointer-events: auto; }
-.hero-role { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); margin: 0 0 32px; }
-.hero-role span { color: var(--accent); padding: 0 8px; }
-.hero h1 { font-size: clamp(82px, min(10.8vw, 17.5vh), 156px); font-weight: 500; letter-spacing: -.085em; line-height: .95; margin: 0 0 30px -7px; }
-.hero h1 > span { color: var(--muted); }
-.hero h1 .accent { color: var(--accent); }
-.hero-description { max-width: 385px; color: var(--muted); font-size: 16px; line-height: 1.75; margin: 0 0 28px; }
 .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.hero-feature { max-width: 395px; margin-top: 22px; padding-left: 13px; border-left: 1px solid var(--line); }
-.hero-feature p { margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.55; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 50px; border: 1px solid var(--line); border-radius: 5px; padding: 0 22px; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .2s, color .2s, border-color .2s, transform .25s; }
 .button svg { transition: transform .25s; }
 .button:hover svg { transform: translate(2px, -2px); }
@@ -111,7 +99,6 @@ img { display: block; max-width: 100%; }
 .button-primary:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); transform: translateY(-2px); }
 .button-quiet { background: var(--bg); color: var(--muted); gap: 10px; }
 .button-quiet:hover { color: var(--fg); border-color: var(--muted); }
-.hero-visual { position: absolute; right: -5%; top: 105px; width: 64%; height: min(calc(100% - 185px), calc(100svh - 135px)); min-height: 520px; z-index: 1; }
 .scene-container, .scene-host { width: 100%; height: 100%; position: relative; }
 .scene-host canvas { width: 100%; height: 100%; display: block; }
 .scene-host { z-index: 2; }
@@ -123,14 +110,9 @@ img { display: block; max-width: 100%; }
 }
 .dark .scene-fallback { background-image: url('/art/galaxy.webp'); }
 .scene-host[data-ready="true"] + .scene-fallback { opacity: 0; }
-.hero-visual > .scene-pause { position: absolute; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .scene-pause { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); font: 10px 'IBM Plex Mono', monospace; }
 .scene-pause:hover:not(:disabled) { color: var(--accent); }
 .scene-pause:disabled { cursor: default; }
-.hero-bottom { pointer-events: none; position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding-top: 70px; margin-top: auto; color: var(--subtle); font: 11px 'IBM Plex Mono', monospace; }
-.availability { display: flex; align-items: center; gap: 10px; }
-.availability span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.hero-glow { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 76% 50%, rgb(255 115 57 / .055), transparent 50%); pointer-events: none; }
 .section { position: relative; padding: 120px 0; }
 .section-heading { max-width: 760px; margin-bottom: 50px; }
 .section h2 { font-size: clamp(42px, 5.4vw, 72px); font-weight: 500; line-height: 1.07; letter-spacing: -.065em; margin: 0 0 24px; }
@@ -169,6 +151,11 @@ img { display: block; max-width: 100%; }
 .portrait-frame::after { content: ''; position: absolute; inset: 0; border: 1px solid rgb(255 255 255 / .12); border-radius: inherit; pointer-events: none; }
 .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: grayscale(1); transition: filter .6s, transform .8s; }
 .portrait-frame:hover img { filter: grayscale(0); transform: scale(1.035); }
+.about-research { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; margin-top: 60px; padding: 18px 0; border-block: 1px solid var(--line); }
+.about-research h3 { margin-right: auto; font-size: 22px; }
+.about-research a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.about-research a:hover, .about-research svg { color: var(--accent); }
+@media (max-width: 600px) { .about-research { display: grid; } }
 .about-copy h2 { font-size: clamp(38px, 4.2vw, 58px); }
 .about-copy > p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 18px; }
 .text-link { display: inline-flex; min-height: 44px; gap: 16px; align-items: center; font-size: 13px; }
@@ -208,7 +195,6 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 1100px) {
   .desktop-nav { gap: 22px; margin-right: 16px; }
-  .hero-visual { right: -10%; width: 70%; }
   .about-intro { gap: 50px; }
 }
 @media (max-width: 900px) {
@@ -217,14 +203,6 @@ img { display: block; max-width: 100%; }
   .desktop-nav, .nav-contact { display: none; }
   .menu-toggle { display: inline-flex; }
   .nav-actions { gap: 6px; }
-  .hero-inner { display: flex; min-height: auto; padding-top: 112px; padding-bottom: 24px; }
-  .hero-copy { display: contents; pointer-events: auto; }
-  .hero-role { order: 0; margin-bottom: 26px; font-size: 11px; }
-  .hero h1 { order: 1; font-size: clamp(88px, 16vw, 132px); margin-left: -5px; margin-bottom: 0; position: relative; z-index: 3; pointer-events: none; }
-  .hero-visual { order: 2; position: relative; inset: auto; width: 100%; height: 390px; min-height: 0; margin-top: -28px; margin-bottom: 30px; }
-  .hero-copy > div { order: 3; }
-  .hero-description { max-width: 550px; }
-  .hero-bottom { order: 4; padding-top: 45px; }
   .section { padding-block: 90px; }
   .project-grid { gap: 36px 24px; }
   .section-heading { margin-bottom: 36px; }
@@ -235,14 +213,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 600px) {
   html { scroll-padding-top: 88px; }
   .shell { width: calc(100% - 40px); }
-  .hero-inner { padding-top: 106px; }
-  .hero-role { font-size: 10px; margin-bottom: 22px; }
-  .hero-role span { padding-inline: 4px; }
-  .hero h1 { font-size: clamp(76px, 20vw, 112px); letter-spacing: -.08em; margin-left: -4px; }
-  .hero-visual { height: 315px; width: calc(100% + 24px); margin-left: -12px; margin-top: -28px; margin-bottom: 24px; }
-  .hero-description { font-size: 14px; line-height: 1.75; max-width: 350px; margin-bottom: 22px; }
-  .hero-bottom { font-size: 9px; gap: 16px; padding-top: 32px; align-items: flex-start; }
-  .hero-bottom > p:last-child { text-align: right; max-width: 75px; }
   .hero-actions { gap: 10px; }
   .button { padding-inline: 18px; min-height: 48px; font-size: 12px; }
   .section { padding-block: 72px; }
@@ -276,7 +246,6 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .hero-copy :is(.hero-role, h1, .hero-summary) { opacity: 1 !important; transform: none !important; }
   .project-visual { will-change: auto; }
   .project-card:hover .project-visual img { transform: none; }
 }
@@ -481,9 +450,6 @@ img { display: block; max-width: 100%; }
 @media (max-width: 1150px) {
   .background-music span { display: none; }
   .background-music { padding: 0 9px; gap: 3px; }
-}
-@media (max-width: 900px) {
-  .hero-copy > .hero-actions { order: 1; }
 }
 @media (max-width: 600px) {
   .hero-actions { gap: 6px; }

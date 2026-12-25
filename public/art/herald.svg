@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1550 222" preserveAspectRatio="none">
+  <path fill-rule="evenodd" d="M0 0h76v75h110V0h77v222h-77v-93H76v93H0Z
+    M284 0h215v51H359v26h136v51H359v37h146v57H284Z
+    M523 0h151q99 0 99 78 0 47-61 69l72 75h-94l-61-66h-31v66h-75Z
+    M598 51v49h67q28 0 28-25 0-24-28-24Z
+    M780 222 878 0h91l105 222h-83l-17-39h-99l-16 39Z
+    M895 128h58l-29-71Z
+    M1074 0h76v164h126v58h-202Z
+    M1290 0h128q132 0 132 111t-132 111h-128Z
+    M1368 56v108h49q55 0 55-54t-55-54Z" />
+</svg>

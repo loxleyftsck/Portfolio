@@ -1,0 +1,117 @@
+.site-header .site-nav {
+  --nav-orange: #ff720a;
+  width: min(90%, 1728px);
+  height: 72px;
+  gap: clamp(12px, 1.3vw, 24px);
+}
+
+.site-nav .wordmark {
+  font-size: clamp(29px, 2.1vw, 36px);
+  letter-spacing: -.065em;
+  line-height: 1;
+}
+.site-nav .wordmark span { color: var(--nav-orange); }
+
+.site-menu { display: contents; }
+.site-menu .desktop-nav {
+  margin: 0 0 0 auto;
+  gap: clamp(18px, 2.6vw, 46px);
+}
+.site-menu .desktop-nav a {
+  color: var(--fg);
+  font-size: clamp(14px, 1.05vw, 18px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.site-menu .desktop-nav svg, .nav-preferences span { display: none; }
+
+/* Center the links when there's room to clear the controls on the right. */
+@media (min-width: 1200px) {
+  .site-menu .desktop-nav { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+
+.nav-preferences {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.site-nav .icon-button, .nav-preferences .background-music { color: var(--fg); }
+.nav-preferences .background-music {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  backdrop-filter: none;
+}
+.nav-preferences .background-music svg { color: currentColor; }
+.nav-preferences .background-music[aria-pressed="true"] svg,
+.nav-preferences .background-music:hover svg { color: var(--accent); }
+
+.site-nav .nav-actions { gap: clamp(12px, 1.55vw, 28px); }
+.site-nav .nav-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  gap: 6px;
+  padding-inline: clamp(12px, 1.2vw, 20px);
+  font-size: clamp(14px, 1vw, 17px);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 8px;
+  transition: color var(--motion-fast), background var(--motion-fast);
+}
+.site-nav .nav-cv { border: 1px solid var(--fg); }
+.site-nav .nav-cv:hover { color: var(--bg); background: var(--fg); }
+.site-nav .nav-contact { background: var(--nav-orange); color: #100a06; }
+.site-nav .nav-contact:hover { background: #ff9646; }
+.site-nav .nav-contact svg { color: currentColor; }
+
+@media (max-width: 900px) {
+  .site-header .site-nav { height: 64px; gap: 6px; }
+  .site-nav .wordmark { font-size: clamp(24px, 6.8vw, 30px); }
+  .site-nav .nav-actions { gap: clamp(6px, 2.6vw, 14px); }
+  .site-nav .nav-actions a {
+    height: 36px;
+    gap: 4px;
+    padding-inline: clamp(9px, 3vw, 16px);
+    font-size: clamp(13px, 3.5vw, 15px);
+    border-radius: 6px;
+  }
+  .site-nav .nav-actions a svg { width: 15px; }
+  .site-nav .menu-toggle { display: inline-flex; margin-right: -10px; }
+  .site-menu {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+    padding: 8px 5% 22px;
+    background: var(--bg);
+    border-block: 1px solid var(--line);
+  }
+  .site-menu[data-open="true"] { display: block; }
+  .site-menu .desktop-nav { display: grid; gap: 0; }
+  .site-menu .desktop-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 13px;
+    border-bottom: 1px solid var(--line);
+    font-size: 20px;
+  }
+  .site-menu .desktop-nav svg, .nav-preferences span { display: inline; }
+  .site-menu .desktop-nav a::after, .site-menu .nav-active-marker { display: none; }
+  .site-menu .desktop-nav a[aria-current="location"] { color: var(--accent); }
+  .nav-preferences { justify-content: space-between; margin-top: 14px; }
+  .nav-preferences .icon-button, .nav-preferences .background-music {
+    width: auto;
+    border-radius: 6px;
+    font: 11px 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    gap: 8px;
+  }
+}

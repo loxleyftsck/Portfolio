@@ -2,9 +2,9 @@ import useReducedMotion from '../hooks/useReducedMotion';
 import OpeningIntro from '../components/ui/OpeningIntro';
 import { GithubIcon } from '../components/ui/SocialIcons';
 import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Pause, Play, X } from 'lucide-react';
 import { meta, projects, social } from '../data/portfolio';
+import './Hero.css';
 
 function ScenePlaceholder() {
   return <div className="scene-fallback" aria-hidden="true" />;
@@ -12,10 +12,62 @@ function ScenePlaceholder() {
 
 const HeroScene = lazy(() => import('../components/visuals/HeroScene')
   .catch(() => ({ default: ScenePlaceholder })));
-const thetaDemo = projects.find(project => project.id === 'monitor-forecast-diagnose')?.demo;
+const theta = projects.find(project => project.id === 'monitor-forecast-diagnose');
+
+function FeaturedFilm({ onOpenChange }: { onOpenChange: (open: boolean) => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const film = theta?.walkthrough;
+  if (!theta || !film) return null;
+
+  function watch() {
+    dialog.current?.showModal();
+    onOpenChange(true);
+    // Use the visitor's click for sound. Native controls remain available if playback is blocked.
+    video.current?.play().catch(() => {});
+  }
+
+  return (
+    <>
+      <button className="hero-film" type="button" onClick={watch} aria-haspopup="dialog"
+        aria-label={`Watch ${theta.title} film, 15 seconds`}>
+        <span className="hero-poster">
+          <img width="1280" height="720" src={film.poster} alt="" />
+          <span className="hero-play"><Play fill="currentColor" aria-hidden="true" /></span>
+          <span className="hero-duration">0:15</span>
+        </span>
+        <span className="hero-film-caption">
+          <span>{theta.title}<small>Watch film · 0:15</small></span>
+          <ArrowUpRight aria-hidden="true" />
+        </span>
+      </button>
+      <dialog ref={dialog} className="hero-theater" aria-labelledby="hero-film-title"
+        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+        onClose={() => {
+          onOpenChange(false);
+          if (!video.current) return;
+          video.current.pause();
+          video.current.currentTime = 0;
+        }}>
+        <div>
+          <strong id="hero-film-title">{theta.title}</strong>
+          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close film"><X size={20} /></button>
+        </div>
+        <video ref={video} src={film.src} poster={film.poster} controls playsInline preload="none"
+          aria-label={theta.title} aria-describedby="hero-film-caption" />
+        <p id="hero-film-caption">{film.caption}</p>
+        <div>
+          <a href="/projects/theta-monitoring/">Case study <ArrowUpRight size={16} /></a>
+          {theta.demo && <a href={theta.demo} target="_blank" rel="noopener noreferrer">THETA Live Demo <ArrowUpRight size={16} /></a>}
+        </div>
+      </dialog>
+    </>
+  );
+}
 
 export default function Hero({ audioRef }: { audioRef: RefObject<HTMLAudioElement | null> }) {
   const [paused, setPaused] = useState(false);
+  const [watchingFilm, setWatchingFilm] = useState(false);
   const [sceneRequested, setSceneRequested] = useState(false);
   const visual = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -63,55 +115,46 @@ export default function Hero({ audioRef }: { audioRef: RefObject<HTMLAudioElemen
   }, [sceneRequested, reducedMotion]);
 
   return (
-    <section id="hero" className="hero">
-      <div className="hero-glow" aria-hidden="true" />
-      <div className="shell hero-inner">
-        <div className="hero-copy">
-          <motion.p className="hero-role"
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            {meta.title} <span>/</span> RAG & multi-agent systems
-          </motion.p>
-          <OpeningIntro audioRef={audioRef} />
-          <motion.h1 initial={reducedMotion ? false : { opacity: 0, y: 38 }}
-            animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}>
-            Herald<br /><span>Samuel<br />Ginting<span className="accent">.</span></span>
-          </motion.h1>
-          <div className="hero-actions">
-            <a href="#projects" className="button button-primary">View Projects <ArrowUpRight size={18} /></a>
-            {thetaDemo && <a className="button button-quiet" href={thetaDemo} target="_blank" rel="noopener noreferrer">
-              THETA Live Demo <ArrowUpRight size={16} aria-hidden="true" />
-            </a>}
-            <a aria-label="GitHub" href={social.github} className="button button-quiet" target="_blank" rel="noopener noreferrer">
-              <GithubIcon size={17} />
-            </a>
+    <section id="hero" className="hero" aria-labelledby="hero-title">
+      <div className="hero-stage">
+        <div className="hero-main">
+          <div className="hero-art" aria-hidden="true">
+            <div className="hero-visual" ref={visual}>
+              {sceneRequested && !reducedMotion ? (
+                <Suspense fallback={<ScenePlaceholder />}>
+                  <HeroScene paused={paused || watchingFilm} />
+                </Suspense>
+              ) : <ScenePlaceholder />}
+            </div>
+            <div className="hero-wordmark" />
+            <img className="hero-portrait" src="/hero-herald.webp" width="1024" height="1536"
+              alt="" fetchPriority="high" draggable={false} />
           </div>
-          <motion.div className="hero-summary" initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.28 }}>
-            <p className="hero-description">{meta.tagline}</p>
-            {thetaDemo && (
-              <aside className="hero-feature" aria-label="Featured project">
-                <p>During my internship, I worked on THETA Monitoring, a dashboard and AI assistant for investigating server alerts.</p>
-              </aside>
-            )}
-          </motion.div>
-        </div>
-        <div className="hero-visual" ref={visual}>
-          {sceneRequested && !reducedMotion ? (
-            <Suspense fallback={<ScenePlaceholder />}>
-              <HeroScene paused={paused} />
-            </Suspense>
-          ) : <ScenePlaceholder />}
-          <button type="button" className="scene-pause" onClick={() => setPaused(value => !value)}
-            aria-label={reducedMotion ? 'Animation off: reduced motion enabled in device settings' : paused ? 'Resume galaxy animation' : 'Pause galaxy animation'}
-            disabled={reducedMotion} title={reducedMotion ? 'Animation is off because reduced motion is enabled in your device settings.' : undefined}>
-            {paused && !reducedMotion ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-            <span>{reducedMotion ? 'Motion off' : paused ? 'Resume' : 'Pause'}</span>
-          </button>
+          <div className="hero-copy">
+            <p className="hero-availability">
+              {meta.available ? 'Open to work' : 'Building AI systems'} <span>/</span> Jakarta, ID
+            </p>
+            <h1 id="hero-title">Herald Samuel<br />Ginting<span>.</span></h1>
+            <p className="hero-role">{meta.title}</p>
+            <p className="hero-description">I build AI systems for search, speech and forecasting.</p>
+            <div className="hero-links">
+              <a href="#all-projects">View projects <ArrowUpRight aria-hidden="true" /></a>
+              <a href={social.github} target="_blank" rel="noopener noreferrer">
+                <GithubIcon size={24} /> GitHub <ArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <FeaturedFilm onOpenChange={setWatchingFilm} />
         </div>
         <div className="hero-bottom">
-          <p className="availability"><span />{meta.available ? 'Available for opportunities' : 'Building AI systems'}</p>
-          <p>{meta.location}</p>
+          <a href="#projects" aria-label="Scroll to explore projects"><ArrowDown aria-hidden="true" /> <span>Scroll to explore</span></a>
+          <button type="button" className="hero-motion" onClick={() => setPaused(value => !value)}
+            aria-label={reducedMotion ? 'Galaxy animation off, reduced motion enabled' : paused ? 'Resume galaxy animation' : 'Pause galaxy animation'}
+            disabled={reducedMotion}>
+            {paused && !reducedMotion ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+            {reducedMotion ? 'Motion off' : paused ? 'Resume' : 'Pause'}
+          </button>
+          <OpeningIntro audioRef={audioRef} />
         </div>
       </div>
     </section>

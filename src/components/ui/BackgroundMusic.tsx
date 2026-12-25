@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { Music2, Pause, Play } from 'lucide-react';
+import { AudioLines } from 'lucide-react';
 
 export default function BackgroundMusic({ audioRef }: { audioRef: RefObject<HTMLAudioElement | null> }) {
   const [playing, setPlaying] = useState(false);
@@ -45,11 +45,11 @@ export default function BackgroundMusic({ audioRef }: { audioRef: RefObject<HTML
         className="background-music"
         type="button"
         onClick={togglePlayback}
+        title={playing ? 'Pause background music' : 'Play background music'}
         aria-label={playing ? 'Pause background music' : 'Play background music'}
         aria-pressed={playing}
       >
-        {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-        <Music2 size={14} aria-hidden="true" />
+        <AudioLines size={28} strokeWidth={1.6} aria-hidden="true" />
         <span>{playing ? 'MUSIC ON' : autoplayBlocked ? 'PLAY MUSIC' : 'MUSIC OFF'}</span>
       </button>
     </>

@@ -54,7 +54,7 @@ export default function OpeningIntro({ audioRef }: { audioRef: RefObject<HTMLAud
         const target = hero?.querySelector('.hero-visual')?.getBoundingClientRect();
         if (!target || !beam.current) return;
         const x = Math.min(window.innerWidth - 24, Math.max(24, target.left + target.width * 0.5));
-        const y = Math.min(window.innerHeight - 30, Math.max(30, target.top + target.height * 0.46));
+        const y = Math.min(window.innerHeight - 30, Math.max(30, target.top + target.height * 0.5));
         const startX = window.innerWidth * 0.06;
         const startY = window.innerHeight * 0.78;
         beamAnimation.current = beam.current.animate([
@@ -106,7 +106,7 @@ export default function OpeningIntro({ audioRef }: { audioRef: RefObject<HTMLAud
   }, []);
   return (
     <>
-      <button type="button" className="button button-quiet opening-intro-trigger" onClick={replay}>
+      <button type="button" className="opening-intro-trigger" onClick={replay}>
         <Play size={15} aria-hidden="true" /> Replay intro
       </button>
       <dialog

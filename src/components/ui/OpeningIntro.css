@@ -1,16 +1,3 @@
-.hero .opening-intro-trigger {
-  min-height: 44px;
-  pointer-events: auto;
-  margin: 0 0 1rem;
-}
-
-@media (max-width: 900px) {
-  .hero .opening-intro-trigger {
-    order: 0;
-    align-self: flex-start;
-  }
-}
-
 .opening-intro {
   --opening-accent: #ff813b;
   position: fixed;

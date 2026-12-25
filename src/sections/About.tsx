@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
-import { skillGroups, meta, social } from '../data/portfolio';
+import { skillGroups, meta, projects, social } from '../data/portfolio';
 import Reveal from '../components/ui/Reveal';
 
 export default function About() {
@@ -26,6 +26,14 @@ export default function About() {
             <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className="text-link">Connect on LinkedIn <ArrowUpRight size={17} /></a>
           </div>
         </Reveal>
+        <div id="research" className="about-research">
+          <h3>Research</h3>
+          {projects.filter(project => project.id === 'carl-dtn' || project.id === 'rl-minigrid').map(project => (
+            <a key={project.id} href={project.github} target="_blank" rel="noopener noreferrer">
+              {project.title} <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
         <div className="skills-grid">
           {skillGroups.map((group, index) => <Reveal key={group.label} delay={index * 0.04}>
             <details className="skill-group" open>

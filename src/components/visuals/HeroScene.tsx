@@ -13,7 +13,8 @@ export default function HeroScene({ paused }: { paused: boolean }) {
     if (!host) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+      // Stars use their own radial falloff. The transparent halo needs no MSAA.
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'low-power' });
     } catch {
       // The sibling artwork remains visible when WebGL is unavailable.
       return;
@@ -26,7 +27,7 @@ export default function HeroScene({ paused }: { paused: boolean }) {
     renderer.toneMappingExposure = 1.35;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-    camera.position.set(0, 0, 8.5);
+    camera.position.set(0, 0, 9.6);
     const galaxy = createGalaxy();
     scene.add(galaxy.root);
 
@@ -65,15 +66,16 @@ export default function HeroScene({ paused }: { paused: boolean }) {
       galaxy.draw(delta, pointer);
       particles.rotation.z = time * 0.015;
       renderer.render(scene, camera);
-      host.dataset.ready = 'true';
+      if (!host.dataset.ready) host.dataset.ready = 'true';
     };
     const canAnimate = () => visible && !document.hidden && !pausedRef.current && !reducedMotion.matches && !contextLost;
     const tick = (timestamp: number) => {
       frame = 0;
       if (!canAnimate()) return;
       // Cap updates at 30fps; no work is scheduled offscreen or while paused.
-      if (timestamp - lastFrame >= 1000 / 30) {
-        const delta = Math.min((timestamp - lastFrame) / 1000, 0.1);
+      const elapsed = timestamp - lastFrame;
+      if (elapsed >= 1000 / 30 - 0.5) {
+        const delta = Math.min(elapsed / 1000, 0.1);
         time += delta;
         pointer.lerp(pointerTarget, 1 - Math.exp(-delta * 5));
         lastFrame = timestamp;
@@ -99,17 +101,18 @@ export default function HeroScene({ paused }: { paused: boolean }) {
       const { width, height } = host.getBoundingClientRect();
       if (!width || !height) return;
       const pixelRatio = Math.min(window.devicePixelRatio, width < 600 ? 1.25 : 1.5);
-      renderer.setPixelRatio(pixelRatio);
+      renderer.setDrawingBufferSize(width, height, pixelRatio);
       galaxy.resize(width, pixelRatio);
-      renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.position.z = width < 440 ? 9.8 : 8.5;
+      // Keep the disc sized to the width of the art, even on a shallow hero.
+      camera.zoom = Math.min(camera.aspect, 1.55);
       camera.updateProjectionMatrix();
       sync();
     };
+    const hero = host.closest<HTMLElement>('#hero') ?? host;
     const onPointerMove = (event: PointerEvent) => {
-      if (pausedRef.current || reducedMotion.matches || event.pointerType === 'touch') return;
-      const bounds = host.getBoundingClientRect();
+      if (!canAnimate() || event.pointerType === 'touch') return;
+      const bounds = hero.getBoundingClientRect();
       pointerTarget.set((event.clientX - bounds.left) / bounds.width * 2 - 1,
         (event.clientY - bounds.top) / bounds.height * 2 - 1);
     };
@@ -128,8 +131,8 @@ export default function HeroScene({ paused }: { paused: boolean }) {
       sync();
     });
     intersectionObserver.observe(host);
-    host.addEventListener('pointermove', onPointerMove);
-    host.addEventListener('pointerleave', onPointerLeave);
+    hero.addEventListener('pointermove', onPointerMove);
+    hero.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', sync);
     reducedMotion.addEventListener('change', sync);
     canvas.addEventListener('webglcontextlost', onContextLost);
@@ -144,8 +147,8 @@ export default function HeroScene({ paused }: { paused: boolean }) {
       syncRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      host.removeEventListener('pointermove', onPointerMove);
-      host.removeEventListener('pointerleave', onPointerLeave);
+      hero.removeEventListener('pointermove', onPointerMove);
+      hero.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', sync);
       reducedMotion.removeEventListener('change', sync);
       canvas.removeEventListener('webglcontextlost', onContextLost);
