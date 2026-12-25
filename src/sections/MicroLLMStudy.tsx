@@ -3,6 +3,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, Cpu, Database, MessageSquareText, R
 import ProjectVideo from '../components/ui/ProjectVideo';
 import { meta, type Project } from '../data/portfolio';
 import { benchmarkSource } from '../data/projectPages';
+import { timings } from '../data/impact';
 
 const stages = [
   { icon: Waypoints, name: 'API', miss: 'Authorized' },
@@ -66,8 +67,6 @@ function RequestTrace() {
     <p className="micro-note">The optional private cache is off by default. This example assumes it’s on for authenticated, non-streaming chat. Streaming requests bypass it.</p>
   </section>;
 }
-
-const timings = [3320, 80, 80, 80, 80];
 
 function LatencyChart() {
   const [selected, setSelected] = useState(0);

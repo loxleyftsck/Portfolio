@@ -1,0 +1,233 @@
+/* Four results share one figure so that unrelated units never share an axis. */
+.section.impact {
+  --mono: 'IBM Plex Mono', monospace;
+  scroll-margin-top: -28px;
+  padding-block: clamp(38px, 4.6vw, 78px) clamp(58px, 6vw, 94px);
+  border-bottom: 1px solid var(--line);
+}
+.impact-header, .impact-name, .impact-replay, .impact-links, .impact-figure figcaption, .impact-readings, .impact-series {
+  display: flex;
+  align-items: center;
+}
+.impact-header, .impact-name, .impact-figure figcaption { justify-content: space-between; }
+.impact-header h2 { margin: 0; font-size: clamp(40px, 4.75vw, 70px); line-height: 1.05; }
+.impact-replay {
+  min-height: 44px;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.impact-replay:hover { color: var(--accent); }
+.impact-replay svg { transition: transform .4s var(--motion-ease); }
+.impact-replay:hover svg { transform: rotate(-50deg); }
+
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3.6vw, 56px);
+  margin-block: clamp(28px, 3.1vw, 50px) clamp(28px, 3.3vw, 54px);
+}
+.impact-stats button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(16px, 1.6vw, 26px);
+}
+.impact-stats button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--motion-ease);
+}
+.impact-stats button[aria-pressed="true"]::after { transform: scaleX(1); }
+.impact-name {
+  width: 100%;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 500;
+}
+.impact-name svg { color: var(--subtle); transition: color .2s, transform .2s; }
+.impact-stats button:hover .impact-name svg { transform: translateY(3px); }
+.impact-stats button:is(:hover, [aria-pressed="true"]) :is(.impact-value, svg) { color: var(--accent); }
+.impact-value {
+  margin-left: -.035em;
+  font-size: clamp(54px, 5.7vw, 84px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -.032em;
+  transition: color .22s;
+}
+.impact-value small { margin-left: .13em; font-size: .56em; letter-spacing: -.035em; }
+.impact-label { color: var(--muted); font-size: clamp(14px, 1.2vw, 17px); }
+
+#impact-result {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: 1fr auto;
+  gap: 18px clamp(40px, 6.5vw, 112px);
+}
+.impact-copy h3 {
+  font-size: clamp(27px, 2.4vw, 36px);
+  letter-spacing: -.045em;
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.impact-copy p { font-size: clamp(15px, 1.24vw, 18px); line-height: 1.55; margin-top: 14px; color: var(--muted); }
+.impact-copy .impact-note { font-size: 14px; margin-top: 12px; }
+.impact-links { gap: 24px; }
+.impact-links .button, .impact-links .text-link { min-height: 44px; gap: 9px; font-size: 14px; }
+.impact-links .button { padding-inline: 16px; }
+.impact-links .text-link:hover { color: var(--accent); }
+.impact-chart {
+  grid-area: 1 / 2 / 3 / 3;
+  min-width: 0;
+  align-self: center;
+}
+.impact-figure { min-height: 280px; display: flex; flex-direction: column; }
+.impact-figure figcaption { font-weight: 500; font-size: 17px; gap: 10px; }
+.impact-figure figcaption a { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.impact-figure figcaption a:hover { color: var(--accent); }
+.impact-readings { gap: clamp(14px, 1.8vw, 32px); font-size: 14px; line-height: 1.4; margin-top: 13px; }
+.impact-readings b, .impact-readings strong { font: 14px var(--mono); color: var(--fg); }
+.impact-readings b { min-width: 4ch; color: var(--accent); }
+.impact-series { gap: 7px; color: var(--muted); }
+.impact-series::before { content: ''; width: 19px; border-top: 3px solid var(--accent); }
+.impact-series.weekly::before { border-top: 2px dashed var(--muted); }
+
+/* A range input over the plot also supports arrow keys and touch scrubbing. */
+.impact-plot {
+  position: relative;
+  flex: 1;
+  margin: 32px 18px 30px 42px;
+  font: 12px/1 var(--mono);
+  color: var(--muted);
+}
+.impact-plot:focus-within { outline: 2px solid var(--accent); outline-offset: 6px; }
+.impact-plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.impact-plot input::-webkit-slider-thumb { appearance: none; width: 1px; }
+.impact-plot input::-moz-range-thumb { width: 1px; border: 0; }
+.impact-gridline { position: absolute; inset-inline: 0; border-top: 1px solid var(--line); }
+.impact-gridline span { position: absolute; top: 0; right: calc(100% + 10px); transform: translateY(-50%); }
+.impact-tick { position: absolute; top: calc(100% + 14px); transform: translateX(-50%); }
+.impact-trace, .impact-bars { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.impact-trace polyline { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.impact-marker { position: absolute; inset-block: 0; width: 1px; background: var(--subtle); }
+.impact-marker i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--fg);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  transform: translate(-50%, 50%);
+}
+.impact-marker i + i { background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent); }
+.impact-bars { display: flex; align-items: flex-end; }
+.impact-bars i { flex: 1; background: var(--subtle); margin-inline: .25%; transform-origin: bottom; }
+.impact-bars i[data-selected="true"] { background: var(--accent); }
+.impact-timings { display: grid; flex: 1; padding-top: 12px; }
+.impact-timings li {
+  font: 14px var(--mono);
+  display: grid;
+  grid-template-columns: auto 1fr 8ch;
+  gap: 20px;
+  align-items: center;
+  color: var(--muted);
+}
+.impact-timings div { background: var(--surface); }
+.impact-timings i { display: block; height: 12px; background: var(--accent); transform-origin: left; }
+.impact-timings li:first-child i { background: var(--subtle); }
+.impact-timings strong { color: var(--fg); font-weight: 400; text-align: right; }
+.impact-matrix {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  gap: min(8px, .56vw);
+  margin-top: 28px;
+}
+.impact-matrix i, .impact-series.server::before, .impact-series:has(+ .server)::before {
+  aspect-ratio: 1;
+  background: var(--accent);
+  border-radius: 2px;
+  border: none;
+}
+.impact-series.server::before, .impact-series:has(+ .server)::before { width: 12px; }
+.impact-matrix i[data-server="true"], .impact-series.server::before { background: var(--subtle); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .impact-chart[data-animate="true"] .impact-trace { animation: impact-draw 1s var(--motion-ease) both; }
+  .impact-chart[data-animate="true"] .impact-marker { animation: impact-pop .25s .42s both; }
+  .impact-chart[data-animate="true"] .impact-bars i { animation-name: impact-up; }
+  .impact-chart[data-animate="true"] .impact-timings i { animation-name: impact-right; }
+  .impact-chart[data-animate="true"] .impact-matrix i { animation-name: impact-pop; }
+  .impact-chart[data-animate="true"] :is(.impact-bars, .impact-timings, .impact-matrix) i {
+    animation-duration: .52s;
+    animation-timing-function: var(--motion-ease);
+    animation-fill-mode: backwards;
+  }
+}
+@keyframes impact-draw { from { clip-path: inset(-5px 100% -5px -5px); } to { clip-path: inset(-5px); } }
+@keyframes impact-pop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes impact-up { from { transform: scaleY(0); } }
+@keyframes impact-right { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .impact-replay { display: none; } }
+
+@media (max-width: 900px) {
+  #impact-result { grid-template-columns: 1fr; gap: 24px; }
+  .impact-chart { grid-area: auto; width: 100%; }
+  .impact-stats { gap: 16px; }
+  .impact-value { font-size: clamp(40px, 6vw, 54px); }
+  .impact-name, .impact-label { font-size: 14px; }
+  .impact-matrix { gap: 7px; }
+  .impact-figure { min-height: 254px; }
+  .impact-replay { min-width: 44px; justify-content: center; }
+}
+@media (max-width: 700px) {
+  .section.impact { padding-block: 24px 56px; scroll-margin-top: -24px; }
+  .impact-header h2 { font-size: clamp(26px, 8.25vw, 44px); }
+  .impact-replay span { display: none; }
+  .impact-replay { margin-right: -10px; }
+  .impact-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 16px 22px; gap: 15px 20px; }
+  .impact-stats button { gap: 4px; padding-bottom: 13px; }
+  .impact-name { font-size: 14px; }
+  .impact-value { font-size: clamp(40px, 11.35vw, 54px); }
+  .impact-label { font-size: clamp(12px, 3.23vw, 15px); line-height: 1.3; }
+  .impact-copy h3 { font-size: clamp(22px, 5.8vw, 27px); }
+  .impact-copy p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+  .impact-copy .impact-note { margin-top: 6px; font-size: 13px; }
+  #impact-result { gap: 16px; }
+  .impact-figure { min-height: 208px; }
+  .impact-figure figcaption { font-size: 14px; }
+  .impact-figure figcaption a { font-size: 12px; padding-block: 4px; }
+  .impact-readings { margin-top: 6px; font-size: 12px; gap: 13px; }
+  .impact-readings b, .impact-readings strong { font-size: 12px; }
+  .impact-series { gap: 5px; }
+  .impact-series::before { width: 13px; }
+  .impact-plot { margin: 24px 11px 26px 35px; font-size: 10px; }
+  .impact-timings li { font-size: 12px; gap: 14px; }
+  .impact-matrix { gap: 4px; grid-template-columns: repeat(19, 1fr); max-width: 400px; margin-top: 16px; }
+  .impact-links { gap: 20px; }
+  .impact-links .button, .impact-links .text-link { font-size: 13px; gap: 6px; }
+}
+@media (max-width: 374px) {
+  .impact-stats { gap: 14px 12px; }
+  .impact-readings { gap: 8px; }
+  .impact-readings, .impact-readings strong, .impact-readings b { font-size: 11px; }
+  .impact-figure figcaption { font-size: 13px; }
+}
