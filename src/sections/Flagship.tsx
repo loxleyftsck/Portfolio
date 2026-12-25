@@ -16,6 +16,15 @@ const studies = [
     imageLabel: 'BALICALL / TEAM PROJECT', flow: ['Join the call', 'Label each speaker', 'Review the minutes'],
   },
   {
+    id: 'karsahire', label: 'RECRUITMENT / TEXT RETRIEVAL', title: 'KarsaHire',
+    lead: 'What did an 88/100 score miss?',
+    problem: 'The CV describes a launch across three teams. Why did the matcher find no evidence of collaboration?',
+    approach: 'I built a local tool that shows which words matched each requirement. Recruiters can check the original CV and bring unresolved questions to the interview.',
+    evidence: 'Synthetic CV · 3 required skills matched · 1 of 2 preferred skills matched',
+    note: 'Explore the review, job search and interview screens.',
+    imageLabel: 'KARSAHIRE / LOCAL PROTOTYPE', flow: ['Agree on criteria', 'Check the CV', 'Ask a follow-up'],
+  },
+  {
     id: 'monitor-forecast-diagnose', label: 'DATA CENTER MONITORING / INTERNSHIP', title: 'THETA Monitoring',
     lead: 'A server can be overheating even when its temperature is forecast to fall.',
     problem: 'How can operators tell which servers need attention now, especially when sensors stop reporting?',
@@ -116,7 +125,7 @@ function WorkflowPreview({ project }: { project: Project }) {
   const diagram = project.id === 'microllm' ? project.image : undefined;
   const [view, setView] = useState<number | 'film' | 'diagram'>(walkthrough ? 'film' : diagram ? 'diagram' : 0);
   const screen = typeof view === 'number' ? gallery[view] : undefined;
-  const length = project.id === 'balicall' ? '48s' : '15s';
+  const length = (walkthrough?.durationSeconds ?? 15) + 's';
   return <div className="workflow-preview" data-workflow={project.id}>
     <div className="workflow-controls" role="group" aria-label={project.title + ' views'}>
       {walkthrough && <button type="button" aria-pressed={view === 'film'} onClick={() => setView('film')}
@@ -153,7 +162,7 @@ export default function Flagship() {
         const project = projects.find(item => item.id === study.id);
         if (!project?.image) return null;
         const page = findProjectPageById(study.id);
-        const hasViews = study.id === 'balicall' || study.id === 'microllm' || (study.id === 'monitor-forecast-diagnose' && project.gallery);
+        const hasViews = ['balicall', 'karsahire', 'microllm', 'monitor-forecast-diagnose'].includes(study.id);
         const anchor = study.id === 'indogovrag' ? 'acuan' : study.id === 'monitor-forecast-diagnose' ? 'theta-monitoring' : study.id;
         return <Reveal key={study.id} className="flagship-reveal" delay={index * 0.075}>
           <article className="flagship-case" id={anchor}>

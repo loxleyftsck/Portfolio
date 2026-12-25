@@ -1,24 +1,43 @@
 import { Maximize, X } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type { Project } from '../../data/portfolio';
 import LunaraTour from './LunaraTour';
 import EquilibriumReplay from './EquilibriumReplay';
 import BaliCallReplay from './BaliCallReplay';
 
 type Film = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+const portraitQuery = '(max-width: 760px) and (orientation: portrait)';
 
 export default function ProjectVideo({ project }: { project: Pick<Project, 'title' | 'walkthrough' | 'image'> }) {
   const { walkthrough, image, title } = project;
   const player = useRef<Film>(null);
   const theater = useRef<HTMLDialogElement>(null);
+  const poster = walkthrough?.poster ?? image?.src;
+  const portraitPoster = walkthrough?.portraitPoster;
+  useEffect(() => {
+    const film = player.current;
+    if (!film || !portraitPoster || !poster) return;
+    const media = window.matchMedia(portraitQuery);
+    const syncPoster = () => {
+      // Keep the selected cut during playback, including fullscreen rotation.
+      if (film.paused && !film.currentTime) {
+        film.poster = media.matches ? portraitPoster : poster;
+        if (film.currentSrc) film.load();
+      }
+    };
+    syncPoster();
+    media.addEventListener('change', syncPoster);
+    return () => media.removeEventListener('change', syncPoster);
+  }, [portraitPoster, poster]);
   if (!walkthrough) return null;
 
   const video = <video ref={player} className="study-video" controls muted={!walkthrough.withSound} playsInline preload="none"
-    style={{ aspectRatio: walkthrough.aspectRatio }}
-    src={walkthrough.mobileSrc ? undefined : walkthrough.src} poster={walkthrough.poster ?? image?.src}
+    data-portrait={portraitPoster ? true : undefined}
+    style={{ aspectRatio: portraitPoster ? undefined : walkthrough.aspectRatio }}
+    src={walkthrough.mobileSrc ? undefined : walkthrough.src} poster={poster}
     aria-label={title + ' walkthrough. ' + walkthrough.caption}>
     {walkthrough.mobileSrc && <>
-      <source media="(max-width: 760px)" src={walkthrough.mobileSrc} type="video/mp4" />
+      <source media={portraitPoster ? portraitQuery : '(max-width: 760px)'} src={walkthrough.mobileSrc} type="video/mp4" />
       <source src={walkthrough.src} type="video/mp4" />
     </>}
     {walkthrough.tracks?.map(track => (

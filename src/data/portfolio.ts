@@ -16,8 +16,10 @@ export interface Project {
   walkthrough?: {
     src: string;
     mobileSrc?: string;
+    durationSeconds?: number;
     caption: string;
     poster?: string;
+    portraitPoster?: string;
     withSound?: boolean;
     tour?: 'lunara' | 'equilibriumx' | 'balicall';
     aspectRatio?: string;
@@ -97,6 +99,7 @@ export const projects: Project[] = [
     },
     walkthrough: {
       src: '/projects/balicall.mp4',
+      durationSeconds: 48,
       mobileSrc: '/projects/balicall-web.mp4',
       aspectRatio: '16 / 9',
       tour: 'balicall',
@@ -118,6 +121,41 @@ export const projects: Project[] = [
       approach: 'Our team connected video meetings, recordings, live transcription and AI minutes. Speakers can use their own microphones or share one.',
       contribution: 'I added an optional SEA-ASR-ID live mode, participant labels, optional Nemotron speaker separation and a 45-second window to resume a session.',
       outcome: 'When voices overlap or attribution is uncertain, the transcript can flag that uncertainty. People can review the recording before assigning a task.',
+    },
+  },
+  {
+    id: 'karsahire',
+    title: 'KarsaHire',
+    description: 'A local recruitment prototype that lets recruiters and hiring managers agree on criteria, inspect CV excerpts and prepare structured interviews. The demo uses a synthetic CV.',
+    trackSummary: 'Built a local CV review tool that links job requirements to text evidence and helps interviewers follow up on gaps.',
+    tech: ['Python', 'SQLite', 'JavaScript', 'Lexical retrieval', 'OCR'],
+    category: ['web'],
+    github: 'https://github.com/loxleyftsck/KarsaHire',
+    featured: true,
+    image: { src: '/projects/karsahire-wide.jpg', alt: 'KarsaHire flags cross-team collaboration as missing from a synthetic CV.' },
+    walkthrough: {
+      src: '/projects/karsahire.mp4',
+      mobileSrc: '/projects/karsahire-web.mp4',
+      portraitPoster: '/projects/karsahire-portrait.jpg',
+      durationSeconds: 23,
+      aspectRatio: '16 / 9',
+      withSound: true,
+      caption: 'In this 23-second film, a recruiter spots evidence of teamwork in a synthetic CV and saves a follow-up question.',
+      tracks: [
+        { src: '/projects/karsahire-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
+        { src: '/projects/karsahire-id.vtt', lang: 'id', label: 'Indonesia', kind: 'captions' },
+      ],
+    },
+    gallery: [
+      { label: 'Review', src: '/projects/karsahire-desk.webp', alt: 'Four criteria matched. Cross-functional collaboration is marked as missing.', caption: 'Reviewers can inspect a CV excerpt against each of the five criteria.' },
+      { label: 'Search', src: '/projects/karsahire-ask.webp', alt: 'The position search returns Python, FastAPI and PostgreSQL with their weights.', caption: 'A question about required skills retrieves passages from the approved job description.' },
+      { label: 'Interview', src: '/projects/karsahire-star.webp', alt: 'A structured Python interview guide with follow-up questions and scoring guidance.', caption: 'The STAR guide breaks a project example into situation, task, action and result.' },
+    ],
+    caseStudy: {
+      problem: 'A CV can describe a skill without using the exact words in the job description.',
+      approach: 'Recruiters agree on criteria with the hiring manager, inspect the matched text and flag gaps for discussion.',
+      contribution: 'I built the review workflow around a bilingual skills taxonomy, weighted lexical matching and a local SQLite audit trail.',
+      outcome: 'In the synthetic example, four criteria match. A fifth needs a human reader to connect the candidate’s project description to teamwork.',
     },
   },
   {

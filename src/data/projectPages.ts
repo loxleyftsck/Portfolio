@@ -3,6 +3,29 @@ export const benchmarkSource = 'https://github.com/loxleyftsck/MicroLLM-PrivateS
 
 export const projectPages = [
   {
+    id: 'karsahire',
+    path: '/projects/karsahire/',
+    title: 'KarsaHire',
+    description: 'What did an 88/100 score miss? Follow a synthetic CV from a keyword match to a question a recruiter can ask in an interview.',
+    sections: [
+      {
+        heading: 'How the score reached 88',
+        body: 'The recruiter and hiring manager agreed on three required skills worth two points each. Python, FastAPI and PostgreSQL all matched. Docker added one point. Cross-functional collaboration earned none. Seven out of eight weighted points gives 87.5%, rounded to 88 on screen. This measures text coverage. It cannot establish how well someone would perform on the job.',
+        screen: 'Review',
+      },
+      {
+        heading: 'Where the matcher fell short',
+        body: 'The synthetic CV says, “Worked across product, data, and infrastructure teams to launch customer-facing APIs.” The lexical matcher missed that passage for cross-functional collaboration. Reviewers can check the source CV and search the approved role criteria before deciding what to ask.',
+        screen: 'Search',
+      },
+      {
+        heading: 'A question for the interview',
+        body: 'What did you personally do to coordinate the API launch with the product and data teams? A structured interview gives the applicant a chance to explain the work. The reviewer records the decision and the reasoning. The prototype runs locally and the screenshots use test data.',
+        screen: 'Interview',
+      },
+    ],
+  },
+  {
     id: 'balicall',
     path: '/projects/balicall/',
     title: 'BaliCall',

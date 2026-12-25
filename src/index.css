@@ -492,6 +492,10 @@ img { display: block; max-width: 100%; }
 
 .inference-diagram svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .study-video { display: block; width: 100%; aspect-ratio: 1100 / 720; background: #101115; border-radius: 10px; }
+.study-video[data-portrait]:not(:fullscreen) { aspect-ratio: auto 16 / 9; margin-inline: auto; max-width: 100%; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .study-video[data-portrait]:not(:fullscreen) { aspect-ratio: auto 9 / 16; max-width: 42svh; }
+}
 .study-video:fullscreen { height: 100%; border-radius: 0; object-fit: contain; background: black; }
 .film-expand { display: flex; align-items: center; margin-left: auto; gap: 9px; min-height: 44px; color: var(--fg); font-size: 14px; font-weight: 500; }
 .film-expand svg, .film-expand:hover { color: var(--accent); }
