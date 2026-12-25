@@ -8,7 +8,7 @@ import BaliCallReplay from './BaliCallReplay';
 type Film = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 const portraitQuery = '(max-width: 760px) and (orientation: portrait)';
 
-export default function ProjectVideo({ project }: { project: Pick<Project, 'title' | 'walkthrough' | 'image'> }) {
+export default function ProjectVideo({ project, autoPlay = false }: { autoPlay?: boolean; project: Pick<Project, 'title' | 'walkthrough' | 'image'> }) {
   const { walkthrough, image, title } = project;
   const player = useRef<Film>(null);
   const theater = useRef<HTMLDialogElement>(null);
@@ -20,7 +20,7 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
     const media = window.matchMedia(portraitQuery);
     const syncPoster = () => {
       // Keep the selected cut during playback, including fullscreen rotation.
-      if (film.paused && !film.currentTime) {
+      if (film.paused && !film.currentTime && !film.autoplay) {
         film.poster = media.matches ? portraitPoster : poster;
         if (film.currentSrc) film.load();
       }
@@ -31,7 +31,7 @@ export default function ProjectVideo({ project }: { project: Pick<Project, 'titl
   }, [portraitPoster, poster]);
   if (!walkthrough) return null;
 
-  const video = <video ref={player} className="study-video" controls muted={!walkthrough.withSound} playsInline preload="none"
+  const video = <video ref={player} className="study-video" autoPlay={autoPlay} controls muted={!walkthrough.withSound} playsInline preload="none"
     data-portrait={portraitPoster ? true : undefined}
     style={{ aspectRatio: portraitPoster ? undefined : walkthrough.aspectRatio }}
     src={walkthrough.mobileSrc ? undefined : walkthrough.src} poster={poster}

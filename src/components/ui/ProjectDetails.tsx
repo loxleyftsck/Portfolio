@@ -1,14 +1,14 @@
 import ProjectVideo from './ProjectVideo';
-import { findProjectPageById } from '../../data/projectPages';
+import { benchmarkSource, findProjectPageById } from '../../data/projectPages';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { Project } from '../../data/portfolio';
 import { GithubIcon } from './SocialIcons';
 
-export default function ProjectDetails({ project, onClose, onNavigate, index, total, direction }: {
+export default function ProjectDetails({ project, onClose, onNavigate, index, total, direction, playFilm }: {
   project: Project; onClose: () => void; onNavigate: (direction: -1 | 1) => void;
-  index: number; total: number; direction: -1 | 1;
+  index: number; total: number; direction: -1 | 1; playFilm: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reducedMotion = useReducedMotion();
@@ -70,18 +70,23 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
         initial={reducedMotion ? false : 'enter'} animate="center" exit={reducedMotion ? undefined : 'exit'}
         transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}>
       <h2 id="project-detail-title">{project.title}</h2>
-      <p className="detail-description">{project.description}</p>
+      {!playFilm && <p className="detail-description">{project.description}</p>}
       {project.walkthrough && (
         <figure className="detail-evidence">
-          <ProjectVideo project={project} />
+          <ProjectVideo project={project} autoPlay={playFilm} />
           <figcaption>{project.walkthrough.caption}</figcaption>
         </figure>
       )}
+      {playFilm && <p className="detail-description">{project.description}</p>}
       <AnimatePresence mode="wait" initial={false}>
         {(!project.walkthrough || project.gallery || project.id === 'transit-demand' || project.id === 'microllm') && currentImage && <motion.figure key={currentImage.src} className="detail-evidence"
           initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}>
-          <img src={currentImage.src} alt={currentImage.alt} decoding="async" />
+          {project.id === 'microllm' ? <InferenceFlow src={currentImage.src} alt={currentImage.alt} /> : (
+            <a href={currentImage.src} target="_blank" rel="noopener noreferrer" aria-label={'Open full-size image of ' + project.title}>
+              <img src={currentImage.src} alt={currentImage.alt} decoding="async" />
+            </a>
+          )}
           <figcaption>{currentImage.caption ?? currentImage.alt}</figcaption>
         </motion.figure>}
       </AnimatePresence>
@@ -100,6 +105,11 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
       </div>}
       {project.result && <div className="detail-result">
         <h3>Reported result</h3><p>{project.result}</p>
+      </div>}
+      {project.id === 'microllm' && <div className="detail-actions">
+        <a className="button button-quiet" href={benchmarkSource + 'docs/STRESS_TEST_RESULTS_2026-02-05.md'}>Stress test <ArrowUpRight size={15} /></a>
+        <a className="button button-quiet" href={benchmarkSource + 'docs/TEMPORAL_PERFORMANCE_REPORT.md'}>Timing estimate <ArrowUpRight size={15} /></a>
+        <a className="button button-quiet" href={benchmarkSource + 'tests/stress-test-auth.ps1'}>Test script <ArrowUpRight size={15} /></a>
       </div>}
       {project.tech.length > 0 && <div className="detail-stack">
         <h3>Built with</h3>
@@ -120,4 +130,26 @@ export default function ProjectDetails({ project, onClose, onNavigate, index, to
       </AnimatePresence>
     </dialog>
   );
+}
+
+function InferenceFlow({ src, alt }: { src: string; alt: string }) {
+  const [run, setRun] = useState(0);
+  return <>
+    <div className="inference-diagram">
+      <img src={src} alt={alt} loading="lazy" width="1200" height="800" />
+      {run > 0 && (
+        <svg key={run} viewBox="0 0 1200 800" aria-hidden="true">
+          {/* Match the boxes in microllm-flow.svg. Logging branches from inference. */}
+          {[65, 360, 655, 950].map((x, i) => (
+            <rect key={x} x={x} y="225" width={i === 3 ? 185 : 225} height="175" rx="12"
+              style={{ animationDelay: i * 0.8 + 's' }} />
+          ))}
+          <rect x="655" y="515" width="225" height="125" rx="12" style={{ animationDelay: '2.4s' }} />
+        </svg>
+      )}
+    </div>
+    <button type="button" className="scene-pause trace-request" onClick={() => setRun(value => value + 1)}>
+      {run ? 'Replay request' : 'Trace a request'}
+    </button>
+  </>;
 }

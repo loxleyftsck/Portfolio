@@ -1,42 +1,81 @@
 import useReducedMotion from '../hooks/useReducedMotion';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useScroll, useTransform } from 'framer-motion';
-import { Minus, Plus, Search, X } from 'lucide-react';
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useTransform } from 'framer-motion';
+import { Clapperboard, Minus, Plus, Search, X } from 'lucide-react';
 import { projects, filters } from '../data/portfolio';
 import type { Category, Project } from '../data/portfolio';
 import ProjectCard from '../components/ui/ProjectCard';
 import ProjectDetails from '../components/ui/ProjectDetails';
-import Reveal from '../components/ui/Reveal';
+import { flagships } from '../data/flagships';
 import Flagship from './Flagship';
+import './Projects.css';
 
 type Filter = 'all' | Category;
 const firstProjects = [
-  'balicall', 'karsahire', 'careeros', 'monitor-forecast-diagnose', 'microllm', 'indogovrag',
+  'karsahire', 'careeros', 'balicall', 'monitor-forecast-diagnose', 'microllm', 'indogovrag',
   'transit-demand', 'live-stt-lab', 'time-series-forecasting-dashboard',
 ];
 const highlights = firstProjects.flatMap(id => projects.filter(project => project.id === id));
 const orderedProjects = [
   ...highlights,
-  ...projects.filter(project => !firstProjects.includes(project.id)),
+  ...projects.filter(project => !firstProjects.includes(project.id) && project.walkthrough),
+  ...projects.filter(project => !project.walkthrough && !firstProjects.includes(project.id)),
 ];
+const filmCount = projects.filter(project => project.walkthrough).length;
+const featured = flagships.map(item => item.project);
 
 export default function Projects() {
   const reducedMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
-  const watermarkY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const [filmsOnly, setFilmsOnly] = useState(false);
+  const [cardAnchor, setCardAnchor] = useState('');
   const [active, setActive] = useState<Filter>('all');
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
   const galleryToggle = useRef<HTMLButtonElement>(null);
   const firstExtra = useRef<HTMLElement>(null);
-  const [selected, setSelected] = useState<Project | null>(null);
+  const [selected, setSelected] = useState<{ project: Project; playFilm: boolean; inReel: boolean } | null>(null);
   const [detailDirection, setDetailDirection] = useState<-1 | 1>(1);
   const detailTrigger = useRef<HTMLButtonElement | null>(null);
   const searchInput = useRef<HTMLInputElement | null>(null);
-  const openDetails = (project: Project, trigger: HTMLButtonElement) => {
+
+  useEffect(() => {
+    // Bookmarks to previously featured projects now lead to their gallery cards.
+    const revealCard = () => {
+      const id = window.location.hash.slice(1);
+      const card = projects.find(item => item.id === id && !featured.includes(item));
+      setCardAnchor(card?.id ?? '');
+      if (!card) return;
+      setActive('all');
+      setFilmsOnly(false);
+      setQuery('');
+      setExpanded(true);
+    };
+    revealCard();
+    // Client-only mounts can miss the browser's initial fragment scroll.
+    const id = window.location.hash.slice(1);
+    const frame = requestAnimationFrame(() => {
+      if (id === 'projects' || id === 'all-projects' || flagships.some(item => item.anchor === id)) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+      }
+    });
+    window.addEventListener('hashchange', revealCard);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('hashchange', revealCard);
+    };
+  }, []);
+
+  // A collapsed card only has a scroll position after React commits the expanded grid.
+  useEffect(() => {
+    if (!cardAnchor) return;
+    const frame = requestAnimationFrame(() => document.getElementById(cardAnchor)?.scrollIntoView({ behavior: 'instant' }));
+    return () => cancelAnimationFrame(frame);
+  }, [cardAnchor]);
+
+  const openDetails = (project: Project, trigger: HTMLButtonElement, playFilm = false, inReel = false) => {
+    document.querySelectorAll<HTMLVideoElement>('video[data-preview]').forEach(player => player.pause());
     detailTrigger.current = trigger;
-    setSelected(project);
+    setSelected({ project, playFilm, inReel });
   };
   const closeDetails = () => {
     setSelected(null);
@@ -44,17 +83,19 @@ export default function Projects() {
   };
   const search = query.trim().toLowerCase();
   const filtered = orderedProjects.filter(project =>
+    (!filmsOnly || project.walkthrough) &&
     (active === 'all' || project.category.includes(active)) &&
     [project.title, project.description, project.trackSummary, project.result, ...project.tech, ...project.category]
       .join(' ').toLowerCase().includes(search));
-  const canExpand = active === 'all' && !search && projects.length > highlights.length;
+  const canExpand = active === 'all' && !filmsOnly && !search && projects.length > highlights.length;
   const visible = canExpand && !expanded ? highlights : filtered;
-  const selectedIndex = selected ? visible.findIndex(project => project.id === selected.id) : -1;
+  const browsing = selected?.inReel ? featured : visible;
+  const selectedIndex = selected ? browsing.indexOf(selected.project) : -1;
   const navigateDetails = (direction: -1 | 1) => {
-    if (selectedIndex < 0 || visible.length < 2) return;
-    const nextIndex = (selectedIndex + direction + visible.length) % visible.length;
+    if (!selected || selectedIndex < 0 || browsing.length < 2) return;
+    const nextIndex = (selectedIndex + direction + browsing.length) % browsing.length;
     setDetailDirection(direction);
-    setSelected(visible[nextIndex]);
+    setSelected({ ...selected, project: browsing[nextIndex], playFilm: false });
   };
   const toggleFromEnd = () => {
     setExpanded(!expanded);
@@ -67,19 +108,27 @@ export default function Projects() {
   const searchAll = (term = '') => {
     if (!term) setExpanded(true);
     setActive('all');
+    setFilmsOnly(false);
     setQuery(term);
     requestAnimationFrame(() => searchInput.current?.focus({ preventScroll: true }));
   };
 
   return (
-    <section ref={sectionRef} id="projects" className="section projects-section">
-      <motion.span className="section-watermark" style={reducedMotion ? undefined : { y: watermarkY }} aria-hidden="true">SYSTEMS</motion.span>
+    <section id="projects" className="section projects-section" onPlayCapture={event => {
+      if (!(event.target instanceof HTMLVideoElement)) return;
+      event.currentTarget.querySelectorAll<HTMLVideoElement>('video[data-preview]').forEach(player => {
+        if (player !== event.target) player.pause();
+      });
+    }}>
       <div className="shell">
-        <Flagship />
-        <Reveal className="section-heading">
+        <Flagship onDetails={(project, trigger, play) => openDetails(project, trigger, play, true)} />
+        <div className="work-head gallery-heading">
           <h2 id="all-projects">Project gallery<span className="accent">.</span></h2>
-          <p>Search all {projects.length} projects by name, topic or tool.</p>
-        </Reveal>
+          <button type="button" className="film-filter" aria-pressed={filmsOnly}
+            onClick={() => setFilmsOnly(!filmsOnly)}>
+            <Clapperboard size={17} /> Films only <span>{filmCount}</span>
+          </button>
+        </div>
         <div className="project-toolbar">
           <div className="project-filter" role="group" aria-label="Filter projects">
             {filters.map(filter => <button type="button" key={filter.value}
@@ -123,7 +172,8 @@ export default function Projects() {
           <AnimatePresence initial={false} mode="popLayout">
             {filtered.map((project, index) => <ProjectCard key={project.id} project={project} index={index}
               ref={index === highlights.length ? firstExtra : undefined}
-              hidden={index >= visible.length} onDetails={openDetails} />)}
+              hidden={index >= visible.length} anchor={featured.includes(project) ? undefined : project.id}
+              onDetails={openDetails} />)}
           </AnimatePresence>
         </div>
         {canExpand && <div className="gallery-end">
@@ -134,8 +184,8 @@ export default function Projects() {
           </button>
         </div>}
       </div>
-      {selected && <ProjectDetails project={selected} onClose={closeDetails} onNavigate={navigateDetails}
-        index={selectedIndex} total={visible.length} direction={detailDirection} />}
+      {selected && <ProjectDetails project={selected.project} onClose={closeDetails} onNavigate={navigateDetails}
+        index={selectedIndex} total={browsing.length} playFilm={selected.playFilm} direction={detailDirection} />}
     </section>
   );
 }

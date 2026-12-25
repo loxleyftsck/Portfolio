@@ -30,7 +30,6 @@ export interface Project {
   gallery?: { src: string; alt: string; caption: string; label: string }[];
   /** Only set when there is a real measured number to report. */
   result?: string;
-  featured?: boolean;
   caseStudy?: { problem: string; approach: string; contribution: string; outcome: string };
 }
 
@@ -92,7 +91,6 @@ export const projects: Project[] = [
     category: ['ml', 'web', 'infra'],
     github: 'https://github.com/raflishaista/balicall',
     githubLabel: 'Team repository',
-    featured: true,
     image: {
       src: '/projects/balicall.webp',
       alt: 'BaliCall with four fictional members of a network team.',
@@ -131,7 +129,6 @@ export const projects: Project[] = [
     tech: ['Python', 'SQLite', 'JavaScript', 'Lexical retrieval', 'OCR'],
     category: ['web'],
     github: 'https://github.com/loxleyftsck/KarsaHire',
-    featured: true,
     image: { src: '/projects/karsahire-wide.jpg', alt: 'KarsaHire flags cross-team collaboration as missing from a synthetic CV.' },
     walkthrough: {
       src: '/projects/karsahire.mp4',
@@ -283,6 +280,7 @@ export const projects: Project[] = [
     },
     walkthrough: {
       src: '/projects/lunara.mp4',
+      durationSeconds: 58,
       poster: '/projects/lunara.webp',
       aspectRatio: '16 / 9',
       withSound: true,
@@ -299,7 +297,6 @@ export const projects: Project[] = [
     title: 'THETA Monitoring',
     trackSummary: 'Worked on a data center dashboard and diagnostic assistant during my internship. The demo uses simulated server readings.',
     demo: 'https://thetamontioringdemo.vercel.app/',
-    featured: true,
     description: 'A data center monitoring system I worked on during my internship. Operators can compare live readings with temperature forecasts, investigate alerts and ask an AI assistant about server health. The public demo uses simulated readings and rule-based replies.',
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'SQLite', 'LightGBM', 'Chart.js'],
     category: ['ml', 'infra', 'agents'],
@@ -431,7 +428,6 @@ export const projects: Project[] = [
         caption: 'The project reports two missed severe risks across 1,000 episodes. The positions of the dots are illustrative.',
       },
     ],
-    featured: true,
   },
   {
     id: 'equilibriumx',
@@ -459,7 +455,6 @@ export const projects: Project[] = [
         { src: '/projects/equilibriumx-en.vtt', lang: 'en', label: 'English', kind: 'captions' },
       ],
     },
-    featured: true,
   },
   {
     id: 'luminawall',
@@ -503,7 +498,6 @@ export const projects: Project[] = [
         caption: 'Five rounds of branching at 25 degrees produce a plant with 1,488 line segments.',
       },
     ],
-    featured: true,
   },
   {
     id: 'microllm',
@@ -557,7 +551,6 @@ export const projects: Project[] = [
     tech: ['Python', 'FastAPI', 'LangChain', 'PostgreSQL', 'React'],
     category: ['agents', 'rag'],
     github: 'https://github.com/loxleyftsck/CareerOS',
-    featured: true,
     image: { src: '/projects/careeros-wide.jpg', alt: 'CareerOS Job Radar highlights a role with an 86% profile match.' },
     walkthrough: {
       src: '/projects/careeros.mp4',
