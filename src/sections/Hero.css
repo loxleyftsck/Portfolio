@@ -43,16 +43,21 @@
   background: radial-gradient(ellipse at 68% 45%, #fb802617, transparent 55%);
 }
 
+html:not(.dark) .hero-art {
+  background: radial-gradient(ellipse at 75% 43%, #a5bfd733, transparent 46%);
+}
+
 .hero-visual {
   position: absolute;
-  left: 75%;
-  top: 43.5%;
+  left: 76%;
+  top: 42.4%;
   width: 56%;
   aspect-ratio: 1.22;
   transform: translate(-50%, -50%);
 }
 
-.hero-visual .scene-fallback { transform: rotate(-38deg); }
+html:not(.dark) .hero-visual .scene-fallback { background-image: url('/art/galaxy-day-v6.webp'); }
+.dark .hero-visual .scene-fallback { transform: rotate(-38deg); }
 
 .hero-wordmark {
   position: absolute;
@@ -280,7 +285,7 @@ html:has(.hero-theater[open]) { overflow: hidden; }
   .hero-main::before, .hero-bottom::before { display: none; }
   .hero-art { position: relative; margin-inline: -5.5556%; height: min(88cqw, 54svh); min-height: 275px; }
   .hero-wordmark { inset: 3.2cqw 3% auto 3.8%; height: 19cqw; }
-  .hero-visual { width: 84%; top: 41%; left: 75%; }
+  .hero-visual { width: 69%; top: 44%; left: 73%; }
   .hero-portrait, .dark .hero-portrait {
     height: 88%;
     max-width: 54%;

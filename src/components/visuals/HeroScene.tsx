@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { createGalaxy } from './createGalaxy';
+import { createGalaxy, starFragment } from './createCinematicGalaxy';
 import * as THREE from 'three';
 
 /** Owns its WebGL resources and animation loop, independently of UI motion. */
@@ -32,29 +32,46 @@ export default function HeroScene({ paused }: { paused: boolean }) {
     scene.add(galaxy.root);
 
     // Deterministic particles: identical composition across reloads.
-    const particlePositions = new Float32Array(110 * 3);
-    for (let i = 0; i < 110; i++) {
+    const particlePositions = new Float32Array(980 * 3);
+    for (let i = 0; i < particlePositions.length / 3; i++) {
       const angle = i * 2.399963;
-      const radius = 2.35 + (i % 17) / 17 * 1.4;
+      const radius = .78 + (i * .41421356237 % 1) * 3.53;
       particlePositions[i * 3] = Math.cos(angle) * radius;
       particlePositions[i * 3 + 1] = Math.sin(angle) * radius * 0.8;
       particlePositions[i * 3 + 2] = Math.sin(i * 0.81) * 1.6 - 1;
     }
     const particleGeometry = new THREE.BufferGeometry();
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-    const particles = new THREE.Points(particleGeometry,
-      new THREE.PointsMaterial({ color: 0xff9d70, size: 0.018, transparent: true, opacity: 0.7 }));
+    const particleMaterial = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { clock: { value: 0 }, scale: { value: 1 }, daylight: { value: false } },
+      vertexShader: `
+        uniform float clock, scale;
+        varying float sparkle, brightness, distanceOut;
+        void main() {
+          vec4 eye = modelViewMatrix*vec4(position,1.);
+          gl_Position = projectionMatrix*eye;
+          float seed = float(gl_VertexID);
+          sparkle = .98*step(.979,fract(seed*.26139));
+          float edge = max(abs(gl_Position.x),abs(gl_Position.y))/gl_Position.w;
+          brightness = (1.-smoothstep(.78,1.,edge)) * (.58+.30*sin(clock*.72+seed)) * (.8+sparkle);
+          distanceOut = .67;
+          gl_PointSize = scale*(2.4 + 18.*sparkle)*9.6/-eye.z;
+        }`,
+      fragmentShader: starFragment,
+    });
+    const particles = new THREE.Points(particleGeometry, particleMaterial);
+    particles.renderOrder = 4;
     scene.add(particles);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = new THREE.Vector2();
     const pointerTarget = new THREE.Vector2();
-    const particleMaterial = particles.material as THREE.PointsMaterial;
     const applyTheme = () => {
       const dark = document.documentElement.classList.contains('dark');
       renderer.toneMappingExposure = dark ? 1.35 : 0.95;
       galaxy.setTheme(dark);
-      particleMaterial.color.setHex(dark ? 0xff9d70 : 0xb93d08);
-      particleMaterial.opacity = dark ? 0.7 : 0.16;
+      particleMaterial.uniforms.daylight.value = !dark;
+      particleMaterial.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
     };
     applyTheme();
     let visible = true;
@@ -64,6 +81,8 @@ export default function HeroScene({ paused }: { paused: boolean }) {
     let lastFrame = 0;
     const draw = (delta = 0) => {
       galaxy.draw(delta, pointer);
+      particleMaterial.uniforms.clock.value = time;
+      particles.position.set(-pointer.x * .19, pointer.y * .12, 0);
       particles.rotation.z = time * 0.015;
       renderer.render(scene, camera);
       if (!host.dataset.ready) host.dataset.ready = 'true';
@@ -103,6 +122,7 @@ export default function HeroScene({ paused }: { paused: boolean }) {
       const pixelRatio = Math.min(window.devicePixelRatio, width < 600 ? 1.25 : 1.5);
       renderer.setDrawingBufferSize(width, height, pixelRatio);
       galaxy.resize(width, pixelRatio);
+      particleMaterial.uniforms.scale.value = pixelRatio * THREE.MathUtils.clamp(width / 750, .64, 1.1);
       camera.aspect = width / height;
       // Keep the disc sized to the width of the art, even on a shallow hero.
       camera.zoom = Math.min(camera.aspect, 1.55);
